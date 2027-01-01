@@ -5,16 +5,20 @@
   "type": "module",
   "author": "Antoine Rossi",
   "license": "MIT",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "vite --host",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:mockup": "vite build --mode mockup && vite build --mode mockup --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "mockup": "node server/mockup.mjs"
+    "mockup": "node server/mockup.mjs",
+    "build:sheet": "vite build -c vite.config.ts --mode mockup && vite build -c vite.config.ts --mode mockup --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs ."
   },
   "dependencies": {
+    "motion": "^15.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

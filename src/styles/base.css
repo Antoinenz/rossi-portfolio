@@ -1,0 +1,317 @@
+@font-face {
+  font-family: "Plex Sans";
+  src: url("../../assets/fonts/plex-sans.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Sentient;
+  src: url("../../assets/fonts/sentient-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Ink, blue and light blue come from the CV, so the two look related. */
+:root {
+  --paper: #f9fbff;
+  --card: #fff;
+  --ink: #181a3c;
+  --quiet: #5a5c76;
+  --blue: #0b4fd8;
+  --blue-text: #0a47c4;
+  --blue-light: #3272e8;
+  --tint: #d3e0f9;
+  --sky: #e1e7f0;
+  --line: #d3d9e4;
+  --orange: #c44a22;
+  --footer-blue: #a3c7ff;
+
+  --radius: 24px;
+  --inset: 64px;
+  /* Cards, photos and polaroids are allowed out past the edge of the sheet. */
+  --wide: min(1044px, 100vw - 48px);
+
+  --jiggle: cubic-bezier(0.55, -0.03, 0.15, 1.41);
+  --spring: linear(
+    0, 0.056, 0.195, 0.377, 0.57, 0.751, 0.904, 1.021, 1.101, 1.146, 1.163, 1.157, 1.136, 1.108, 1.076, 1.046, 1.02, 1,
+    0.986, 0.977, 0.974, 0.974, 0.977, 0.981, 0.987, 0.992, 1
+  );
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sky);
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 17px/1.6 "Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Polaroids slide in from outside the window. */
+#root {
+  overflow-x: clip;
+}
+
+/* The sky stays put while the sheet scrolls over it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: max(60vh, 420px);
+  background: linear-gradient(#91b3e9, #cfdaee 52%, var(--sky));
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h2 {
+  font-size: clamp(34px, 5vw, 46px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--blue-text);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+p a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+p a:active {
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.icon,
+.icon svg {
+  display: block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
+}
+
+.small {
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sheet {
+  position: relative;
+  width: min(896px, 100vw - 24px);
+  margin: 48px auto 0;
+  padding: var(--inset);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.sheet > section,
+.sheet > div > section {
+  margin-top: 112px;
+}
+
+.sheet > section:first-child {
+  margin-top: 0;
+}
+
+.sticker {
+  display: inline-block;
+  margin: 0 0.16em;
+  padding: 0.16em 0.3em 0.2em;
+  border-radius: 7px;
+  background: linear-gradient(92deg, var(--blue) 50%, var(--blue-light));
+  color: #fff;
+  font-family: Sentient, Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+h2 > .sticker {
+  margin-left: 0;
+}
+
+.sticker.light {
+  background: var(--tint);
+  color: var(--blue-text);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #a9afc4;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 200ms var(--jiggle),
+    background 120ms,
+    border-color 120ms;
+}
+
+.button:hover {
+  border-color: var(--ink);
+  transform: scale(1.04);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button.main {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.button.main:hover {
+  border-color: #083ea9;
+  background: #083ea9;
+}
+
+.button.orange {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}
+
+.button.orange:hover {
+  border-color: #a33a17;
+  background: #a33a17;
+}
+
+.after {
+  margin-top: 28px;
+  text-align: center;
+}
+
+/* Cards and photos sit on the sheet and hang over both of its edges. */
+.cards > ul,
+.gallery > ul {
+  position: relative;
+  left: 50%;
+  width: var(--wide);
+  translate: -50%;
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --inset: clamp(20px, 5.5vw, 56px);
+    --wide: 100%;
+  }
+
+  .sheet {
+    margin-top: 40px;
+  }
+
+  .sheet > section,
+  .sheet > div > section {
+    margin-top: 88px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --radius: 18px;
+  }
+
+  .sheet {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

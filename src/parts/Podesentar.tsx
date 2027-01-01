@@ -1,0 +1,148 @@
+import { type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
+import logo from "../../assets/brand/podesentar.svg";
+import { links } from "../content";
+import { Icon } from "./Icon";
+
+const files = import.meta.glob<string>("../../assets/phones/*.webp", { import: "default", eager: true });
+const sources = Object.keys(files)
+  .sort()
+  .map((path) => files[path]!);
+const last = sources.length - 1;
+
+/** The film lasts this long. It plays once by itself, then waits. */
+const seconds = 4;
+
+/** One film on three phones. Drag on any of them and the others follow. */
+export function Podesentar() {
+  const stage = useRef<HTMLDivElement>(null);
+  const screens = useRef<(HTMLCanvasElement | null)[]>([]);
+  const frames = useRef<HTMLImageElement[]>([]);
+  const time = useRef(0);
+  const running = useRef(0);
+  const held = useRef<{ x: number; from: number; width: number } | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const draw = useCallback(() => {
+    const frame = frames.current[Math.round(time.current * last)];
+    if (!frame?.complete || !frame.naturalWidth) return;
+    for (const screen of screens.current) screen?.getContext("2d")?.drawImage(frame, 0, 0, screen.width, screen.height);
+  }, []);
+
+  const stop = useCallback(() => {
+    cancelAnimationFrame(running.current);
+    setPlaying(false);
+  }, []);
+
+  const play = useCallback(() => {
+    cancelAnimationFrame(running.current);
+    if (time.current >= 1) time.current = 0;
+    setPlaying(true);
+    let before = performance.now();
+    const tick = (now: number) => {
+      time.current = Math.min(1, time.current + (now - before) / (seconds * 1000));
+      before = now;
+      draw();
+      if (time.current < 1) running.current = requestAnimationFrame(tick);
+      else setPlaying(false);
+    };
+    running.current = requestAnimationFrame(tick);
+  }, [draw]);
+
+  useEffect(() => {
+    const load = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        load.disconnect();
+        frames.current = sources.map((src, i) => {
+          const image = new Image();
+          if (i === 0) image.onload = draw;
+          image.src = src;
+          return image;
+        });
+      },
+      { rootMargin: "800px" },
+    );
+    const start = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        start.disconnect();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+      },
+      { threshold: 0.6 },
+    );
+    load.observe(stage.current!);
+    start.observe(stage.current!);
+    return () => {
+      load.disconnect();
+      start.disconnect();
+      cancelAnimationFrame(running.current);
+    };
+  }, [draw, play]);
+
+  const grab = (event: PointerEvent<HTMLDivElement>) => {
+    stop();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    held.current = { x: event.clientX, from: time.current, width: event.currentTarget.clientWidth };
+  };
+  const drag = (event: PointerEvent) => {
+    if (!held.current) return;
+    const { x, from, width } = held.current;
+    time.current = Math.min(1, Math.max(0, from + (event.clientX - x) / width));
+    draw();
+  };
+  const drop = () => {
+    held.current = null;
+  };
+
+  return (
+    <section className="podesentar" aria-labelledby="podesentar-title">
+      <div className="podesentar-demo">
+        <div
+          className="phones"
+          ref={stage}
+          role="img"
+          aria-label="three phones playing the same film of the moon rising, in sync"
+          onPointerDown={grab}
+          onPointerMove={drag}
+          onPointerUp={drop}
+          onPointerCancel={drop}
+        >
+          {[0, 1, 2].map((i) => (
+            <div className="phone" key={i}>
+              <canvas
+                width={400}
+                height={500}
+                ref={(element) => {
+                  screens.current[i] = element;
+                }}
+              />
+            </div>
+          ))}
+        </div>
+        <p className="phones-below">
+          <button type="button" className="button" onClick={playing ? stop : play}>
+            <Icon name={playing ? "pause" : "replay"} />
+            {playing ? "pause" : "play it again"}
+          </button>
+          <span>or drag across any phone</span>
+        </p>
+      </div>
+      <div className="podesentar-words">
+        <p className="brand">
+          <img src={logo} width={32} height={32} alt="" loading="lazy" />
+          podesentar
+        </p>
+        <h2 id="podesentar-title">“it was a joke.”</h2>
+        <p className="aside">…then i overengineered it</p>
+        <p>
+          podesentar plays the same video on everyone’s phone, in sync. put a few phones side by side and it’s
+          a very small, very silly cinema.
+        </p>
+        <a className="button orange" href={links.podesentar}>
+          <Icon name="open_in_new" />
+          open podesentar.com
+        </a>
+      </div>
+    </section>
+  );
+}
