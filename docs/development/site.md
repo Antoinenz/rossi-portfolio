@@ -27,6 +27,7 @@ systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
 | `/projects` | Every project, newest first | `src/pages/Projects.tsx` |
 | `/projects/<slug>` | One project | `src/pages/Project.tsx` |
 | `/archive` | Old versions of the site and small old pages | `src/pages/Archive.tsx` |
+| `/brand` | Icon, name, colours and fonts, with files | `src/pages/Brand.tsx`, [the guide](../brand/README.md) |
 | `/archive/<name>/` | The old sites themselves, plain files | [`archive/`](../../archive/README.md) |
 | anything else | 404 | `src/pages/NotFound.tsx` |
 

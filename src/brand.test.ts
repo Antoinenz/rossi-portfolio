@@ -29,15 +29,13 @@ test("the icons that index.html asks for are there", () => {
 });
 
 test("the words on every colour can be read", () => {
-  const brightness = (hex: string) => {
-    const [r, g, b] = [1, 3, 5].map((at) => {
-      const part = parseInt(hex.slice(at, at + 2), 16) / 255;
-      return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
+  const brightness = (hex: string) =>
+    [0.2126, 0.7152, 0.0722].reduce((sum, weight, index) => {
+      const part = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+      return sum + weight * (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4);
+    }, 0);
   for (const { name, hex, dark: night } of [...light, ...dark]) {
-    const [low, high] = [brightness(hex), brightness(night ? "#FFFFFF" : "#26214D")].sort((a, b) => a - b);
-    expect((high + 0.05) / (low + 0.05), name).toBeGreaterThan(4.5);
+    const both = [brightness(hex), brightness(night ? "#FFFFFF" : "#26214D")];
+    expect((Math.max(...both) + 0.05) / (Math.min(...both) + 0.05), name).toBeGreaterThan(4.5);
   }
 });
