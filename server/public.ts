@@ -73,12 +73,14 @@ const before: Record<string, string> = {
   "/mine/change_log": "/archive/change-log/",
   "/mine/checkbox": "/archive/checkbox/",
   "/mine/clock": "/archive/clock/",
+  "/mine/encryptit": "/archive/encryptit/",
   "/mine/image_styler": "/archive/image-styler/",
   "/mine/mindreader": "/archive/mind-reader/",
   "/mine/multipleWindow3dScene": "/archive/multiple-windows/",
   "/mine/surface": "/archive/surface/",
   "/mine/time_alive": "/archive/time-alive/",
   "/mine/videocompressor": "/archive/video-compressor/",
+  "/surf": "/archive/surf/",
 };
 
 /** Where an address really lives, if that's somewhere else. Every page has one address. */

@@ -4,10 +4,12 @@ import home2025 from "../assets/archive/2025.webp";
 import home2026 from "../assets/archive/2026.webp";
 import changeLog from "../assets/archive/change-log.webp";
 import clock from "../assets/archive/clock.webp";
+import encryptit from "../assets/archive/encryptit.webp";
 import imageStyler from "../assets/archive/image-styler.webp";
 import invite from "../assets/archive/invite.webp";
 import mindReader from "../assets/archive/mind-reader.webp";
 import pageNotFound from "../assets/archive/page-not-found.webp";
+import surf from "../assets/archive/surf.webp";
 import surface from "../assets/archive/surface.webp";
 import timeAlive from "../assets/archive/time-alive.webp";
 import videoCompressor from "../assets/archive/video-compressor.webp";
@@ -51,6 +53,13 @@ export const small: Old[] = [
     date: "June 2025",
   },
   {
+    path: "/archive/encryptit/",
+    name: "encryptit",
+    text: "Locks files with a password, and opens them again. They never leave your computer.",
+    picture: encryptit,
+    date: "May 2025",
+  },
+  {
     path: "/archive/mind-reader/",
     name: "Mind Reader",
     text: "Type a number and it tells you which number you’re thinking of. It’s never been wrong.",
@@ -91,6 +100,13 @@ export const small: Old[] = [
     text: "One of my first JavaScript pages. You can change the font and colours, and some of it doesn’t work.",
     picture: clock,
     date: "July 2024",
+  },
+  {
+    path: "/archive/surf/",
+    name: "Surf",
+    text: "The wind forecast for Les Sables d’Olonne, and a camera on the beach. There used to be three.",
+    picture: surf,
+    date: "June 2024",
   },
   {
     path: "/archive/change-log/",

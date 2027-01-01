@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="robots" content="noindex">
+        <link rel="stylesheet" href="/archive/lib/fonts/inter.css">
+        <link rel="stylesheet" href="/archive/lib/video-js/video-js.min.css">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="/archive/back.css">
+        <title>Les Sables Dashboard</title>
+    </head>
+    <body>
+
+        <div class="card">
+            <h2>Les Sables Dashboard</h2>
+
+            <div class="card2 card_recorded">
+                <h3>Windguru</h3>
+
+                <div class="forecast">
+                    <script id="wg_fwdg_48522_100_1725197774115">
+                        (function (window, document) {
+                          var loader = function () {
+                            var arg = ["s=48522" ,"m=100","mw=84","uid=wg_fwdg_48522_100_1725197774115" ,"wj=knots" ,"tj=c" ,"waj=m" ,"tij=cm" ,"odh=3" ,"doh=21" ,"fhours=240" ,"hrsm=2" ,"vt=forecasts" ,"lng=en" ,"idbs=1" ,"ts=2" ,"p=WINDSPD,GUST,SMER,RATING,HTSGW,PERPW,TMPE,TCDC,APCP1s"];
+                            var script = document.createElement("script");
+                            var tag = document.getElementsByTagName("script")[0];
+                            script.src = "https://www.windguru.cz/js/widget.php?"+(arg.join("&"));
+                            tag.parentNode.insertBefore(script, tag);
+                          };
+                          window.addEventListener ? window.addEventListener("load", loader, false) : window.attachEvent("onload", loader);
+                        })(window, document);
+                    </script>
+                </div>
+                <a href="https://www.windguru.cz/station/4882" target="_blank" rel="noopener">Live Wind</a>
+            </div>
+            <br>
+            <div class="card2 card_live">
+                <h3>Cameras</h3>
+                <div class="viewsurf_video">
+                    <video
+                        id="my-video3"
+                        class="video-js viewsurf_stream"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-setup='{}'
+                        autoplay
+                    >
+                        <source src="https://ds2-cache.quanteec.com/contents/encodings/live/22fe66d0-dd4f-45a3-3332-3130-6d61-63-a6ab-7a9db0ee0884d/master.m3u8" type="application/x-mpegURL">
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <a class="rossi-back" href="/archive">Back to the archive</a>
+        <script src="/archive/lib/video-js/video.min.js"></script>
+    </body>
+</html>

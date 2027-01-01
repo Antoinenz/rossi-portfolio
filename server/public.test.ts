@@ -76,6 +76,7 @@ test.each([
   ["/mine/clock", "/archive/clock/"],
   ["/mine/clock/", "/archive/clock/"],
   ["/mine/time_alive/index.html", "/archive/time-alive/"],
+  ["/surf/", "/archive/surf/"],
   ["/archive/clock", "/archive/clock/"],
   ["/archive/clock/index.html", "/archive/clock/"],
 ])("%s moves to %s", async (path, location) => {

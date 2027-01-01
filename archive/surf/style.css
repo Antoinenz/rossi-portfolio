@@ -1,0 +1,124 @@
+body {
+    background: rgb(54, 112, 122);
+    background-image: url('image.webp');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    font: normal 25px inter, arial, helvetica;
+}
+
+h1 {
+    font: bold 50px inter, arial, helvetica; color: white;
+    text-align: center;
+    text-shadow: 0px 0px 20px black;
+    transform: translate(0px, -40px);
+}
+
+h2 {
+    text-shadow: 0px 0px 20px black;
+}
+
+h3 {
+    margin: 20px 0px 5px 0px;
+}
+
+p {
+    font: normal 25px inter, arial, helvetica;
+}
+
+.card {
+    /*
+    background-color: #3333337c;
+    border-radius: 35px;
+    */
+    padding: 0px 20px 0px 20px;
+    width: 90%;
+    max-width: 1000px;
+    text-align: center;
+    margin: 0 auto;
+    color: white;
+    /* 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0px 0px 10px 0.2px #1F2838;
+    */
+}
+
+.card2 {
+    box-shadow: 0px 0px 50px 1px #1F2838;
+    border-radius: 25px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0px 30px 0px;
+    background-color: #0000004e;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+}
+
+@media screen and (max-width: 1400px) {
+    body {
+        font-size: 20px; /* Adjust this value as needed */
+    }
+
+    h1 {
+        font-size: 30px; /* Adjust this value as needed */
+        transform: translate(0px, -15px);
+        padding: 0px 20px 0px 20px;
+    }
+
+    h2 {
+        font-size: 25px; /* Adjust this value as needed */
+    }
+
+    h3 {
+        font-size: 20px; /* Adjust this value as needed */
+    }
+
+    p {
+        font-size: 15px; /* Adjust this value as needed */
+    }
+}
+
+.card a {
+    display: block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    margin: 10px 0px 0px 0px;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+    outline: 0px solid #f2f2f250;
+    width: 270px;
+    background: #48606d4f;
+    box-shadow: 0px 0px 50px 0.2px #1f28388f;
+}
+
+.card a:hover {
+    background: #48606D;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    outline: 5px solid #f2f2f250;
+    transform: scale(1.05);
+}
+
+.forecast {
+    width: 95%;
+    margin: 10px 20px 0px 20px;
+}
+
+.viewsurf_video {
+    width: 95%;
+    /* height: calc(100% * 4 / 5); */
+    margin: 10px 20px 10px 20px; 
+
+}
+
+.viewsurf_stream {
+    width: 100%;
+    height: 535px;
+    overflow: hidden;
+    object-fit: cover;
+}
