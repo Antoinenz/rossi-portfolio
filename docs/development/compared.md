@@ -1,44 +1,32 @@
 # Compared with vincelinise.com
 
-Every part of the two sites side by side, 1 January 2027, measured in the browser at 393 and 1674 px and looked at from 393 to 1440: sizes, weights, spacing, colours, and what each control does.
+`.` uses [Vince Linise's own code](https://github.com/ecnivtwelve/vincelinise.com). Two reviews on 2 January 2027 went through it line by line against his repo and his live site: every class, every computed style from 320 to 1920 wide, and every animation frame by frame. Everything they found is either fixed or in the table below.
 
 His pages: home, projects, seven project pages, articles, a page per article, 404.
 Ours: home, projects, a page per project, archive, 404.
 
-## Changed to match
+## The same, measured
 
-| Part | Was | Now, like his |
-|---|---|---|
-| Top bar | Home, Projects, Photos and CV, which only scrolled the page | Real pages only: Home, Projects, Archive |
-| Bar size | One size | 56 px, tucks in to 48 px and gets narrower once you scroll. 8 px from the top on a phone |
-| Bar, page you're on | Followed the scroll | Grey pill on the page you're on. Clicking it goes to the top |
-| Between pages | One page | The bar stays put and only the page under it changes |
-| Outside links, CV | Same tab | New tab |
-| "My CV" in the hero | Jumped down the page | Opens the PDF |
-| Project cards | Links to GitHub | Lead to a page about the project |
-| Base text | 17 px | 16 px, 18 px in the part about me |
-| Headings | 46 px, 19 px under it | 48 px, 20 px under it |
-| Cards | 14 px corners, 168 px pictures, 14 px apart | 12 px corners, 152 px pictures, 8 px apart |
-| Skill logos | 40 px | 48 px |
-| Entrances | Only some parts | Each part springs in, once |
-| Icons behind the portrait | Small and faint | Bigger and clearer |
-| Footer | Less room | 80 px of room, medium weight links |
-| Wrong address | Plain text | A proper 404 page |
-| Project page | None | Its own sky colour, banner, icon over the edge, pills, tools, story, next and previous |
+- Sizes, spacing, type, corners and shadows of every part of the home page, the list, the project pages and the 404
+- Each entrance: start time and curve, and that it plays again when scrolling back
+- The top bar narrowing, the skill panels, the map, the polaroids turning with the scroll, the scrolling itself
+- Hover and press of cards, buttons, links and photos
+- Moving between pages, back and forward
 
 ## Left different on purpose
 
 | Part | His | Ours | Why |
 |---|---|---|---|
-| Blues and ink | His own | From Antoine's CV | The CV and the site belong together |
-| Scrolling | Lenis, a script that smooths it | The browser's own | Works with every mouse, trackpad and screen reader |
-| Skills | A second click closes the panel. Hidden on phones | Stays open, also on phones | Closing it made the page jump about 450 px |
-| Photos | lightGallery with thumbnails and zoom | Own viewer: arrows, swipe, esc | No outside library for three controls |
-| Icons behind the portrait | Drift forever | Follow the mouse | Nothing moves for more than 5 seconds without a way to stop it |
-| Name in the footer | Cut off | Fits | It's a name |
-| Faded text | 60% opacity, below AA | Solid grey, above 4.5:1 | Readable outside |
-| Touch targets | 36 px in the top bar | 44 px | Thumbs |
-| Title, description and preview per page | One for the whole site | One per page | Links look right when shared |
-| Articles | Yes | No | There are none yet. The bar only has pages that exist |
-| Projects page | A grid | A timeline by year and month | Antoine asked for one |
-| Archive | None | Old versions of the site | Same |
+| Theme | Light | Light and dark, with a switch in the footer | Asked for |
+| "I also run" logos | One colour | Full colour | Asked for |
+| Map | France, the line goes his way | New Zealand and France, the line starts in Auckland | His life, and New Zealand is a taller country |
+| Name in the footer | His name, drawn | Same letter height, so a longer name | Asked for |
+| Project icons | Cut-out drawings | Rounded app icons with a shadow | Asked for |
+| Covers | Drawn for each project | Made from each app's own screens, lower down so the top bar doesn't cover them | Asked for |
+| Top bar | Articles | Archive, and 12 px wider on each side | There are no articles, and the names are longer |
+| Faded text | 60% | 65% | 60% is below the contrast minimum |
+| Links and dots | As big as they look | A bigger invisible area around them | Thumbs |
+| Photos in the collage | Stretched to fit | Cropped | His photos came in the right shape already |
+| Long names in the list on a phone | Cut off with "…" | On two lines | "Tagsort, Tagfill and Tagedit" would lose its end |
+| Reduced motion | Everything still moves | Nothing moves by itself | For people who get sick from it |
+| Photo viewer, by keyboard | Focus is lost when it closes | Goes back to the photo | Otherwise Tab starts from the top again |
