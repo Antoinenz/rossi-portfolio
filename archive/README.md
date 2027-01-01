@@ -22,15 +22,19 @@ Changed on every page: `noindex`, and a button back to the archive (`back.css`).
 | `checkbox` | `mine/checkbox` | Nothing else. |
 | `invite` | `invite` | jQuery is local, smaller background. |
 | `multiple-windows` | `mine/multipleWindow3dScene` | Nothing else. By [bgstaal](https://github.com/bgstaal/multipleWindow3dScene), MIT. |
+| `mind-reader` | `mine/mindreader` | The program runs in the page (from its `run.py`) instead of being a download: an unsigned `.exe`, with a video that shows how to click past the Windows warning, gets a domain on blocklists. Out: reviews "by" real people who never wrote them. |
+| `surface` | `mine/surface` | Videos from 22 MB to 0.5 MB. The close buttons and one video pointed at files that didn't exist. "Buy Now" goes to the Surface page, because the products are gone. Videos, pictures and descriptions are Microsoft's. |
 | `page-not-found` | `404.shtml` | Icons are local. The system font instead of PolySans Trial, which can't be handed out. |
 | `video-compressor` | `mine/videocompressor` | It had stopped working. ffmpeg.wasm's small part is local now and the big part (`@ffmpeg/core`, 32 MB) still comes from jsDelivr when somebody picks a video. |
+
+## Here, but not in the list
+
+`checkbox` and `multiple-windows` stay online at their addresses. Antoine doesn't want them promoted.
 
 ## Left out
 
 - `mine/amazon`: copies Amazon's sign-in page. Browsers and hosts treat that as phishing, whatever it was for.
 - `mine/spotify-videos`: has a Google API key in it.
-- `mine/mindreader`: downloads a Windows program, and quotes real people who never said that.
-- `mine/surface`: 22 MB of Microsoft's own videos.
 - `mine/blackmarket`, `mine/gender_calculator`, `mine/newproject`, `mine/roblox`: jokes that don't read well next to a CV.
 - `mine/guess-the-song`, `mine/energymonitor`, `mine/bustimetable`, `surf`, `shortlink`: need a server or a feed that's gone.
 - Pages made for family.

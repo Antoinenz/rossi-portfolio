@@ -6,11 +6,13 @@ import changeLog from "../assets/archive/change-log.webp";
 import clock from "../assets/archive/clock.webp";
 import imageStyler from "../assets/archive/image-styler.webp";
 import invite from "../assets/archive/invite.webp";
+import mindReader from "../assets/archive/mind-reader.webp";
 import pageNotFound from "../assets/archive/page-not-found.webp";
+import surface from "../assets/archive/surface.webp";
 import timeAlive from "../assets/archive/time-alive.webp";
 import videoCompressor from "../assets/archive/video-compressor.webp";
 
-/** The sites themselves are in archive/ at the top of the repo. */
+/** The sites themselves are in archive/ at the top of the repo. Two are there but not in here: see its README. */
 export type Old = { path: string; name: string; text: string; picture: string; date?: string };
 
 export const homepages: Old[] = [
@@ -47,6 +49,13 @@ export const small: Old[] = [
     text: "Gets a video under 10 MB, so you can send it on Discord.",
     picture: videoCompressor,
     date: "June 2025",
+  },
+  {
+    path: "/archive/mind-reader/",
+    name: "Mind Reader",
+    text: "Type a number and it tells you which number you’re thinking of. It’s never been wrong.",
+    picture: mindReader,
+    date: "May 2025",
   },
   {
     path: "/archive/page-not-found/",
@@ -89,5 +98,12 @@ export const small: Old[] = [
     text: "What I’d changed on the homepage, and what I was planning to.",
     picture: changeLog,
     date: "November 2023",
+  },
+  {
+    path: "/archive/surface/",
+    name: "Microsoft Surface",
+    text: "A shop page for laptops I don’t sell. The videos and the sales talk are Microsoft’s.",
+    picture: surface,
+    date: "June 2023",
   },
 ];
