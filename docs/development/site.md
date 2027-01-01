@@ -149,7 +149,7 @@ The script stops if the contact part of the CV has a different layout, instead o
 
 ## Old addresses
 
-The old site was at `rossi.nz/mine/`. Its small pages move to the archive, see `before` in `server/public.ts`. `/mine` itself is the home page and doesn't move: `/` used to send people there for good, and a browser that remembers that would otherwise go back and forth forever. `src/main.tsx` then puts `/` in the address bar.
+The old site was at `rossi.nz/mine/`. Its small pages move to the archive, see `before` in `server/public.ts`. `/mine` itself is the home page and doesn't move: `/` used to send people there for good, and a browser that remembers that would otherwise go back and forth forever. `src/main.tsx` then puts `/` in the address bar, and the server sends `Clear-Site-Data` so the browser forgets the old redirect.
 
 ## Worth knowing
 

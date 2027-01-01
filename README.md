@@ -10,7 +10,7 @@
 
 </div>
 
-Status: running on my server, but the address rossi.nz still has the old site.
+Live at [rossi.nz](https://rossi.nz).
 
 ## Features
 

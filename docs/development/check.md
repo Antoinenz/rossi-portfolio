@@ -78,7 +78,7 @@ At 1440 wide in light and 390 wide in dark:
 
 Both servers give the same pages. With the program on the first one stopped, the second answered within 0.2 seconds. With neither, a copy of the proxy sent the page that says so, with a 503, and left the other sites alone.
 
-A whole site was put up, asked for, taken off and brought back, on both servers. Every page and every old site has its own title and a picture of 1200 by 630 when it's shared, which `npm test` checks. The old page is still what the public sees until the DNS changes.
+A whole site was put up, asked for, taken off and brought back, on both servers. Every page and every old site has its own title and a picture of 1200 by 630 when it's shared, which `npm test` checks. rossi.nz has been this site since 2 January 2027. Every address in the sitemap was asked for on the public name, with http, `www` and the old `/mine` too.
 
 ## Not tested
 
