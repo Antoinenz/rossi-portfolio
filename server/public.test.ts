@@ -3,12 +3,13 @@ import { type IncomingHttpHeaders, request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
 import { publicServer } from "./public.ts";
 
 const files = {
   "site/index.html": "home",
   "site/404.html": "lost",
+  "site/500.html": "broken",
   "site/projects.html": "list",
   "site/projects/fidget.html": "fidget",
   "site/archive.html": "old things",
@@ -129,6 +130,18 @@ test("HEAD sends everything but the file, and nothing else is possible", async (
   for (const method of ["POST", "PUT", "DELETE", "OPTIONS"])
     expect(await ask("/", {}, method)).toMatchObject({ status: 405, headers: { allow: "GET, HEAD" } });
   expect((await ask("/%zz")).status).toBe(400);
+});
+
+test("says so on a page of its own when the server trips", async () => {
+  const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+  const broken = publicServer(() => ({ folder: join(folder, "site"), tags: null as never }));
+  await new Promise<void>((done) => broken.listen(0, "127.0.0.1", done));
+  const answer = await fetch(`http://127.0.0.1:${(broken.address() as AddressInfo).port}/projects`);
+  expect([answer.status, answer.headers.get("cache-control"), await answer.text()]).toEqual([500, "no-store", "broken"]);
+  expect(quiet).toHaveBeenCalledOnce();
+  broken.close();
+  quiet.mockRestore();
+  expect(await ask("/500")).toMatchObject({ status: 404, text: "lost" });
 });
 
 test("every answer says how careful a browser has to be", async () => {

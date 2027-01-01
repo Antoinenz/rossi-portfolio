@@ -3,7 +3,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { execFile, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { chmod, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { createServer, request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -116,7 +116,7 @@ const kettle = {
 test("starts with the projects from the repo", async () => {
   const { tools } = await client.listTools();
   expect(tools.map(({ name }) => name).sort()).toEqual(
-    ["add_picture", "add_project", "get_project", "history", "list_projects", "remove_picture", "remove_project", "undo", "update_project"],
+    "add_picture add_project get_project history list_projects list_sites remove_picture remove_project remove_site undo undo_site update_project".split(" "),
   );
   expect(client.getInstructions()).toContain("first person");
   const projects: Project[] = JSON.parse(await readFile(join(repo, "projects/projects.json"), "utf8"));
@@ -323,6 +323,45 @@ test("a write that fails changes nothing", async () => {
   expect([await json("history"), (await visit("/projects.json")).text, await readdir(join(data, "versions"))]).toEqual(before);
   expect(await readdir(join(data, "drafts"))).toEqual([]);
   await done("update_project", { slug: "fidget", line: "Works again" });
+});
+
+test("puts up the whole site of a project, and takes it off", async () => {
+  const from = join(folder, "openair");
+  await mkdir(from, { recursive: true });
+  await writeFile(join(from, "index.html"), "<title>OpenAir</title><p>Music to every speaker</p>");
+  const { stdout: pack } = await run("tar", ["-C", from, "-czf", "-", "."], { encoding: "buffer" });
+  const send = (name: string, headers = {}) =>
+    fetch(`http://127.0.0.1:${site.adminPort}/sites/${name}`, { method: "PUT", body: new Uint8Array(pack), headers });
+
+  expect((await send("openair", { origin: "https://evil.example" })).status).toBe(403);
+  const refused = await send("brand");
+  expect([refused.status, await refused.text()]).toEqual([400, expect.stringContaining("belongs to the site itself")]);
+  const taken = await send("openair");
+  expect([taken.status, await taken.text()]).toEqual([200, expect.stringContaining("https://rossi.nz/openair/ is on the site now, upload 1 with 1 files")]);
+  expect((await visit("/openair/")).text).toContain("Music to every speaker");
+
+  const at = "<loc>https://rossi.nz/openair/</loc>";
+  expect((await visit("/sitemap.xml")).text).toContain(at);
+  // The pages are all made again, and it has to stay in there, once.
+  await done("update_project", { slug: "fidget", line: "Keeps your computer up" });
+  expect((await visit("/sitemap.xml")).text.split(at)).toHaveLength(2);
+  expect((await json("list_sites")).sites).toMatchObject([{ site: "https://rossi.nz/openair/", upload: 1, files: 1 }]);
+
+  expect((await call("remove_site", { name: "openair" })).isError).toBe(false);
+  expect(await visit("/openair/")).toMatchObject({ status: 404 });
+  expect((await visit("/sitemap.xml")).text).not.toContain(at);
+  expect((await call("undo_site", { name: "openair" })).text).toContain("https://rossi.nz/openair/");
+  expect((await visit("/openair/")).status).toBe(200);
+  expect((await call("undo_site", { name: "openair" })).text).toContain("only upload");
+});
+
+test("the page for when something breaks is ready, and comes without scripts", async () => {
+  const [now] = await readdir(join(data, "site"));
+  const page = await readFile(join(data, "site", now!, "500.html"), "utf8");
+  expect(page).toContain("Something broke");
+  expect(page).not.toMatch(/<script type="module"|modulepreload/);
+  expect(page).toContain('name="robots" content="noindex"');
+  expect(await visit("/500")).toMatchObject({ status: 404 });
 });
 
 test("keeps the two sides apart", async () => {

@@ -1,8 +1,10 @@
-// The side agents use: MCP at /mcp, and /upload for pictures. There is no login, so this port stays on the LAN and the tailnet.
+// The side agents use: MCP at /mcp, /upload for pictures, and /sites/<name> for whole sites. There is no login, so this port stays on the LAN and the tailnet.
 // Any page open in a browser there could send requests too, and that's what the checks on Host and Origin stop.
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { Edits } from "./edits.ts";
+import { Refused } from "./check.ts";
+import type { HostedSites } from "./hosted.ts";
 import { buildMcp } from "./mcp.ts";
 import { mostBytes } from "./pictures.ts";
 import type { Store } from "./store.ts";
@@ -33,9 +35,9 @@ async function read(request: IncomingMessage, most: number) {
   return Buffer.concat(parts);
 }
 
-type Parts = { store: Store; edits: Edits; uploads: Uploads; address: string; hosts: string[] };
+type Parts = { store: Store; edits: Edits; uploads: Uploads; hosted: HostedSites; address: string; hosts: string[] };
 
-export function adminServer({ store, edits, uploads, address, hosts }: Parts) {
+export function adminServer({ store, edits, uploads, hosted, address, hosts }: Parts) {
   const ours = new Set(["localhost", "127.0.0.1", "[::1]", ...hosts]);
 
   async function answer(request: IncomingMessage, response: ServerResponse) {
@@ -45,13 +47,28 @@ export function adminServer({ store, edits, uploads, address, hosts }: Parts) {
     if (!allowed(request.headers, ours))
       return say(403, "This address isn't on the list (ADMIN_HOSTS), or a web page on another site asked. See docs/development/projects-mcp.md");
     const path = request.url!.split("?")[0];
-    if (path === "/") return say(200, "Projects of rossi.nz. The MCP server is at /mcp.");
+    if (path === "/") return say(200, "Projects of rossi.nz. The MCP server is at /mcp. Whole sites go to /sites/<name>.");
     if (path === "/upload") {
       if (request.method !== "POST" && request.method !== "PUT") return say(405, "only POST and PUT work here", { allow: "POST, PUT" });
       const bytes = await read(request, mostBytes);
       if (!bytes) return say(413, `bigger than ${mostBytes / 2 ** 20} MB, make the picture smaller first\n`, { connection: "close" });
       if (!bytes.length) return say(400, "nothing came in, is the file's path right?\n");
       return say(200, `upload: ${uploads.keep(bytes)}\nGive this to add_picture within an hour.\n`);
+    }
+    const [, name] = path!.match(/^\/sites\/([^/]+)\/?$/) ?? [];
+    if (name) {
+      if (request.method !== "PUT") return say(405, "send the site with PUT, as a .tar.gz", { allow: "PUT" });
+      try {
+        const { about, warnings } = await hosted.put(name, request);
+        return say(200, [
+          `${address}/${name}/ is on the site now, upload ${about.number} with ${about.files} files.`,
+          ...warnings.map((warning) => `Warning: ${warning}`),
+          "",
+        ].join("\n"));
+      } catch (error) {
+        if (!(error instanceof Refused)) throw error;
+        return say(400, `Nothing was changed.\n${error.message}\n`, { connection: "close" });
+      }
     }
     if (path !== "/mcp") return say(404, "not found");
     if (request.method !== "POST") return say(405, "only POST works here", { allow: "POST" });
@@ -66,7 +83,7 @@ export function adminServer({ store, edits, uploads, address, hosts }: Parts) {
     }
 
     // Nothing is kept between requests, so each one gets a server of its own.
-    const server = buildMcp(store, edits, address, `http://${request.headers.host}/upload`);
+    const server = buildMcp({ store, edits, hosted, address, here: `http://${request.headers.host}` });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     response.on("close", () => {
       void transport.close();

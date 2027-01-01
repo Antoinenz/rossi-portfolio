@@ -1,7 +1,7 @@
 // The side visitors see: the finished files, and nothing else.
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { type FileHandle, open } from "node:fs/promises";
+import { type FileHandle, open, readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { extname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -9,7 +9,9 @@ import { pipeline } from "node:stream/promises";
 /** A finished site, and what's already known about its files. */
 export type Site = { folder: string; tags: Map<string, string> };
 
-const types: Record<string, string> = {
+/** Files visitors can get. Anything else looks like it isn't there. */
+export const types: Record<string, string> = {
+  ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
   ".gif": "image/gif",
   ".html": "text/html; charset=utf-8",
@@ -18,17 +20,24 @@ const types: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".m4a": "audio/mp4",
+  ".map": "application/json; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".mp3": "audio/mpeg",
   ".mp4": "video/mp4",
   ".otf": "font/otf",
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".ttf": "font/ttf",
   ".tsv": "text/tab-separated-values; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
+  ".vtt": "text/vtt; charset=utf-8",
   ".wasm": "application/wasm",
   ".webm": "video/webm",
   ".webmanifest": "application/manifest+json",
   ".webp": "image/webp",
+  ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".xml": "application/xml; charset=utf-8",
 };
@@ -51,7 +60,7 @@ async function find({ folder }: Site, path: string): Promise<Found | null> {
   return null;
 }
 
-async function exists(site: Site, path: string) {
+export async function exists(site: Site, path: string) {
   const found = await find(site, path);
   await found?.file.close();
   return !!found;
@@ -68,7 +77,7 @@ async function tagOf({ folder, tags }: Site, path: string) {
 }
 
 /** Where the pages of the old rossi.nz are now. */
-const before: Record<string, string> = {
+export const before: Record<string, string> = {
   "/invite": "/archive/invite/",
   "/mine/change_log": "/archive/change-log/",
   "/mine/checkbox": "/archive/checkbox/",
@@ -94,7 +103,7 @@ async function moved(site: Site, path: string): Promise<string | null> {
   if (path.startsWith("/archive/") && path !== "/archive/") {
     return !path.endsWith("/") && (await exists(site, `${path}/index.html`)) ? `${path}/` : null;
   }
-  if (path.endsWith(".html")) return path !== "/404.html" && (await exists(site, path)) ? path.slice(0, -".html".length) : null;
+  if (path.endsWith(".html")) return !/^\/(404|500)\.html$/.test(path) && (await exists(site, path)) ? path.slice(0, -".html".length) : null;
   const bare = path.slice(0, -1);
   return path.length > 1 && path.endsWith("/") && (await exists(site, `${bare}.html`)) ? bare : null;
 }
@@ -104,9 +113,21 @@ async function pageOrFile(site: Site, path: string) {
   // it would go back and forth forever.
   if (path === "/mine" || path === "/mine/") return find(site, "/index.html");
   if (path.endsWith("/")) return path === "/" || path.startsWith("/archive/") ? find(site, `${path}index.html`) : null;
-  if (path === "/404" || path === "/404.html") return null;
+  if (/^\/(404|500)(\.html)?$/.test(path)) return null;
   return (await find(site, path)) ?? (await find(site, `${path}.html`));
 }
+
+/** The same two questions for the site of another project, which is a folder with pages and folders in it. */
+async function movedInside(site: Site, name: string, rest: string | undefined): Promise<string | null> {
+  if (!rest) return `/${name}/`;
+  if (rest.endsWith("/index.html")) return (await exists(site, rest)) ? `/${name}${rest.slice(0, -"index.html".length)}` : null;
+  if (rest.endsWith("/")) return !(await exists(site, `${rest}index.html`)) && (await exists(site, `${rest.slice(0, -1)}.html`)) ? `/${name}${rest.slice(0, -1)}` : null;
+  const there = (await exists(site, rest)) || (await exists(site, `${rest}.html`));
+  return !there && (await exists(site, `${rest}/index.html`)) ? `/${name}${rest}/` : null;
+}
+
+const pageInside = async (site: Site, rest: string) =>
+  rest.endsWith("/") ? find(site, `${rest}index.html`) : ((await find(site, rest)) ?? (await find(site, `${rest}.html`)));
 
 /** The one part of a file that was asked for. More than one at a time gets the whole file, which is allowed. */
 function partOf(header: string | undefined, size: number): { start: number; end: number } | "none" | null {
@@ -121,7 +142,10 @@ function partOf(header: string | undefined, size: number): { start: number; end:
 const matches = (header: string | undefined, tag: string) =>
   header === "*" || !!header?.split(",").some((one) => one.trim().replace(/^W\//, "") === tag);
 
-async function answer(site: Site, request: IncomingMessage, response: ServerResponse) {
+/** The site of a project at /<name>/, if there is one. */
+export type Inside = (name: string) => Site | undefined;
+
+async function answer(main: Site, inside: Inside, request: IncomingMessage, response: ServerResponse) {
   const say = (status: number, text: string, headers = {}) => {
     response.writeHead(status, { ...always, "content-type": "text/plain; charset=utf-8", "cache-control": "no-cache", ...headers });
     response.end(request.method === "HEAD" ? undefined : text);
@@ -137,11 +161,15 @@ async function answer(site: Site, request: IncomingMessage, response: ServerResp
   }
   if (!path.startsWith("/")) return say(400, "that address can't be read");
 
-  const to = await moved(site, path);
+  const [, name = "", rest] = path.match(/^\/([^/]+)(\/.*)?$/s) ?? [];
+  const theirs = path.includes("//") ? undefined : inside(name);
+  const to = theirs ? await movedInside(theirs, name, rest) : await moved(main, path);
   if (to) return say(308, "moved", { location: to.split("/").map(encodeURIComponent).join("/") + (query ? `?${query}` : "") });
 
-  const page = await pageOrFile(site, path);
-  const found = page ?? (await find(site, "/404.html"));
+  const page = theirs ? await pageInside(theirs, rest!) : await pageOrFile(main, path);
+  const lost = page ?? (theirs && (await find(theirs, "/404.html")));
+  const site = theirs && lost ? theirs : main;
+  const found = lost ?? (await find(main, "/404.html"));
   if (!found) return say(404, "not found");
   const { file, size } = found;
   try {
@@ -149,7 +177,7 @@ async function answer(site: Site, request: IncomingMessage, response: ServerResp
     const headers = {
       ...always,
       "content-type": types[extname(found.path)],
-      "cache-control": page && path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
+      "cache-control": page && !theirs && path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
       etag: tag,
       ...(page && { "accept-ranges": "bytes" }),
     };
@@ -170,14 +198,15 @@ async function answer(site: Site, request: IncomingMessage, response: ServerResp
   }
 }
 
-export const publicServer = (site: () => Site) =>
+export const publicServer = (site: () => Site, inside: Inside = () => undefined) =>
   createServer((request, response) => {
-    answer(site(), request, response).catch((error) => {
+    answer(site(), inside, request, response).catch(async (error) => {
       // A visitor who leaves halfway isn't a problem.
       if (error.code === "ERR_STREAM_PREMATURE_CLOSE") return;
       console.error(error);
       if (response.headersSent) return response.destroy();
-      response.writeHead(500, { ...always, "content-type": "text/plain; charset=utf-8" });
-      response.end("something broke");
+      const page = await readFile(join(site().folder, "500.html")).catch(() => null);
+      response.writeHead(500, { ...always, "content-type": page ? types[".html"] : types[".txt"], "cache-control": "no-store" });
+      response.end(request.method === "HEAD" ? undefined : (page ?? "something broke"));
     });
   });

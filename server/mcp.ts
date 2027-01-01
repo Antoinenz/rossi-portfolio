@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Project } from "../src/projects.ts";
 import { limits, picturesOf, Refused, statuses } from "./check.ts";
 import type { Done, Edits } from "./edits.ts";
+import { type HostedSites, most } from "./hosted.ts";
 import { mostBytes } from "./pictures.ts";
 import type { Store } from "./store.ts";
 
@@ -14,7 +15,8 @@ const about =
   "and ask Antoine if you aren't sure that he wants it on there. " +
   "For a new project: list_projects to see if it's there already, get_project on one that looks like it to see how they are written, " +
   "add_project, then add_picture for the icon, the banner and one or two screenshots. " +
-  "Every change has a number, and undo takes it back.";
+  "Every change has a number, and undo takes it back. " +
+  "A project that needs a website of its own, without a server behind it, can have one here at /<name>/ instead of on a subdomain: list_sites says how.";
 
 const writing =
   "HOW TO WRITE: as Antoine, in the first person (\"I made it because…\"), for somebody who has never heard of the project. " +
@@ -85,7 +87,10 @@ const guarded = <A>(tool: (input: A) => unknown) => async (input: A) => {
   }
 };
 
-export function buildMcp(store: Store, edits: Edits, address: string, uploadTo: string) {
+type Parts = { store: Store; edits: Edits; hosted: HostedSites; address: string; here: string };
+
+export function buildMcp({ store, edits, hosted, address, here }: Parts) {
+  const uploadTo = `${here}/upload`;
   const server = new McpServer({ name: "rossi-nz", version: "0.1.0" }, { instructions: `${about}\n\n${writing}` });
   const pageOf = (name: string) => `${address}/projects/${name}`;
   const withPage = (project: Project) => ({ page: pageOf(project.slug), ...project });
@@ -265,6 +270,63 @@ export function buildMcp(store: Store, edits: Edits, address: string, uploadTo: 
       annotations: { ...writes, destructiveHint: true },
     },
     guarded(async (input) => report(await edits.undo(input.change))),
+  );
+
+  const siteOf = ({ name, number, at, files, size }: ReturnType<HostedSites["list"]>[number]) => ({
+    site: `${address}/${name}/`,
+    upload: number,
+    since: at,
+    files,
+    kB: Math.round(size / 1024),
+  });
+  const siteName = z.strictObject({ name: z.string().describe("The part of the address after rossi.nz, like openair.") });
+
+  server.registerTool(
+    "list_sites",
+    {
+      description:
+        "The whole sites that are hosted here, each at /<name>/, and how to put one up. For a project's own website, when that's only files: HTML, CSS, scripts, pictures. " +
+        "Something that needs a server gets a subdomain instead. Ask Antoine before you put up a new one.",
+      annotations: reads,
+    },
+    () =>
+      guarded(() => ({
+        sites: hosted.list().map(siteOf),
+        how_to_put_one_up: [
+          `Build it for the address it will have. With Vite that's base: "/<name>/" in its config. Links without a slash in front work too.`,
+          `Send the folder that has index.html in it: tar -C dist -czf - . | curl -T - ${here}/sites/<name>`,
+          `The same command again replaces it. At most ${most.packed / 2 ** 20} MB, and big downloads belong in a GitHub release.`,
+          "404.html in it is shown for addresses it doesn't have. /about finds about.html, and a folder finds its index.html.",
+          "Give it a title, a description, a canonical address and an og:image, since it's public.",
+          `Then put its address in the project's links with update_project, as the first one: {"label": "Open the website", "href": "${address}/<name>/"}.`,
+        ],
+      }))(undefined),
+  );
+
+  server.registerTool(
+    "undo_site",
+    {
+      description: `Puts the upload before the last one back, for the site of a project. Also brings back a site that was taken off. The last ${most.kept} uploads are kept.`,
+      inputSchema: siteName,
+      annotations: { ...writes, destructiveHint: true },
+    },
+    guarded(async ({ name }) => {
+      const now = await hosted.undo(name);
+      return now ? { put_back: siteOf(now) } : `/${name}/ is off the site again.`;
+    }),
+  );
+
+  server.registerTool(
+    "remove_site",
+    {
+      description: "Takes the whole site of a project off. Only when Antoine asked for it. undo_site brings it back. The project's page stays, so take the link off with update_project.",
+      inputSchema: siteName,
+      annotations: { ...writes, destructiveHint: true },
+    },
+    guarded(async ({ name }) => {
+      await hosted.remove(name);
+      return `${address}/${name}/ answers 404 now. undo_site brings it back.`;
+    }),
   );
 
   return server;

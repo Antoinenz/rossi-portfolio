@@ -1,5 +1,5 @@
 // Puts the parts together: the projects, the pages made from them, and a server for each side.
-import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -7,9 +7,11 @@ import { fileURLToPath } from "node:url";
 import { writePages } from "../scripts/pages.mjs";
 import { adminServer } from "./admin.ts";
 import { openEdits } from "./edits.ts";
+import { type HostedSites, openHosted } from "./hosted.ts";
 import { openOutside, type Ways } from "./outside.ts";
 import { publicServer, type Site } from "./public.ts";
 import { openStore, type Publish } from "./store.ts";
+import { inTurn } from "./turn.ts";
 import { openUploads } from "./uploads.ts";
 
 const repo = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
@@ -54,7 +56,20 @@ export async function start({
   await rm(sites, { recursive: true, force: true });
   await mkdir(sites, { recursive: true });
   let site: Site;
+  let hosted: HostedSites | undefined;
   let last: string | undefined;
+
+  const oneMap = inTurn();
+  /** Search engines hear about the sites of other projects too. */
+  const mapSites = () => oneMap(async () => {
+    const file = join(site.folder, "sitemap.xml");
+    const own = (await readFile(file, "utf8")).replace(/^.*<loc>https:\/\/[^/]+\/[^/<]+\/<\/loc>.*\n/gm, "");
+    const theirs = (hosted?.list() ?? []).filter(({ listed }) => listed);
+    const lines = theirs.map(({ name }) => `  <url><loc>${address}/${name}/</loc></url>\n`).join("");
+    await writeFile(`${file}.new`, own.replace("</urlset>", () => `${lines}</urlset>`));
+    await rename(`${file}.new`, file);
+    site.tags.delete("/sitemap.xml");
+  });
 
   const publish: Publish = async (version) => {
     const folder = await mkdtemp(join(sites, "site-"));
@@ -68,16 +83,24 @@ export async function start({
       const old = last;
       last = site?.folder;
       site = { folder, tags: new Map() };
+      await mapSites();
       // The one before stays until the next change, for requests that are halfway.
       if (old) await rm(old, { recursive: true, force: true }).catch(console.error);
     };
   };
 
   const store = await openStore({ dir: data, seed, publish });
+  hosted = await openHosted({
+    data,
+    drafts: store.drafts,
+    taken: (path) => access(join(site.folder, path)).then(() => true, () => false),
+    changed: mapSites,
+  });
+  await mapSites();
   const uploads = openUploads();
   const edits = openEdits(store, openOutside(ways), uploads);
-  const visitors = publicServer(() => site);
-  const agents = adminServer({ store, edits, uploads, address, hosts: adminHosts });
+  const visitors = publicServer(() => site, hosted.find);
+  const agents = adminServer({ store, edits, uploads, hosted, address, hosts: adminHosts });
 
   return {
     port: await listen(visitors, port, host),
