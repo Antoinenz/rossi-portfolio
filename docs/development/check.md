@@ -12,7 +12,7 @@ Override, asked for by Antoine: copy vincelinise.com. That covers R-30 (clone), 
 | R-03 mobile | PASS, no sideways scrolling or clipped text at 360, 390, 820, 1024 and 1280x640. Targets are at least 44 px |
 | R-17, R-36 numbers and claims | PASS, the only figure is 18,905 km, worked out from the two coordinates |
 | R-18 testimonials | PASS, there are none |
-| R-23 assets | PASS, every picture, icon and logo already existed. The portrait is a stand-in from an older CV and is documented as one |
+| R-23 assets | PASS, every picture, icon and logo already existed. The portrait is Antoine's own photo, with the background removed and the white balance corrected |
 | R-24, R-26 links and controls | PASS, 4 anchors and 13 outside pages all answer, and no control is dead |
 | R-25 contrast | PASS, 122 texts measured. The lowest is 4.46:1 on large text |
 | R-27 states | PASS, nothing is fetched as data. Pictures and the film have a coloured placeholder while they load |
@@ -63,7 +63,8 @@ PASS. ENERGY 2, RHYTHM 3, MOTION 2. Each screen has one focal point, blue is the
 ## Clicked
 
 - Nav: name, home, projects, photos and cv each land in the right place, and the right tab lights up
-- Hero: projects, my cv
+- Hero: Projects, My CV
+- `cv.pdf` opens from the experience section and the footer, with none of the private details in its text
 - Skills: all five by mouse, left arrow wraps around, home key goes to the first
 - Photos: all five open, next, previous, arrow key, close, esc, and the focus goes back to the photo
 - Phones: start by themselves, pause, play again, stop at the end, dragging one moves all three

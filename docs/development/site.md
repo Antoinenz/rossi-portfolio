@@ -42,10 +42,21 @@ The layout, proportions and the order of the sections follow his site. The code 
 - The film plays once (4 seconds) and has a pause button. Nothing else runs for longer than that. The original's icons drift forever, these follow the mouse instead.
 - With reduced motion on, only fades are left and the film waits for the button. Without JavaScript the whole page is still there.
 
-## Stand-ins
+## Words
 
-- `assets/pictures/portrait.webp` and `avatar.webp` come from an older CV picture. Replace both when the new one arrives: a cut-out with a transparent background, about 640 px wide, and a 112 px square.
-- "my cv" goes to the education and experience sections, and the PDF is by email, until there is a current CV to host.
+Normal sentence case.
+
+## Portrait and CV
+
+- `assets/source/portrait-cut.png` is the full-size cut-out. The background was removed on our own machines, and the white balance is the only other change: red x0.95, blue x1.14, in linear light. A full correction to the shirt (blue x1.34) made the skin pink.
+- `pictures/portrait.webp`, `pictures/avatar.webp` and `source/cv-photo.png` are crops of it.
+- `public/cv.pdf` is made from the private CV repo, which needs `npm ci` once, and takes about a minute on the Pi:
+
+```sh
+CHROME=/path/to/chrome node scripts/public-cv.mjs <checkout of Antoinenz/cv>
+```
+
+It leaves out the phone number, age, school names, the name of the bakery and every cover letter. Check the PDF before publishing when the CV changes: the script matches on those names.
 
 ## Checked on 1 January 2027
 
