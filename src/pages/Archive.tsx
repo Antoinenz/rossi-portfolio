@@ -1,60 +1,55 @@
 import { homepages, type Old, small } from "../archive";
-import { Icon } from "../parts/Icon";
-import { Rise } from "../parts/Rise";
+import Footer from "../components/Footer/Footer";
+import { Archive as ArchiveIcon } from "../components/Icons/papicons";
+import Image from "../components/Image";
+import Row from "../components/Row";
 
-const soon = { once: true, amount: 0 };
-
-function Small({ old }: { old: Old }) {
-  return (
-    <a className="old-row" href={old.path}>
-      <img src={old.picture} width={660} height={413} alt="" loading="lazy" />
-      <span>
-        <span className="old-top">
-          <strong>{old.name}</strong>
-          <span>{old.date}</span>
-        </span>
-        <span>{old.text}</span>
-      </span>
-    </a>
-  );
-}
+const List = ({ title, sites, early }: { title: string; sites: Old[]; early?: boolean }) => (
+  <section className="flex flex-col gap-6 w-full">
+    <h2 className="text-2xl tracking-tight font-semibold">{title}</h2>
+    {sites.map((site) => (
+      <Row
+        key={site.path}
+        href={site.path}
+        picture={
+          <Image
+            src={site.picture}
+            alt=""
+            fill
+            priority={early}
+            position="50% 0%"
+            className="scale-100 group-hover:scale-103 transition-transform duration-200"
+          />
+        }
+        name={site.name}
+        date={site.date}
+        description={site.text}
+      />
+    ))}
+  </section>
+);
 
 export function Archive() {
   return (
-    <main className="sheet archive" tabIndex={-1}>
-      <header className="projects-top">
-        <h1>
-          <Icon name="archive" />
-          Archive
-        </h1>
-        <p>Older versions of this site, and small pages I made while learning.</p>
-      </header>
-      <section aria-labelledby="homepages">
-        <h2 id="homepages">Homepages</h2>
-        <ul className="homepages">
-          {homepages.map((old, i) => (
-            <Rise key={old.path} order={i % 2} viewport={soon}>
-              <a className="homepage" href={old.path}>
-                <img src={old.picture} width={1120} height={700} alt="" loading={i < 2 ? undefined : "lazy"} />
-                <span>
-                  <strong>{old.name}</strong>
-                  <span>{old.text}</span>
-                </span>
-              </a>
-            </Rise>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="small">
-        <h2 id="small">Small pages</h2>
-        <ul className="old-rows">
-          {small.map((old) => (
-            <Rise key={old.path} viewport={soon}>
-              <Small old={old} />
-            </Rise>
-          ))}
-        </ul>
-      </section>
-    </main>
+    <div className="flex flex-col min-h-screen items-center justify-start pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0">
+      <main
+        tabIndex={-1}
+        className="outline-none flex min-w-0 w-full max-w-4xl flex-col gap-10 px-6 lg:px-10 pt-12 lg:pt-16 pb-12 lg:pb-16 bg-paper rounded-2xl lg:rounded-3xl overflow-visible"
+      >
+        <div className="flex flex-col gap-6 w-full mt-4 lg:mt-0">
+          <div className="flex flex-row items-center gap-3 opacity-100">
+            <ArchiveIcon className="w-8 h-8 md:w-10 md:h-10" />
+            <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">Archive</h1>
+          </div>
+
+          <p>Older versions of this site, and small pages I made while learning. They all still work, more or less.</p>
+        </div>
+
+        <List title="Homepages" sites={homepages} early />
+        <List title="Small pages" sites={small} />
+      </main>
+
+      <Footer />
+    </div>
   );
 }

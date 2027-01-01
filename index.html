@@ -6,29 +6,28 @@
     <!--head-->
     <meta name="theme-color" content="#91b3e9" />
     <link rel="icon" href="/icon-192.png" type="image/png" />
+    <script>
+      // Before the first paint. The switch in the footer is in src/theme.ts.
+      (() => {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const set = () => {
+          let own;
+          try {
+            own = localStorage.getItem("theme");
+          } catch {}
+          document.documentElement.dataset.theme = own ?? (system.matches ? "dark" : "light");
+        };
+        set();
+        system.addEventListener("change", set);
+      })();
+    </script>
     <link rel="preload" href="./assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="./assets/fonts/sentient-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/sentient-medium-italic.woff2" as="font" type="font/woff2" crossorigin />
     <noscript>
       <style>
         [style*="opacity:0"] {
           opacity: 1 !important;
           transform: none !important;
-        }
-        .label path {
-          opacity: 1;
-          stroke-dasharray: none;
-        }
-        .skill-row,
-        .phones-below {
-          display: none !important;
-        }
-        .skill-pile {
-          display: block !important;
-        }
-        .skill-detail,
-        .skill-detail > * {
-          visibility: visible !important;
-          opacity: 1 !important;
         }
       </style>
     </noscript>

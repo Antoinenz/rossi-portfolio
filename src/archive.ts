@@ -3,11 +3,9 @@ import home2023 from "../assets/archive/2023.webp";
 import home2025 from "../assets/archive/2025.webp";
 import home2026 from "../assets/archive/2026.webp";
 import changeLog from "../assets/archive/change-log.webp";
-import checkbox from "../assets/archive/checkbox.webp";
 import clock from "../assets/archive/clock.webp";
 import imageStyler from "../assets/archive/image-styler.webp";
 import invite from "../assets/archive/invite.webp";
-import multipleWindows from "../assets/archive/multiple-windows.webp";
 import pageNotFound from "../assets/archive/page-not-found.webp";
 import timeAlive from "../assets/archive/time-alive.webp";
 import videoCompressor from "../assets/archive/video-compressor.webp";
@@ -51,13 +49,6 @@ export const small: Old[] = [
     date: "June 2025",
   },
   {
-    path: "/archive/multiple-windows/",
-    name: "Multiple windows",
-    text: "Open it in two windows and the cubes find each other. It’s a copy of bgstaal’s project, not my own code.",
-    picture: multipleWindows,
-    date: "April 2025",
-  },
-  {
     path: "/archive/page-not-found/",
     name: "Page not found",
     text: "An overcomplicated way to say that a page doesn’t exist.",
@@ -69,13 +60,6 @@ export const small: Old[] = [
     name: "Invite",
     text: "Invitations, inspired by Apple Invites. I never finished it, and it’s in French.",
     picture: invite,
-    date: "February 2025",
-  },
-  {
-    path: "/archive/checkbox/",
-    name: "Checkbox",
-    text: "One checkbox with a very satisfying click. I never found a use for it.",
-    picture: checkbox,
     date: "February 2025",
   },
   {

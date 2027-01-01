@@ -1,11 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
-import "./styles/base.css";
-import "./styles/hero.css";
-import "./styles/sections.css";
-import "./styles/projects.css";
-import "./styles/archive.css";
+import "./globals.css";
 
 const root = document.getElementById("root")!;
 const projects = JSON.parse(document.getElementById("projects-data")?.textContent || "[]");

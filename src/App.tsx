@@ -1,6 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Footer } from "./parts/Footer";
-import { Nav } from "./parts/Nav";
+import Navigation from "./components/Navigation/Navigation";
+import SmoothScroll from "./components/SmoothScroll";
 import type { Project } from "./projects";
 import { Router } from "./router";
 
@@ -10,9 +10,10 @@ export function App({ path, projects }: { path: string; projects: Project[] }) {
       <Router path={path} projects={projects}>
         {({ Page, slug }, here) => (
           <>
-            <Nav />
+            <div className="gradient-bg"></div>
+            <Navigation />
+            <SmoothScroll />
             <Page key={here} slug={slug} />
-            <Footer />
           </>
         )}
       </Router>

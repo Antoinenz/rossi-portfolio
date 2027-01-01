@@ -1,26 +1,35 @@
-import { About } from "../parts/About";
-import { Cards } from "../parts/Cards";
-import { Education, Experience } from "../parts/Cv";
-import { Gallery } from "../parts/Gallery";
-import { Hero } from "../parts/Hero";
-import { Podesentar } from "../parts/Podesentar";
-import { Skills } from "../parts/Skills";
-import { SoftSkills } from "../parts/SoftSkills";
-import { TwoHomes } from "../parts/TwoHomes";
+import AboutMe from "../components/AboutMe/AboutMe";
+import Experience from "../components/Experience/Experience";
+import Footer from "../components/Footer/Footer";
+import Formation from "../components/Formation/Formation";
+import Gallery from "../components/Gallery/Gallery";
+import Hero from "../components/Hero/Hero";
+import Map from "../components/Map/Map";
+import Podesentar from "../components/Podesentar/Podesentar";
+import Projects from "../components/Projects/Projects";
+import Skills from "../components/Skills/Skills";
+import SoftSkills from "../components/SoftSkills/SoftSkills";
 
 export function Home() {
   return (
-    <main className="sheet" tabIndex={-1}>
-      <Hero />
-      <Cards />
-      <Skills />
-      <Gallery />
-      <About />
-      <TwoHomes />
-      <Education />
-      <Experience />
-      <Podesentar />
-      <SoftSkills />
-    </main>
+    <div className="flex flex-col min-h-screen items-center justify-center pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0">
+      <main
+        tabIndex={-1}
+        className="outline-none flex min-h-screen min-w-0 w-full max-w-4xl flex-col items-center justify-between p-3 md:p-6 lg:p-16 pb-12 lg:pb-16 bg-paper rounded-2xl lg:rounded-3xl overflow-visible"
+      >
+        <Hero />
+        <Projects />
+        <Skills />
+        <Gallery />
+        <AboutMe />
+        <Map />
+        <Formation />
+        <Experience />
+        <Podesentar />
+        <SoftSkills />
+      </main>
+
+      <Footer />
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-import { byMonth, listed, newestFirst, type Picture, type Project, when } from "./projects";
+import { listed, newestFirst, type Picture, type Project, when } from "./projects";
 
 const data = fileURLToPath(new URL("../data/", import.meta.url));
 const projects: Project[] = JSON.parse(readFileSync(`${data}projects.json`, "utf8"));
@@ -79,16 +79,10 @@ describe.each(projects.map((project) => [project.slug, project] as const))("%s",
   });
 });
 
-test("goes back in time by year and month", () => {
+test("puts the newest first, and ones without a month last in their year", () => {
   const project = (slug: string, date: string) => ({ slug, date }) as Project;
   const list = [project("a", "2025"), project("b", "2026-03"), project("c", "2026-12"), project("d", "2026-12"), project("e", "2025-06")];
   expect(newestFirst(list).map(({ slug }) => slug)).toEqual(["c", "d", "b", "e", "a"]);
-  expect(
-    byMonth(list).map(({ year, months }) => [year, months.map(({ date, projects }) => [date, projects.length])]),
-  ).toEqual([
-    ["2026", [["2026-12", 2], ["2026-03", 1]]],
-    ["2025", [["2025-06", 1], ["2025", 1]]],
-  ]);
 });
 
 test("writes dates and lists the way people do", () => {

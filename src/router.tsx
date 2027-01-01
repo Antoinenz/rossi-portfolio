@@ -1,4 +1,5 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { glideToTop, jump } from "./components/SmoothScroll";
 import { isPage, match, type Route } from "./routes";
 import { type Project, ProjectsProvider } from "./projects";
 
@@ -62,7 +63,7 @@ export function Router({
         // The page you're on: back to the top of it.
         event.preventDefault();
         if (location.hash) history.replaceState(history.state, "", url.pathname);
-        scrollTo({ top: 0 });
+        glideToTop();
         return;
       }
       event.preventDefault();
@@ -97,6 +98,13 @@ export function Router({
     };
   }, []);
 
+  useEffect(() => {
+    paint();
+    const watch = new MutationObserver(paint);
+    watch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    return () => watch.disconnect();
+  }, []);
+
   const first = useRef(true);
   useLayoutEffect(() => {
     if (first.current) {
@@ -104,12 +112,12 @@ export function Router({
       return;
     }
     document.title = route.title;
-    paint(route.sky);
+    paint();
     const main = document.querySelector("main");
     main?.focus({ preventScroll: true });
     const to = spot.scroll;
-    if (to && "hash" in to) document.querySelector(to.hash)?.scrollIntoView({ behavior: "instant" });
-    else scrollTo({ top: to?.y ?? 0, behavior: "instant" });
+    const target = to && "hash" in to && document.querySelector<HTMLElement>(to.hash);
+    jump(target || (to && "y" in to ? to.y : 0));
   }, [spot]);
 
   return (
@@ -119,8 +127,8 @@ export function Router({
   );
 }
 
-const paint = (sky?: string) => {
-  if (sky) document.documentElement.style.setProperty("--sky-top", sky);
-  else document.documentElement.style.removeProperty("--sky-top");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", sky ?? "#91b3e9");
+/** The browser's own bar gets the colour at the top of the page. */
+const paint = () => {
+  const sky = document.querySelector(".project-sky") ?? document.querySelector(".gradient-bg")!;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(sky).color);
 };

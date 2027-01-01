@@ -1,0 +1,65 @@
+import { motion } from "motion/react";
+import { useState } from "react";
+import { pictureSet, pictureUrl, type Project } from "../../projects";
+import Image from "../Image";
+
+const ProjectHeader = ({ project }: { project: Project }) => {
+  const { banner, icon, name } = project;
+  const [bannerLoaded, setBannerLoaded] = useState(false);
+  const [logoLoaded, setLogoLoaded] = useState(!icon);
+
+  return (
+    <>
+      <div className="relative w-full h-64 md:h-96 overflow-hidden bg-(--accent)">
+        {banner && (
+          <motion.div
+            initial={{ scale: 1.1, opacity: 0 }}
+            whileInView={bannerLoaded ? { scale: 1, opacity: 1 } : undefined}
+            transition={{ duration: 1.5, ease: [0, 0, 0, 1] }}
+            className="relative w-full h-64 md:h-96"
+          >
+            <Image
+              src={pictureUrl(project, banner)}
+              srcSet={pictureSet(project, banner)}
+              sizes="(max-width: 896px) 100vw, 896px"
+              alt=""
+              fill
+              priority
+              position={banner.show ?? "50% 0%"}
+              onReady={() => setBannerLoaded(true)}
+            />
+          </motion.div>
+        )}
+      </div>
+
+      <div className="relative w-full flex justify-center h-24 md:h-36 -mt-16 drop-shadow-lg/20 transition-all ease-(--bezier-jiggle) duration-200 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-xl/30">
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          whileInView={logoLoaded ? { scale: 1, opacity: 1 } : undefined}
+          transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
+          className="relative w-full max-w-160 h-24 md:h-36 flex justify-center"
+        >
+          {icon ? (
+            <Image
+              src={pictureUrl(project, icon)}
+              alt=""
+              fill
+              priority
+              style={{ objectFit: "contain" }}
+              onReady={() => setLogoLoaded(true)}
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="h-full aspect-square rounded-[22%] bg-(--accent) border border-white/25 text-white text-5xl md:text-7xl font-semibold flex items-center justify-center"
+            >
+              {name[0]}
+            </span>
+          )}
+        </motion.div>
+      </div>
+    </>
+  );
+};
+
+export default ProjectHeader;

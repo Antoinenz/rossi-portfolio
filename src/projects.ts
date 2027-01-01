@@ -55,22 +55,6 @@ export const when = (date: string) => (date.length > 4 ? months.format(new Date(
 export const newestFirst = (projects: Project[]) =>
   [...projects].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? 1 : -1));
 
-export type Month = { date: string; projects: Project[] };
-export type Year = { year: string; months: Month[] };
-
-export function byMonth(projects: Project[]): Year[] {
-  const years: Year[] = [];
-  for (const project of newestFirst(projects)) {
-    const name = project.date.slice(0, 4);
-    let year = years.at(-1);
-    if (year?.year !== name) years.push((year = { year: name, months: [] }));
-    let month = year.months.at(-1);
-    if (month?.date !== project.date) year.months.push((month = { date: project.date, projects: [] }));
-    month.projects.push(project);
-  }
-  return years;
-}
-
 /** "Rust, Swift and WebKit" */
 export const listed = (words: string[]) =>
   words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;

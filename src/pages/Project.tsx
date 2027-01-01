@@ -1,71 +1,115 @@
-import { Icon } from "../parts/Icon";
-import { Out } from "../parts/Out";
-import { Badge, colours, Photo } from "../parts/projects/Look";
-import { More } from "../parts/projects/More";
-import { Story } from "../parts/projects/Story";
-import { tools } from "../parts/projects/tools";
+import clsx from "clsx";
+import type { CSSProperties } from "react";
+import { Button } from "../components/Button/Button";
+import Footer from "../components/Footer/Footer";
+import GitHubIcon from "../components/Icons/GitHub";
+import { Download, ExternalLink } from "../components/Icons/papicons";
+import ProjectHeader from "../components/Project/ProjectHeader";
+import Story from "../components/Project/Story";
+import { tools as toolsList } from "../components/Project/tools";
 import { useProjects, when } from "../projects";
 
 /** "Live" goes without saying. */
 const states = { live: "", "in progress": "In progress", finished: "Finished" };
 
 export function Project({ slug }: { slug: string }) {
-  const projects = useProjects();
-  const project = projects.find((one) => one.slug === slug)!;
-  const { name, line, date, status, kind, made, banner, links, story } = project;
+  const project = useProjects().find((one) => one.slug === slug)!;
+  const { name, line, date, kind, status, made, links, accent } = project;
 
   return (
-    <main className="sheet project" tabIndex={-1} style={colours(project)}>
-      <div className={banner ? "project-banner" : "project-banner plain"}>
-        {banner && <Photo project={project} picture={banner} alt="" sizes="(max-width: 920px) 100vw, 896px" first />}
-      </div>
+    <div
+      className="project flex flex-col min-h-screen items-center justify-start pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0 bg-(--project-background)"
+      style={{ "--accent": accent } as CSSProperties}
+    >
+      <div
+        className="project-sky w-full h-full fixed top-0 left-0 z-0 opacity-50"
+        style={{
+          background: "linear-gradient(180deg, var(--accent) 0%, var(--project-background) 40%)",
+        }}
+      ></div>
 
-      <header className="project-top">
-        <Badge project={project} size={128} />
-        <h1>{name}</h1>
-        <p>{line}</p>
-        <ul className="pills">
-          <li className="pill full">
-            <time dateTime={date}>{when(date)}</time>
-          </li>
-          <li className="pill">{kind}</li>
-          {states[status] && <li className="pill">{states[status]}</li>}
-        </ul>
-        <ul className="project-links">
-          {links.map(({ label, href }, i) => (
-            <li key={href}>
-              <Out className={i ? "button" : "button main"} href={href}>
-                <Icon name={/github\.com\/[^/]+\/[^/]+$/.test(href) ? "github" : /^Download/.test(label) ? "download" : "open_in_new"} />
-                {label}
-              </Out>
-            </li>
+      <main
+        tabIndex={-1}
+        className="outline-none flex min-w-0 w-full max-w-4xl flex-col bg-(--project-paper) rounded-2xl lg:rounded-3xl overflow-hidden z-1"
+      >
+        <ProjectHeader project={project} />
+
+        <div className="flex flex-col w-full items-center gap-1 mt-6 px-5 text-center">
+          <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">{name}</h1>
+          <p className="text-lg opacity-80">{line}</p>
+        </div>
+
+        <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
+          <span className="px-3 py-1.5 rounded-full text-sm font-semibold text-white bg-(--accent)">{when(date)}</span>
+
+          {[kind, states[status]].filter(Boolean).map((tag) => (
+            <span key={tag} className="px-3 py-1.5 border border-line rounded-full text-sm">
+              {tag}
+            </span>
           ))}
-        </ul>
-      </header>
+        </div>
 
-      <section className="tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">Made with</h2>
-        <ul>
+        <div className="flex flex-row w-full items-center justify-center gap-6 gap-y-4 mt-4 flex-wrap px-5">
           {made.map((tool) => {
-            const known = tools[tool];
+            const toolInfo = toolsList[tool];
+            if (!toolInfo)
+              return (
+                <span key={tool} className="text-md font-medium">
+                  {tool}
+                </span>
+              );
             return (
-              <li key={tool}>
-                {known ? (
-                  <Out href={known.href}>
-                    {known.logo && <Icon name={known.logo} />}
-                    {tool}
-                  </Out>
-                ) : (
-                  <span>{tool}</span>
+              <a
+                key={tool}
+                className="relative after:absolute after:-inset-y-2.5 after:-inset-x-2 flex items-center gap-2 text-md font-medium link-hidden"
+                href={toolInfo.url}
+                target="_blank"
+                rel="noopener"
+              >
+                {toolInfo.icon && (
+                  <img
+                    src={toolInfo.icon}
+                    alt=""
+                    width={24}
+                    height={24}
+                    className={clsx("w-6 h-6", toolInfo.black && "dark:invert")}
+                  />
                 )}
-              </li>
+                {tool}
+              </a>
             );
           })}
-        </ul>
-      </section>
+        </div>
 
-      <Story project={project} blocks={story} />
-      <More projects={projects} slug={slug} />
-    </main>
+        <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
+          {links.map(({ label, href }, index) => (
+            <Button
+              key={href}
+              href={href}
+              target="_blank"
+              variant={index ? "outlined" : "primary"}
+              color="var(--accent)"
+              leading={
+                /github\.com\/[^/]+\/[^/]+$/.test(href) ? (
+                  <GitHubIcon width={24} height={24} />
+                ) : /^Download/.test(label) ? (
+                  <Download />
+                ) : (
+                  <ExternalLink />
+                )
+              }
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+
+        <Story project={project} />
+      </main>
+
+      <div className="z-2 w-full flex items-center justify-center">
+        <Footer backgroundColor="var(--project-background)" />
+      </div>
+    </div>
   );
 }
