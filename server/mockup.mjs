@@ -1,13 +1,14 @@
-// Serves the built mock-up and keeps the notes left on it in notes/notes.json.
+// Serves a built mock-up and keeps the notes left on it in notes/notes.json.
+// SITE_DIR and NOTES_DIR point it at another mock-up.
 // Only for review on the tailnet: the real site is plain static files.
 import { randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../dist", import.meta.url));
+const root = resolve(process.env.SITE_DIR ?? fileURLToPath(new URL("../dist", import.meta.url)));
 const notesDir = process.env.NOTES_DIR ?? fileURLToPath(new URL("../notes", import.meta.url));
 const notesFile = join(notesDir, "notes.json");
 const host = process.env.HOST ?? "127.0.0.1";
@@ -18,6 +19,7 @@ const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
@@ -82,7 +84,7 @@ const api = async (request, response, path) => {
       about: words(sent.about, 160),
       x: fraction(sent.x),
       y: fraction(sent.y),
-      sky: sent.sky === "day" ? "day" : "night",
+      sky: ["day", "night"].includes(sent.sky) ? sent.sky : "",
       screen: words(sent.screen, 20),
     };
     return json(response, 201, (await changeNotes((notes) => [...notes, note])).at(-1));

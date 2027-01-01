@@ -233,7 +233,7 @@ function Notes() {
               <li key={note.id}>
                 <p>{note.text}</p>
                 <p className="notes-about">
-                  on “{note.about}”, {note.sky}, {note.screen}
+                  on “{note.about}”{note.sky && `, ${note.sky}`}, {note.screen}
                 </p>
                 {find(note.where) && (
                   <button
