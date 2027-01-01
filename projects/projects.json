@@ -1,1 +1,1057 @@
-[]
+[
+  {
+    "slug": "fidget",
+    "name": "Fidget",
+    "line": "Keeps your computer awake",
+    "date": "2026-12",
+    "status": "live",
+    "kind": "Desktop app",
+    "made": [
+      "Rust",
+      "egui"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        204
+      ],
+      "width": 204,
+      "height": 204,
+      "alt": "Fidget’s icon"
+    },
+    "banner": {
+      "file": "modes",
+      "widths": [
+        480,
+        900,
+        1100
+      ],
+      "width": 1100,
+      "height": 794,
+      "alt": "Fidget’s settings with three modes to pick from: Classic, Personified and Virtual"
+    },
+    "links": [
+      {
+        "label": "Download",
+        "href": "https://github.com/Antoinenz/fidget/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/fidget"
+      }
+    ],
+    "story": [
+      {
+        "text": "Fidget sits in the menu bar and keeps the computer awake and your status active. You tell it for how long: fifteen minutes, until half past five, or until you turn it off."
+      },
+      {
+        "text": "It has three modes. Classic nudges the mouse a few pixels and back. Personified moves it in curves, with pauses, like a hand would. Virtual leaves the mouse alone and asks the system to stay awake."
+      },
+      {
+        "picture": {
+          "file": "modes",
+          "widths": [
+            480,
+            900,
+            1100
+          ],
+          "width": 1100,
+          "height": 794,
+          "alt": "Fidget’s settings with three modes to pick from: Classic, Personified and Virtual",
+          "caption": "The three ways to fidget."
+        }
+      },
+      {
+        "picture": {
+          "file": "general",
+          "widths": [
+            480,
+            900,
+            1100
+          ],
+          "width": 1100,
+          "height": 794,
+          "alt": "Fidget’s general settings"
+        }
+      },
+      {
+        "text": "If you put the computer to sleep yourself, by closing the lid for example, Fidget takes the hint and turns off. So far I’ve only tried it on a Mac. There are versions for Windows and Linux too."
+      }
+    ],
+    "sky": "#8fd8c0",
+    "accent": "#0c7460"
+  },
+  {
+    "slug": "chit",
+    "name": "Chit",
+    "line": "Simple invoices that stay on your computer",
+    "date": "2026-12",
+    "status": "live",
+    "kind": "Desktop app",
+    "made": [
+      "Rust",
+      "egui"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        204
+      ],
+      "width": 204,
+      "height": 204,
+      "alt": "Chit’s icon"
+    },
+    "banner": {
+      "file": "invoices",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 932,
+      "alt": "Chit with a list of invoices, the details of one of them, and a preview of its PDF"
+    },
+    "links": [
+      {
+        "label": "Download",
+        "href": "https://github.com/Antoinenz/chit/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/chit"
+      }
+    ],
+    "story": [
+      {
+        "text": "Fill in your details once, set up a job with what it costs, and Chit makes the PDF whenever it’s due. It adds everything up, does the GST and counts the invoice numbers."
+      },
+      {
+        "text": "Jobs can repeat, and Chit tells you when one is ready to send. Write {month} in a description and it turns into the right month by itself."
+      },
+      {
+        "picture": {
+          "file": "jobs",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 932,
+          "alt": "A monthly cleaning job in Chit, ready to be invoiced, with a preview of the invoice",
+          "caption": "A job that repeats every month. The people in it are made up."
+        }
+      },
+      {
+        "text": "It keeps everything in one file, which you can put wherever you like. The invoices are set in [IBM Plex Sans](https://github.com/IBM/plex), the same font as this site."
+      }
+    ],
+    "sky": "#a5d3b1",
+    "accent": "#2a6f45"
+  },
+  {
+    "slug": "tag-apps",
+    "name": "Tagsort, Tagfill and Tagedit",
+    "line": "Three small apps that tidy up media files",
+    "date": "2026-12",
+    "status": "live",
+    "kind": "Desktop apps",
+    "made": [
+      "Rust",
+      "egui",
+      "FFmpeg"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        204
+      ],
+      "width": 204,
+      "height": 204,
+      "alt": "Tagsort, Tagfill and Tagedit’s icon"
+    },
+    "banner": {
+      "file": "tagsort",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 787,
+      "alt": "Tagsort with its sorting rules on the left and, on the right, the artists it found and what will happen to each"
+    },
+    "links": [
+      {
+        "label": "Tagsort on GitHub",
+        "href": "https://github.com/Antoinenz/tagsort"
+      },
+      {
+        "label": "Tagfill on GitHub",
+        "href": "https://github.com/Antoinenz/tagfill"
+      },
+      {
+        "label": "Tagedit on GitHub",
+        "href": "https://github.com/Antoinenz/tagedit"
+      }
+    ],
+    "story": [
+      {
+        "text": "Music and video files have tags inside them, like the artist, the date and the cover. Downloaded files often come without. I made three apps that each do one part of fixing that."
+      },
+      {
+        "text": "[Tagfill](https://github.com/Antoinenz/tagfill) works out which online video a file came from and fills in what’s missing. Often the id in the file’s name is enough, and it knows what those look like on about 50 sites."
+      },
+      {
+        "text": "[Tagedit](https://github.com/Antoinenz/tagedit) shows the tags of a whole folder in one list, where you can change one file or a few hundred."
+      },
+      {
+        "text": "[Tagsort](https://github.com/Antoinenz/tagsort) then moves everything into folders, by artist, album, year or whatever else you pick. It shows you where each file will go first."
+      },
+      {
+        "picture": {
+          "file": "tagsort",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 787,
+          "alt": "Tagsort with its sorting rules on the left and, on the right, the artists it found and what will happen to each",
+          "caption": "Tagsort, just before it moves eight files into three folders."
+        }
+      }
+    ],
+    "sky": "#f6b78f",
+    "accent": "#b0431c"
+  },
+  {
+    "slug": "remoteapps",
+    "name": "remoteapps",
+    "line": "Windows programs in their own Mac windows",
+    "date": "2026-12",
+    "status": "live",
+    "kind": "Mac app",
+    "made": [
+      "Swift",
+      "FreeRDP"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        204
+      ],
+      "width": 204,
+      "height": 204,
+      "alt": "remoteapps’s icon"
+    },
+    "links": [
+      {
+        "label": "Download for Mac",
+        "href": "https://github.com/Antoinenz/remoteapps-mac/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/remoteapps-mac"
+      }
+    ],
+    "story": [
+      {
+        "text": "remoteapps connects to a Windows PC you already have and opens its programs as separate windows on the Mac. Each one gets its own icon in the Dock, and you can copy and paste between the two."
+      },
+      {
+        "text": "This one is a fork. It started from kkguai, which is now called [WindowBridge, by MadeBy19](https://github.com/MadeBy19/WindowBridge), and that grew out of [pstsc, by D-opamin-e](https://github.com/D-opamin-e/pstsc)."
+      },
+      {
+        "text": "What I added: video that the Mac’s own hardware decodes, windows that redraw while you resize them, a start screen that remembers your PCs, and everything in English."
+      }
+    ],
+    "sky": "#8cc3f6",
+    "accent": "#0a5bb8"
+  },
+  {
+    "slug": "kestrel",
+    "name": "Kestrel",
+    "line": "A browser for the Mac that goes easy on memory",
+    "date": "2026-11",
+    "status": "in progress",
+    "kind": "Mac app",
+    "made": [
+      "Rust",
+      "Swift",
+      "WebKit"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Kestrel’s icon"
+    },
+    "banner": {
+      "file": "window",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 875,
+      "alt": "The Kestrel browser with four tabs, open on the Wikipedia page about the common kestrel"
+    },
+    "links": [
+      {
+        "label": "Download for Mac",
+        "href": "https://github.com/Antoinenz/kestrel/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/kestrel"
+      }
+    ],
+    "story": [
+      {
+        "text": "Kestrel uses WebKit, the engine inside Safari, and takes its looks from [Helium](https://helium.computer). The logic is written in Rust, with a thin layer of Swift on top."
+      },
+      {
+        "text": "It’s meant to run as light as possible. When memory gets short, tabs you haven’t used for a while go to sleep. Go back to one and you see a picture of the page until the real one is there, at the place you left it."
+      },
+      {
+        "picture": {
+          "file": "window",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 875,
+          "alt": "The Kestrel browser with four tabs, open on the Wikipedia page about the common kestrel",
+          "caption": "Kestrel, reading about kestrels. Photo of the bird: Andreas Trepte, CC BY-SA 2.5."
+        }
+      },
+      {
+        "text": "Extensions made for Safari work, and so do many from the Chrome Web Store. Bookmarks and history can sync between your Macs, and they’re encrypted before they leave. It’s new and still changes quickly."
+      }
+    ],
+    "sky": "#93b4f5",
+    "accent": "#1f4fd8"
+  },
+  {
+    "slug": "picobot",
+    "name": "Picobot",
+    "line": "One chat app for all your AI agents",
+    "date": "2026-11",
+    "status": "in progress",
+    "kind": "iPhone app",
+    "made": [
+      "React Native",
+      "Expo",
+      "TypeScript"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Picobot’s icon"
+    },
+    "banner": {
+      "file": "site",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "picobot.app, with three phones showing the app"
+    },
+    "links": [
+      {
+        "label": "Open picobot.app",
+        "href": "https://picobot.app"
+      }
+    ],
+    "story": [
+      {
+        "text": "Picobot is for AI agents that you run yourself, like [Hermes](https://hermesagent.com) and [OpenClaw](https://openclaw.ai). Each one gets its own chat, and a little face with a shape and a colour you pick."
+      },
+      {
+        "text": "When an agent wants to run a command, it can ask you first, and you answer with a tap. On the welcome screen their eyes follow your finger, for no reason other than that it’s nice."
+      },
+      {
+        "picture": {
+          "file": "home",
+          "widths": [
+            480,
+            900,
+            1206
+          ],
+          "width": 1206,
+          "height": 2622,
+          "alt": "Picobot’s first screen, a list of bots and chats"
+        }
+      },
+      {
+        "picture": {
+          "file": "chat",
+          "widths": [
+            480,
+            900,
+            1206
+          ],
+          "width": 1206,
+          "height": 2622,
+          "alt": "A chat in Picobot, where a bot asks before it runs a command"
+        }
+      },
+      {
+        "picture": {
+          "file": "new",
+          "widths": [
+            480,
+            900,
+            1206
+          ],
+          "width": 1206,
+          "height": 2622,
+          "alt": "Making a new bot in Picobot by picking a shape and a colour for it"
+        }
+      },
+      {
+        "text": "It isn’t out yet. Leave your email on [picobot.app](https://picobot.app) if you’d like to hear when it is. That site is mine too, built with React and a small server in Rust."
+      }
+    ],
+    "sky": "#bcc5d6",
+    "accent": "#1b1c22"
+  },
+  {
+    "slug": "cv-studio",
+    "name": "CV Studio",
+    "line": "Design your CV right on the page",
+    "date": "2026-11",
+    "status": "live",
+    "kind": "Website",
+    "made": [
+      "Rust",
+      "TypeScript"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "CV Studio’s icon"
+    },
+    "banner": {
+      "file": "editor",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 875,
+      "alt": "CV Studio with its example CV open, an outline on the left and settings on the right"
+    },
+    "links": [
+      {
+        "label": "Open CV Studio",
+        "href": "https://cvstudio.tachyon-studios.com"
+      }
+    ],
+    "story": [
+      {
+        "text": "In CV Studio you type straight on the CV. You can drag sections around and switch between five templates, and a bar at the top shows how much room is left on the page."
+      },
+      {
+        "picture": {
+          "file": "editor",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 875,
+          "alt": "CV Studio with its example CV open, an outline on the left and settings on the right",
+          "caption": "You type straight on the page. The bar at the top says how much room is left."
+        }
+      },
+      {
+        "picture": {
+          "file": "templates",
+          "widths": [
+            480,
+            900,
+            1170
+          ],
+          "width": 1170,
+          "height": 1040,
+          "alt": "Two of CV Studio’s templates with the same example CV in them: navy and editorial",
+          "caption": "Two of the templates."
+        }
+      },
+      {
+        "text": "It makes a cover letter in the same style, and it can cut you out of the background of your photo, which happens in your browser. When you’re done you get a PDF or a picture. You can use all of this without an account."
+      },
+      {
+        "text": "It grew out of the script that made my own CV. The navy template is still that one."
+      }
+    ],
+    "sky": "#f5adc4",
+    "accent": "#b91a53"
+  },
+  {
+    "slug": "still-here",
+    "name": "Still Here",
+    "line": "Makes websites think you never left",
+    "date": "2026-11",
+    "status": "in progress",
+    "kind": "Chrome extension",
+    "made": [
+      "JavaScript",
+      "Chrome"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Still Here’s icon"
+    },
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/still-here-extension"
+      }
+    ],
+    "story": [
+      {
+        "text": "A website can tell when you switch to another tab, resize the window or go full screen. Some watch your mouse leave the page, and throw a pop-up at you just as you’re going."
+      },
+      {
+        "text": "With Still Here, they always see someone who’s sitting there looking at the page. It also gives you back copy, paste and right-click on sites that block them. You choose what to hide for each site, and a number on the icon shows how many times it stepped in."
+      },
+      {
+        "text": "There’s a test page with it that puts what a website sees next to what’s really going on."
+      }
+    ],
+    "sky": "#a5bff8",
+    "accent": "#1d4fc4"
+  },
+  {
+    "slug": "swiftdenon",
+    "name": "SwiftDenon",
+    "line": "A remote for Denon and Marantz amps",
+    "date": "2026-10",
+    "status": "in progress",
+    "kind": "Mac and iPhone app",
+    "made": [
+      "Swift",
+      "SwiftUI"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "SwiftDenon’s icon"
+    },
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/swift"
+      }
+    ],
+    "story": [
+      {
+        "text": "SwiftDenon finds the amp on your network and keeps a live connection to it. If someone turns the knob on the front, the number in the app changes along with it."
+      },
+      {
+        "text": "It does the volume, inputs and sound settings, for up to three zones. In the Mac’s menu bar, the icon is a tiny dial that shows the volume. On an iPhone, the volume buttons turn the amp up and down while the app is open."
+      },
+      {
+        "text": "There’s no download yet, so for now you’d have to build it yourself. It has a demo mode in case you don’t own an amp."
+      }
+    ],
+    "sky": "#9aaef7",
+    "accent": "#2b3fc9"
+  },
+  {
+    "slug": "battery-tray",
+    "name": "battery-tray",
+    "line": "Works out how long your battery will really last",
+    "date": "2026-09",
+    "status": "live",
+    "kind": "Windows app",
+    "made": [
+      "Rust"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "battery-tray’s icon"
+    },
+    "banner": {
+      "file": "panel",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "The panel of battery-tray: 98.49%, 7.8 watts going out, 3 hours 22 minutes left, and a graph",
+      "show": "50% 30%"
+    },
+    "links": [
+      {
+        "label": "Download for Windows",
+        "href": "https://github.com/Antoinenz/battery-tray/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/battery-tray"
+      }
+    ],
+    "story": [
+      {
+        "text": "battery-tray sits in the Windows taskbar and says how long your laptop has left. It reads the watts going in and out of the battery, and over time it learns how yours charges."
+      },
+      {
+        "text": "Every guess comes with a range. The app checks how its earlier guesses turned out, and that decides how sure it claims to be."
+      },
+      {
+        "picture": {
+          "file": "confidence",
+          "widths": [
+            463
+          ],
+          "width": 463,
+          "height": 281,
+          "alt": "The time left, 4 hours 21 minutes, with a note that says between 2:10 and 6:32, still learning",
+          "caption": "Point at the time left and it admits how sure it is."
+        }
+      },
+      {
+        "text": "The whole thing is one file of about half a megabyte, and there’s nothing to install. It can also show you the health of the battery: how much it still holds compared to when it was new."
+      }
+    ],
+    "sky": "#a0dfb6",
+    "accent": "#14713a"
+  },
+  {
+    "slug": "catalogr",
+    "name": "Catalogr",
+    "line": "A library of your hard drives and memory cards",
+    "date": "2026-08",
+    "status": "live",
+    "kind": "Desktop app",
+    "made": [
+      "Rust",
+      "GPUI"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        204
+      ],
+      "width": 204,
+      "height": 204,
+      "alt": "Catalogr’s icon"
+    },
+    "banner": {
+      "file": "case",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 907,
+      "alt": "Catalogr showing a case of SD cards as it looks in real life, and the history of the card that’s picked"
+    },
+    "links": [
+      {
+        "label": "Download",
+        "href": "https://github.com/Antoinenz/Catalogr/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/Catalogr"
+      }
+    ],
+    "story": [
+      {
+        "text": "Catalogr keeps track of hard drives, USB sticks and memory cards, and remembers what’s on them. Plug one in and it makes a list of the files. You can search that list later, when the drive is back in its drawer."
+      },
+      {
+        "text": "Each drive gets a picture of the right model, so you can tell which one it means. It also writes down what happened to it, such as the last time it was checked or formatted."
+      },
+      {
+        "picture": {
+          "file": "case",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 907,
+          "alt": "Catalogr showing a case of SD cards as it looks in real life, and the history of the card that’s picked",
+          "caption": "My card case, with every card where it really is."
+        }
+      },
+      {
+        "text": "It can draw your card case too, both layers of it, and you drag a card to move it. If you have more than one computer, they can share a library through a small server of your own."
+      }
+    ],
+    "sky": "#aebad0",
+    "accent": "#3f4c69"
+  },
+  {
+    "slug": "vitrine",
+    "name": "Vitrine",
+    "line": "A photo gallery you host yourself",
+    "date": "2026-08",
+    "status": "live",
+    "kind": "Web app",
+    "made": [
+      "SvelteKit",
+      "TypeScript",
+      "SQLite"
+    ],
+    "banner": {
+      "file": "stacks",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "Two collections in Vitrine, drawn as stacks of prints: Supermoon and Winter Lights",
+      "show": "50% 45%"
+    },
+    "links": [
+      {
+        "label": "Open portfolio.rossi.nz",
+        "href": "https://portfolio.rossi.nz"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/Vitrine"
+      }
+    ],
+    "story": [
+      {
+        "text": "A vitrine is the glass case a gallery shows its work in. This one is for a single photographer. Each collection is a loose stack of prints that leans towards your mouse, and it spreads out into a grid when you open it."
+      },
+      {
+        "picture": {
+          "file": "collection",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 630,
+          "alt": "The Supermoon collection, with photos of an orange moon behind the Sky Tower",
+          "caption": "One collection, opened."
+        }
+      },
+      {
+        "text": "Collections are sorted by the day the photos were taken, so an old film you scan today doesn’t jump to the top. There’s no separate admin page either. You sign in and change things where they are."
+      },
+      {
+        "text": "It runs on one small server, with one folder to back up. [My own photos](https://portfolio.rossi.nz) are on it."
+      }
+    ],
+    "sky": "#b3abd6",
+    "accent": "#4d4285"
+  },
+  {
+    "slug": "autotype",
+    "name": "Autotype",
+    "line": "Types out a Google Doc like a person would",
+    "date": "2026-07",
+    "status": "live",
+    "kind": "Website",
+    "made": [
+      "Next.js",
+      "TypeScript",
+      "SQLite"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Autotype’s icon"
+    },
+    "banner": {
+      "file": "site",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "Autotype’s first page, which says: Your document, typed out like a person would"
+    },
+    "links": [
+      {
+        "label": "Open Autotype",
+        "href": "https://autotype.tachyon-studios.com"
+      }
+    ],
+    "story": [
+      {
+        "text": "You give Autotype a Google Doc to copy and one to write into. It types the first into the second in real time, with pauses and typos that it notices a few words later and fixes."
+      },
+      {
+        "text": "You decide how fast it types, how many mistakes it makes and between which hours it works. From that it plans the whole thing, breaks and days off included, and shows when it’ll be done. Or you give it a deadline and it spreads the work out until then."
+      },
+      {
+        "text": "The plan carries on after you close the tab."
+      }
+    ],
+    "sky": "#cbc8bf",
+    "accent": "#2b2a26"
+  },
+  {
+    "slug": "openair",
+    "name": "OpenAir",
+    "line": "Plays the sound of a Windows PC on AirPlay speakers",
+    "date": "2026-05",
+    "status": "in progress",
+    "kind": "Windows app",
+    "made": [
+      "Rust",
+      "Ratatui"
+    ],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/OpenAir"
+      }
+    ],
+    "story": [
+      {
+        "text": "OpenAir sends whatever your Windows PC is playing to an Apple TV or another AirPlay 2 speaker. It can do several rooms at once, and they stay in time with each other."
+      },
+      {
+        "text": "I wrote the protocol from scratch in Rust, from finding and pairing the speakers to the shared clock that keeps the rooms together. It works with an Apple TV and with [Shairport Sync](https://github.com/mikebrady/shairport-sync). Pause with the Apple TV’s remote and the music on the PC pauses."
+      },
+      {
+        "text": "It runs in a terminal for now, and you have to build it yourself. I haven’t been able to try it on a HomePod. If you have one, let me know how it goes."
+      }
+    ],
+    "sky": "#a1d5de",
+    "accent": "#0c6272"
+  },
+  {
+    "slug": "usb002",
+    "name": "USB002",
+    "line": "One night at Alexandra Palace, as a website",
+    "date": "2026-04",
+    "status": "live",
+    "kind": "Website",
+    "made": [
+      "React",
+      "Node.js",
+      "FFmpeg"
+    ],
+    "banner": {
+      "file": "queue",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 789,
+      "alt": "The queue in USB002, with the first tracks of the show"
+    },
+    "links": [
+      {
+        "label": "Open usb002.rossi.nz",
+        "href": "https://usb002.rossi.nz"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/USB002"
+      }
+    ],
+    "story": [
+      {
+        "text": "On 27 February 2026, Fred again.. and Thomas Bangalter played back to back at Alexandra Palace in London. USB002 is a page for that one set, as a homage."
+      },
+      {
+        "text": "All 34 tracks are in a queue next to the video, and you can jump to any of them with one click. The picture gets sharper or softer with your connection, or you turn it off and only listen."
+      },
+      {
+        "text": "The page is black with one typewriter font, and that’s about it."
+      }
+    ],
+    "sky": "#949bac",
+    "accent": "#16181d"
+  },
+  {
+    "slug": "claudeometer",
+    "name": "Claudeometer",
+    "line": "Shows how much of your Claude limit is left",
+    "date": "2026-04",
+    "status": "live",
+    "kind": "Desktop app",
+    "made": [
+      "Tauri",
+      "Rust",
+      "React"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Claudeometer’s icon"
+    },
+    "banner": {
+      "file": "windows",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "Claudeometer’s window and its small panel, at 72% of the 5-hour limit and 41% of the 7-day one",
+      "show": "50% 30%"
+    },
+    "links": [
+      {
+        "label": "Download",
+        "href": "https://github.com/Antoinenz/Claudeometer/releases"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Antoinenz/Claudeometer"
+      }
+    ],
+    "story": [
+      {
+        "text": "Claude has a limit for every five hours and another for the week. Claudeometer shows both of them next to the clock, with the time they reset, and can warn you when you get close."
+      },
+      {
+        "picture": {
+          "file": "tray",
+          "widths": [
+            384
+          ],
+          "width": 384,
+          "height": 318,
+          "alt": "Claudeometer’s panel above its icon in the Windows taskbar",
+          "caption": "It lives next to the clock."
+        }
+      },
+      {
+        "text": "It also has a small API. A coding agent can ask it how much is left and stop at a good moment, before it gets cut off halfway through something."
+      },
+      {
+        "text": "If you only want that part, it runs on a server without a window."
+      }
+    ],
+    "sky": "#f5c78c",
+    "accent": "#96510a"
+  },
+  {
+    "slug": "podesentar",
+    "name": "Podesentar",
+    "line": "Plays the same video on every phone in the room",
+    "date": "2026-03",
+    "status": "live",
+    "kind": "Website",
+    "made": [
+      "Node.js",
+      "JavaScript",
+      "FFmpeg"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Podesentar’s icon"
+    },
+    "banner": {
+      "file": "phones",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "Three phones next to each other playing the same film of the moon behind the Sky Tower"
+    },
+    "links": [
+      {
+        "label": "Open podesentar.com",
+        "href": "https://podesentar.com"
+      }
+    ],
+    "story": [
+      {
+        "text": "Podesentar plays one video at the same moment on every device that opens the page. It was a joke. Then I overengineered it."
+      },
+      {
+        "text": "The server keeps the clock. The phones count down together and start together, so if you put a few next to each other you get a very small cinema."
+      },
+      {
+        "text": "Behind it is a dashboard with the videos, the schedule and every device that’s watching. You can put the devices in groups too, and give each group something else to play."
+      }
+    ],
+    "sky": "#f5a98d",
+    "accent": "#b6421d"
+  }
+]
