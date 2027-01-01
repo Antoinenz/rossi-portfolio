@@ -23,7 +23,7 @@ Ask the agent in its own words: "put this on rossi.nz". The tools explain the re
 
 1. `list_projects` to see if it's there already, and `get_project` on one that looks like it.
 2. `add_project` with the text, links and a colour.
-3. `add_picture` for the icon, a banner and a screenshot or two, from a link, a file in a public GitHub repo, or base64.
+3. `add_picture` for the icon, a banner and a screenshot or two, from a file on disk, a link or a file in a public GitHub repo.
 4. Look at the page. Every change is live as soon as the answer comes back.
 
 | Tool | What it does |
@@ -32,6 +32,12 @@ Ask the agent in its own words: "put this on rossi.nz". The tools explain the re
 | `add_project`, `update_project`, `remove_project` | Change the data. An update only needs the fields that change |
 | `add_picture`, `remove_picture` | Pictures. One with the same name replaces the old one |
 | `history`, `undo` | Every change has a number, and undo puts that project back to how it was before it |
+
+Most repos are private, so a picture from one is sent as a file. The answer has a name that `add_picture` takes as `upload`:
+
+```sh
+curl --data-binary @docs/screenshots/main.png http://<address>:43131/upload
+```
 
 A change that breaks a rule is refused with what to do about it, and nothing changes. The rules and the longest texts that fit are in `server/check.ts`. `src/projects.test.ts` checks the colours, links and pictures in the same way, so change both. Links that don't open for a stranger, like a private repo, only give a warning.
 
@@ -74,6 +80,7 @@ data/
 | `mcp.ts`, `edits.ts` | The tools, and what they do |
 | `store.ts` | Versions. A change is written out of sight and put in place at once, or not at all |
 | `check.ts` | The rules |
+| `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
 
 `scripts/pages.mjs` writes the pages, here and in `npm run build:sheet`.

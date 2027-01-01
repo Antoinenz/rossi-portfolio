@@ -36,7 +36,6 @@ describe.each(projects.map((project) => [project.slug, project] as const))("%s",
     expect(["live", "in progress", "finished"]).toContain(project.status);
     for (const words of [project.name, project.line, project.kind, ...project.made]) expect(words?.trim()).toBeTruthy();
     expect(project.made.length).toBeGreaterThan(0);
-    expect(project.links.length).toBeGreaterThan(0);
     expect(project.story.length).toBeGreaterThan(0);
   });
 

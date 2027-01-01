@@ -1,4 +1,4 @@
-// From a link, a file on GitHub or base64 to the WebP files a page shows.
+// From an upload, a link, a file on GitHub or base64 to the WebP files a page shows.
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp, { type SharpOptions } from "sharp";
@@ -7,12 +7,13 @@ import { projectPicture } from "../scripts/project-picture.mjs";
 import { Refused } from "./check.ts";
 import type { Outside } from "./outside.ts";
 import { inTurn } from "./turn.ts";
+import type { Uploads } from "./uploads.ts";
 
 export const mostBytes = 10 * 2 ** 20;
 const mostPixels = 40_000_000;
 const tooManyPixels = "that picture has more than 40 megapixels, make it smaller first";
 
-export type Source = { link?: string; github?: { repo: string; path: string; ref?: string }; base64?: string };
+export type Source = { upload?: string; link?: string; github?: { repo: string; path: string; ref?: string }; base64?: string };
 
 const raw = (repo: string, ref: string, path: string) =>
   `https://raw.githubusercontent.com/${repo}/${[...ref.split("/"), ...path.split("/")].map(encodeURIComponent).join("/")}`;
@@ -23,10 +24,11 @@ const direct = (link: string) => {
   return page ? `https://raw.githubusercontent.com/${page[1]}/${page[2]}` : link;
 };
 
-export async function bytesOf({ link, github, base64 }: Source, outside: Outside): Promise<Buffer> {
-  if ([link, github, base64].filter((one) => one !== undefined).length !== 1)
-    throw new Refused("give exactly one of link, github or base64, that's where the picture comes from");
+export async function bytesOf({ upload, link, github, base64 }: Source, outside: Outside, uploads: Pick<Uploads, "get">): Promise<Buffer> {
+  if ([upload, link, github, base64].filter((one) => one !== undefined).length !== 1)
+    throw new Refused("give exactly one of upload, link, github or base64, that's where the picture comes from");
 
+  if (upload !== undefined) return uploads.get(upload);
   if (base64 !== undefined) {
     const text = base64.replace(/^data:[^,]*,/, "").replace(/\s/g, "");
     if (!/^[\w+/-]+=*$/.test(text)) throw new Refused("base64: that isn't base64. Send only the encoded file, or use link or github");

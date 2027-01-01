@@ -135,8 +135,8 @@ export function problems(project: Project): string[] {
   made.forEach((tool, i) => wrong.push(...words(`made, item ${i + 1}`, tool, limits.tool)));
   if (new Set(made).size < made.length) wrong.push("made: has the same tool twice");
 
-  if (!links.length || links.length > limits.links)
-    wrong.push(`links: needs 1 to ${limits.links}. The first one is the big button, so put the thing itself there and its code after it`);
+  if (links.length > limits.links)
+    wrong.push(`links: ${limits.links} is the most that fits. The first one is the big button, so put the thing itself there and its code after it`);
   links.forEach(({ label, href }, i) => {
     wrong.push(...words(`links, item ${i + 1}, label`, label, limits.label), ...address(`links, item ${i + 1}`, href));
   });

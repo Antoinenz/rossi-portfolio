@@ -6,6 +6,7 @@ import { linksOf, pictureProblems, picturesOf, Refused } from "./check.ts";
 import type { Outside } from "./outside.ts";
 import { bytesOf, prepare, type Source } from "./pictures.ts";
 import { type Change, type Edit, linkFolder, type Store } from "./store.ts";
+import type { Uploads } from "./uploads.ts";
 
 /** A picture the project already has, by name. What's left out stays as it is, and "" takes a caption or crop off. */
 export type PictureRef = { file: string; alt?: string; caption?: string; show?: string };
@@ -66,7 +67,7 @@ const inStory = (project: Project) => project.story.flatMap((block) => ("picture
 const storyFrom = (project: Project, blocks: BlockIn[]): Block[] =>
   blocks.map((block) => ("picture" in block ? { picture: known(project, block.picture, inStory(project)) } : block));
 
-export function openEdits(store: Store, outside: Outside) {
+export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads, "get">) {
   const linkWarnings = (project: Project, before?: Project) => {
     const old = new Set(before ? linksOf(before) : []);
     return outside.check(linksOf(project).filter((link) => !old.has(link)));
@@ -140,7 +141,7 @@ export function openEdits(store: Store, outside: Outside) {
       const wrong = pictureProblems(words);
       if (wrong.length) throw new Refused(wrong.join("\n"));
 
-      const { picture, folder, warnings } = await prepare(await bytesOf(source, outside), { slug, ...words }, store.drafts);
+      const { picture, folder, warnings } = await prepare(await bytesOf(source, outside, uploads), { slug, ...words }, store.drafts);
       try {
         return await change(async ({ projects, media }) => {
           const project = find(projects, slug);

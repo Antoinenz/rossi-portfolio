@@ -81,28 +81,30 @@ export function Project({ slug }: { slug: string }) {
           })}
         </div>
 
-        <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
-          {links.map(({ label, href }, index) => (
-            <Button
-              key={href}
-              href={href}
-              target="_blank"
-              variant={index ? "outlined" : "primary"}
-              color="var(--accent)"
-              leading={
-                /github\.com\/[^/]+\/[^/]+$/.test(href) ? (
-                  <GitHubIcon width={24} height={24} />
-                ) : /^Download/.test(label) ? (
-                  <Download />
-                ) : (
-                  <ExternalLink />
-                )
-              }
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
+        {links.length > 0 && (
+          <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
+            {links.map(({ label, href }, index) => (
+              <Button
+                key={href}
+                href={href}
+                target="_blank"
+                variant={index ? "outlined" : "primary"}
+                color="var(--accent)"
+                leading={
+                  /github\.com\/[^/]+\/[^/]+$/.test(href) ? (
+                    <GitHubIcon width={24} height={24} />
+                  ) : /^Download/.test(label) ? (
+                    <Download />
+                  ) : (
+                    <ExternalLink />
+                  )
+                }
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        )}
 
         <Story project={project} />
       </main>

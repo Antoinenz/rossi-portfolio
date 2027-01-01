@@ -32,7 +32,7 @@ test.each<[string, Partial<Project>, RegExp]>([
   ["a date in the future", { date: "2099" }, /^date: 2099 is in the future/],
   ["a status it doesn't know", { status: "done" as "live" }, /^status: has to be one of live, in progress, finished/],
   ["no tools", { made: [] }, /^made: needs 1 to 6/],
-  ["no links", { links: [] }, /^links: needs 1 to 4/],
+  ["too many links", { links: [1, 2, 3, 4, 5].map((n) => ({ label: `Open ${n}`, href: `https://example.com/${n}` })) }, /^links: 4 is the most/],
   ["an http link", { links: [{ label: "Open", href: "http://example.com" }] }, /has to start with https/],
   ["a link that isn't one", { links: [{ label: "Open", href: "example.com" }] }, /isn't an address/],
   ["a link into the home network", { links: [{ label: "Open", href: "https://general.example.ts.net:8444" }] }, /can't be opened from outside/],

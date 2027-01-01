@@ -57,18 +57,18 @@ const fields = {
   date: z.string().describe("When it was started, from the first commit: YYYY-MM, or YYYY if the month isn't known. It decides the place in the list."),
   status: z
     .enum(statuses, { error: `has to be one of ${statuses.join(", ")}` })
-    .describe("live: people can use it. in progress: it isn't done, and the page says so. finished: it's done and not worked on any more."),
+    .describe("live: it works and is in use, also when only Antoine uses it. in progress: it isn't done, and the page says so. finished: it's done and not worked on any more."),
   kind: z.string().describe(`What sort of thing, like "Desktop app", "Mac app", "Website", "Web app" or "Chrome extension". At most ${limits.kind} characters.`),
   made: z
     .array(z.string())
     .describe(`The 1 to 3 main things it's made with, at most ${limits.made}, like ["Rust", "egui"]. Names that get a logo or a link: Rust, Swift, SwiftUI, TypeScript, JavaScript, React, React Native, Expo, SvelteKit, Next.js, Node.js, SQLite, Tauri, Chrome, FFmpeg, WebKit, GPUI, egui, FreeRDP, Ratatui.`),
   links: z
     .array(z.strictObject({ label: z.string(), href: z.string() }))
-    .describe(`1 to ${limits.links} buttons. The first is the big one and goes to the thing itself ("Open usb002.rossi.nz", "Download for Mac"), then "Code on GitHub" if the repo is public. https only, and they have to open for a stranger.`),
+    .describe(`At most ${limits.links} buttons. An empty list is right for something only Antoine can open. The first is the big one and goes to the thing itself ("Open usb002.rossi.nz", "Download for Mac"), then "Code on GitHub" if the repo is public. https only, and they have to open for a stranger.`),
   story: z.array(block).describe(`The page's text, in order, at most ${limits.story} blocks. Pictures that follow each other share a row.`),
   accent: z
     .string()
-    .describe("Its own colour, for the page's background, links and buttons, like #0c7460. Take it from the icon. White text sits on it, so it has to be a dark one, at least 4.5 to 1."),
+    .describe("Its own colour, for the page's background, links and buttons, like #0c7460. Take it from the icon, or choose one that suits the project if there is no icon yet. White text sits on it, so it has to be a dark one, at least 4.5 to 1."),
 };
 
 const reply = (text: string) => ({ content: [{ type: "text" as const, text }] });
@@ -85,7 +85,7 @@ const guarded = <A>(tool: (input: A) => unknown) => async (input: A) => {
   }
 };
 
-export function buildMcp(store: Store, edits: Edits, address: string) {
+export function buildMcp(store: Store, edits: Edits, address: string, uploadTo: string) {
   const server = new McpServer({ name: "rossi-nz", version: "0.1.0" }, { instructions: `${about}\n\n${writing}` });
   const pageOf = (name: string) => `${address}/projects/${name}`;
   const withPage = (project: Project) => ({ page: pageOf(project.slug), ...project });
@@ -181,7 +181,8 @@ export function buildMcp(store: Store, edits: Edits, address: string) {
     "add_picture",
     {
       description:
-        "Adds a picture to a project, or replaces the one with the same name everywhere it's used. Give one of link, github or base64. " +
+        "Adds a picture to a project, or replaces the one with the same name everywhere it's used. Give one of upload, link, github or base64. " +
+        `For a file on your disk, like a screenshot or an icon from a private repo, run: curl --data-binary @icon.png ${uploadTo} . It answers with a name for upload. ` +
         "It gets cut to the right sizes by itself, and an icon loses its empty edge, so send the biggest version you have (PNG, JPEG, WebP, AVIF, GIF or SVG, up to " +
         `${mostBytes / 2 ** 20} MB). A banner is best wide, 1400 pixels or more, and a real screenshot of the app in use. ` +
         "Look at the picture yourself first: no real names, emails, addresses, tokens or private files in it, made-up sample data is good. " +
@@ -207,6 +208,7 @@ export function buildMcp(store: Store, edits: Edits, address: string) {
           .min(0)
           .optional()
           .describe("For place story: how many blocks of the story come before it. 0 is the top, and without it the picture goes at the end."),
+        upload: z.string().optional().describe(`What curl --data-binary @file ${uploadTo} answered with. The easiest way for a file on your disk.`),
         link: z.string().optional().describe("https address of the picture itself. Has to open without signing in."),
         github: z
           .strictObject({
@@ -216,7 +218,7 @@ export function buildMcp(store: Store, edits: Edits, address: string) {
           })
           .optional()
           .describe("A file in a public GitHub repo."),
-        base64: z.string().optional().describe("The file itself as base64, for a small picture that isn't online."),
+        base64: z.string().optional().describe("The file itself as base64, only for a very small picture when you can't run curl."),
       }),
       annotations: writes,
     },

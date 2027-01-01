@@ -10,6 +10,7 @@ import { openEdits } from "./edits.ts";
 import { openOutside, type Ways } from "./outside.ts";
 import { publicServer, type Site } from "./public.ts";
 import { openStore, type Publish } from "./store.ts";
+import { openUploads } from "./uploads.ts";
 
 const repo = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
@@ -73,9 +74,10 @@ export async function start({
   };
 
   const store = await openStore({ dir: data, seed, publish });
-  const edits = openEdits(store, openOutside(ways));
+  const uploads = openUploads();
+  const edits = openEdits(store, openOutside(ways), uploads);
   const visitors = publicServer(() => site);
-  const agents = adminServer({ store, edits, address, hosts: adminHosts });
+  const agents = adminServer({ store, edits, uploads, address, hosts: adminHosts });
 
   return {
     port: await listen(visitors, port, host),

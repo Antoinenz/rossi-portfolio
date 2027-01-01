@@ -181,9 +181,25 @@ test("doesn't fetch pictures from private addresses", async () => {
   }
 });
 
-test("adds pictures from a link, from GitHub and as base64", async () => {
+const send = async (body: Buffer, headers = {}) => {
+  const answer = await fetch(`http://127.0.0.1:${site.adminPort}/upload`, { method: "POST", body: new Uint8Array(body), headers });
+  return { status: answer.status, text: await answer.text() };
+};
+
+test("takes files, but not from web pages and not too big ones", async () => {
+  expect((await send(Buffer.from("x"), { origin: "https://example.com" })).status).toBe(403);
+  expect((await send(Buffer.alloc(0))).status).toBe(400);
+  expect((await send(Buffer.alloc(10 * 2 ** 20 + 1))).status).toBe(413);
+  const upload = (await send(Buffer.from("not a picture"))).text.match(/^upload: (\w+)\n/)![1];
+  expect(await call("add_picture", { slug: "kettle-timer", place: "icon", upload })).toMatchObject({ isError: true, text: expect.stringContaining("isn't a picture") });
+  const { tools } = await client.listTools();
+  expect(tools.find(({ name }) => name === "add_picture")!.description).toContain(`curl --data-binary @icon.png http://127.0.0.1:${site.adminPort}/upload `);
+});
+
+test("adds pictures from an upload, from a link and from GitHub", async () => {
   const slug = "kettle-timer";
-  await done("add_picture", { slug, place: "icon", base64: (await picture("#f00", 300, 300)).toString("base64") });
+  const { text } = await send(await picture("#f00", 300, 300));
+  await done("add_picture", { slug, place: "icon", upload: text.match(/^upload: (\w+)\n/)![1] });
   await done("add_picture", { slug, place: "story", name: "main", alt: "The timer", caption: "Hot.", after_block: 1, github: { repo: "Antoinenz/kettle-timer", path: "docs/main.png" } });
   await done("add_picture", { slug, place: "story", name: "other", alt: "The bell", link: "https://pictures.example/other.png" });
   await done("update_project", { slug, banner: { file: "main", show: "0% 0%" } });

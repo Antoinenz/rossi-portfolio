@@ -6,6 +6,7 @@ import { afterAll, beforeAll, expect, test } from "vitest";
 import { projectPicture } from "../scripts/project-picture.mjs";
 import { openOutside } from "./outside.ts";
 import { bytesOf, prepare } from "./pictures.ts";
+import { openUploads } from "./uploads.ts";
 
 let scratch: string;
 beforeAll(async () => void (scratch = await mkdtemp(join(tmpdir(), "rossi-pictures-"))));
@@ -62,23 +63,25 @@ test("an SVG that gets past the checks still can't see files", async () => {
 });
 
 const nobody = openOutside({ find: async () => [] });
+const none = openUploads();
 test.each([
   [{}, /exactly one/],
   [{ link: "https://a.example/b", base64: "aGk=" }, /exactly one/],
+  [{ upload: "abc" }, /there is no "abc"/],
   [{ base64: "not base64!" }, /isn't base64/],
   [{ github: { repo: "Antoinenz", path: "a.png" } }, /has to be owner\/name/],
   [{ github: { repo: "Antoinenz/fidget", path: "../../other/repo/a.png" } }, /file's place in the repo/],
   [{ link: "a.png" }, /isn't an address/],
 ])("refuses the source %j", async (source, message) => {
-  await expect(bytesOf(source, nobody)).rejects.toThrow(message);
+  await expect(bytesOf(source, nobody, none)).rejects.toThrow(message);
 });
 
 test("knows where GitHub keeps the picture itself", async () => {
   const from: string[] = [];
   const github = { ...nobody, file: async (link: string) => (from.push(link), Buffer.from("")) };
-  await bytesOf({ link: "https://github.com/Antoinenz/fidget/blob/main/docs/a%20b.png?raw=true" }, github);
-  await bytesOf({ github: { repo: "Antoinenz/fidget", path: "docs/a b.png" } }, github);
-  await bytesOf({ github: { repo: "Antoinenz/fidget", path: "/docs/a.png", ref: "feat/new" } }, github);
+  await bytesOf({ link: "https://github.com/Antoinenz/fidget/blob/main/docs/a%20b.png?raw=true" }, github, none);
+  await bytesOf({ github: { repo: "Antoinenz/fidget", path: "docs/a b.png" } }, github, none);
+  await bytesOf({ github: { repo: "Antoinenz/fidget", path: "/docs/a.png", ref: "feat/new" } }, github, none);
   expect(from).toEqual([
     "https://raw.githubusercontent.com/Antoinenz/fidget/main/docs/a%20b.png",
     "https://raw.githubusercontent.com/Antoinenz/fidget/HEAD/docs/a%20b.png",
