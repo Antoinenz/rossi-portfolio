@@ -69,11 +69,11 @@ export function Hero() {
       </div>
 
       <h1>
-        <span className="line">
-          Yo, it’s <span className="sticker">Antoine Rossi</span>,
+        <span className="line together">
+          Yo, it’s <span className="sticker tight">Antoine Rossi</span>,
         </span>{" "}
         <span className="line">
-          <span className="sticker light">photographer</span> &amp; <span className="together">full-stack dev</span>
+          <span className="sticker light">photographer</span> <span className="together">&amp; full-stack dev</span>
         </span>
       </h1>
       <p className="intro">
@@ -106,7 +106,10 @@ export function Hero() {
           {runs.map((site) => (
             <li key={site.name}>
               <a href={site.href}>
-                <img src={site.logo} width={28} height={28} alt="" />
+                <span className="run-logo">
+                  <img src={site.grey} width={28} height={28} alt="" />
+                  <img src={site.logo} width={28} height={28} alt="" />
+                </span>
                 {site.name}
               </a>
             </li>

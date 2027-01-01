@@ -20,6 +20,9 @@ function usePlace() {
       const inside = sections.find(({ box }) => box.top < line && box.bottom > line);
       const id = inside?.id ?? (sections[0]!.box.top >= line ? "top" : "");
       const scrolled = scrollY > 10;
+      // What Safari shows when you pull past either end of the page.
+      const half = (document.documentElement.scrollHeight - innerHeight) / 2;
+      document.documentElement.classList.toggle("low", scrollY > half);
       setPlace((now) => (now.id === id && now.scrolled === scrolled ? now : { id, scrolled }));
     };
     look();
