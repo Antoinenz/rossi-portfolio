@@ -2,6 +2,8 @@ node_modules/
 dist/
 dist-ssr/
 notes/
+/build/
+/data/
 *.log
 *.tsbuildinfo
 .DS_Store
