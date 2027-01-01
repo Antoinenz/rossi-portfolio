@@ -1,6 +1,6 @@
 # Mock-up check
 
-The antislop delivery gate for `.`, 1 January 2027. Tested in headless Chromium against the served build.
+The antislop delivery gate for `.`, 1 January 2027. Run again after the polish. Tested in headless Chromium, WebKit and Firefox against the served build.
 
 Override, asked for by Antoine: copy vincelinise.com. That covers R-30 (clone), the pill buttons, and the photo mosaic.
 
@@ -9,15 +9,15 @@ Override, asked for by Antoine: copy vincelinise.com. That covers R-30 (clone), 
 | Rule | Result |
 |---|---|
 | R-02 em dashes | PASS, none in the rendered text |
-| R-03 mobile | PASS, no sideways scrolling or clipped text at 360, 390, 820, 1024 and 1280x640. Targets are at least 44 px |
+| R-03 mobile | PASS, no sideways scrolling or clipped text from 320 to 2560 wide, sizes listed in [site.md](site.md). Targets are at least 44 px |
 | R-17, R-36 numbers and claims | PASS, the only figure is 18,905 km, worked out from the two coordinates |
 | R-18 testimonials | PASS, there are none |
 | R-23 assets | PASS, every picture, icon and logo already existed. The portrait is Antoine's own photo, with the background removed and the white balance corrected |
-| R-24, R-26 links and controls | PASS, 4 anchors and 13 outside pages all answer, and no control is dead |
-| R-25 contrast | PASS, 122 texts measured. The lowest is 4.46:1 on large text |
+| R-24, R-26 links and controls | PASS, 4 anchors and 15 outside pages all answer, and no control is dead |
+| R-25 contrast | PASS, 151 texts measured. The lowest is 4.46:1 on large text |
 | R-27 states | PASS, nothing is fetched as data. Pictures and the film have a coloured placeholder while they load |
 | R-28 FAQ | PASS, there isn't one |
-| R-32 keyboard | PASS, 37 stops with a ring, arrow keys in the skills and photos, esc closes photos |
+| R-32 keyboard | PASS, 38 stops with a ring, arrow keys in the skills and photos, esc closes photos |
 | R-33 patch scripts | PASS, everything is in the source |
 | R-34 themes | PASS, one theme |
 | R-35 run and clicked | PASS, list below |
@@ -64,9 +64,9 @@ PASS. ENERGY 2, RHYTHM 3, MOTION 2. Each screen has one focal point, blue is the
 
 - Nav: name, home, projects, photos and cv each land in the right place, and the right tab lights up
 - Hero: Projects, My CV
-- `cv.pdf` opens from the experience section and the footer, with none of the private details in its text
+- `cv.pdf` opens from the experience section and the footer, without the phone number in its text
 - Skills: all five by mouse, left arrow wraps around, home key goes to the first
-- Photos: all five open, next, previous, arrow key, close, esc, and the focus goes back to the photo
+- Photos: open, next, previous, arrow keys, close, esc, swipe on a phone, and the focus goes back to the photo
 - Phones: start by themselves, pause, play again, stop at the end, dragging one moves all three
 - Notes tool: a note saves with a pin and deletes again
 - Console errors: none

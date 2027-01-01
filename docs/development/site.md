@@ -1,6 +1,6 @@
 # Mock-up, "the sheet"
 
-A copy of the look of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects.
+A copy of the look of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects. It lives in `.`.
 
 ![The top of the mock-up](../screenshots/sheet.webp)
 
@@ -19,6 +19,8 @@ systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
 ## What is copied and what isn't
 
 The layout, proportions and the order of the sections follow his site. The code is written from scratch: [his repo](https://github.com/ecnivtwelve/vincelinise.com) is GPL-3.0 and its content is all rights reserved, so nothing from it is in here. The footer credits him.
+
+Antoine is happy with how close it is. Copying his code would be allowed too, but then this whole site has to be GPL-3.0 and its source offered to anyone who asks.
 
 ## Reasons
 
@@ -39,30 +41,52 @@ The layout, proportions and the order of the sections follow his site. The code 
 
 - The hero springs in once, in CSS, so it doesn't wait for JavaScript.
 - Polaroids slide in with the scroll, stickers land once, the route draws itself, the pins ring three times.
-- The film plays once (4 seconds) and has a pause button. Nothing else runs for longer than that. The original's icons drift forever, these follow the mouse instead.
+- The film plays once (3.2 seconds), ends on the moon beside the tower and has a pause button. Nothing else runs for longer than that. The original's icons drift forever, these follow the mouse instead.
 - With reduced motion on, only fades are left and the film waits for the button. Without JavaScript the whole page is still there.
 
 ## Words
 
 Normal sentence case.
 
-## Portrait and CV
+## Portrait
 
 - `assets/source/portrait-cut.png` is the full-size cut-out. The background was removed on our own machines, and the white balance is the only other change: red x0.95, blue x1.14, in linear light. A full correction to the shirt (blue x1.34) made the skin pink.
 - `pictures/portrait.webp`, `pictures/avatar.webp` and `source/cv-photo.png` are crops of it.
-- `public/cv.pdf` is made from the private CV repo, which needs `npm ci` once, and takes about a minute on the Pi:
+
+## CV
+
+`public/cv.pdf` is Antoine's own CV, the same file he sends out, without his phone number. Nothing is covered up: the number and its icon are deleted from the page, the rows under it move up, and the cover letter page is gone. His age, school and workplace are in it, which is his choice.
+
+When the CV changes:
 
 ```sh
-CHROME=/path/to/chrome node scripts/public-cv.mjs <checkout of Antoinenz/cv>
+python3 -m venv /tmp/cv && /tmp/cv/bin/pip install pikepdf
+/tmp/cv/bin/python scripts/public-cv.py <his.pdf> public/cv.pdf
 ```
 
-It leaves out the phone number, age, school names, the name of the bakery and every cover letter. Check the PDF before publishing when the CV changes: the script matches on those names.
+The script stops if the contact part of the CV has a different layout, instead of guessing. Open the result before publishing it.
+
+## Worth knowing
+
+- **No CSS `filter` on the logos.** `filter: grayscale()` on them crashed the whole page in WebKit (Linux build 2336, tested with Playwright), so each has a grey file of its own in `assets/brand`.
+- **Things that change place are piled up, not swapped.** Skills and photos are all in the page, and the next one fades in over the last one. Nothing goes blank in between and the height never jumps. Words fade out first, because two texts on top of each other look broken.
+- **The route on the map is measured** from where the two pins are, so it meets them at every width.
+- **The footer needs `display: flow-root`.** Without it the big name's negative margin leaks out and the letters float above the edge.
+- **Hover styles are inside `@media (hover: hover)`,** otherwise they stick after a tap on a phone.
 
 ## Checked on 1 January 2027
 
-- 360, 390, 820, 1024, 1280x640, 1440 and 1600 wide: no sideways scrolling, no clipped text, every button and link outside running text is at least 44 px tall.
-- Every link, tab, photo and button pressed, by mouse and keyboard. All 14 outside links answer 200.
-- Lowest contrast on normal text is above 4.5:1. The light end of the blue sticker is 4.46:1, on text over 30 px.
-- 37 tab stops, all with a visible ring. No console errors.
+| Engine | Sizes |
+|---|---|
+| Chromium | 320x568, 360x740, 393x760, 820x1180, 852x393, 1024x1366, 1280x720, 1440x900, 1674x872, 2560x1440 |
+| WebKit (Safari's engine) | 393x760, 820x1180, 1180x820, 1674x872 |
+| Firefox | 1440x900 |
+
+- No sideways scrolling, no clipped text and no console errors at any of them. Buttons and links outside running text are at least 44 px.
+- Every link, tab, photo and button pressed, by mouse, keyboard and touch. All 15 outside links and the CV answer 200.
+- Normal text is above 4.5:1. The light end of the blue sticker is 4.46:1, on text over 30 px.
+- 38 tab stops, all with a visible ring and in view.
+
+Not checked on a real iPhone, iPad or Mac.
 
 Map outlines: Natural Earth, public domain. Icons: Material Symbols (Apache 2.0) and Simple Icons (CC0).
