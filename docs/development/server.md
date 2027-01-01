@@ -1,0 +1,124 @@
+# The server
+
+One small Node program serves the finished site, lets Antoine's agents change the projects, and hosts whole sites for projects that don't need a domain of their own.
+
+| Side | Port | Who | What |
+|---|---|---|---|
+| Public | 43130 | Visitors, through a Cloudflare tunnel | Finished files, nothing else |
+| Admin | 43131 | Agents, on the LAN and the tailnet | [MCP](projects-mcp.md) at `/mcp`, and uploads. No login |
+
+**Never give port 43131 a tunnel route.** Anyone who can reach it can change the site.
+
+`<admin>` below is the admin side's address, like `http://192.0.2.10:43131`. That and the other real names and numbers are in `deploy/.env`, which isn't in git. [`deploy/example.env`](../../deploy/example.env) says what goes in there.
+
+## Put up a whole site
+
+Something that needs a website but no server, like a page that shows off an app, goes at `rossi.nz/<name>/`. Subdomains are for services.
+
+1. Build it for that address. With Vite: `base: "/<name>/"` in its config. Links without a slash in front work too.
+2. Give it a title, a description, a canonical address and an `og:image`.
+3. Send the folder that has `index.html` in it:
+
+```sh
+tar -C dist -czf - . | curl -T - <admin>/sites/<name>
+```
+
+It's live when the answer comes back. The same command again replaces it. The answer says what's missing, like a file that a page asks for, and nothing changes when the site couldn't work.
+
+- At most 100 MB packed, 250 MB unpacked and 5000 files. Big downloads belong in a GitHub release.
+- `404.html` in it is shown for addresses it doesn't have. Without one, visitors get the site's own.
+- `/about` finds `about.html`, and a folder finds its `index.html`.
+- Names the site uses itself, like `projects` and `cv`, are refused.
+- It's in `sitemap.xml` by itself, unless its page asks not to be indexed.
+- Then put the address in the project's links with `update_project`.
+
+Agents have `list_sites`, which also explains all this, `undo_site` and `remove_site`. The last five uploads are kept.
+
+It shares its origin with the rest of rossi.nz, so only put up your own code.
+
+## When something goes wrong
+
+| What | Page | Where |
+|---|---|---|
+| The address doesn't exist | "There's nothing here", 404 | `src/pages/NotFound.tsx` |
+| The program hits an error | "Something broke", 500 | `src/pages/Broken.tsx` |
+| Neither server answers | "The site is down", 503 | `deploy/down.html`, sent by Caddy |
+| The tunnel itself is down | Cloudflare's own page | Changing that one needs a paid plan |
+
+The third one can't load anything from the site, so `scripts/down.mjs` puts the font and the icon in the file. `deploy/push-down.sh` sends it to both proxies. This goes in the same block as the routes in their Caddyfile:
+
+```
+handle_errors {
+	@rossi-down {
+		host rossi.nz
+		expression `{err.status_code} in [502, 503, 504]`
+	}
+	handle @rossi-down {
+		header Cache-Control no-store
+		header Retry-After 120
+		root * /etc/caddy
+		rewrite * /rossi-nz-down.html
+		file_server {
+			status 503
+		}
+	}
+}
+```
+
+It's a 503 because Cloudflare replaces a 502 or 504 with a page of its own.
+
+## Run it here
+
+```sh
+npm run build   # into build/
+npm run site    # http://127.0.0.1:43130 and http://127.0.0.1:43131/mcp
+```
+
+| Variable | Without it | |
+|---|---|---|
+| `HOST`, `PORT` | `127.0.0.1`, `43130` | Public side |
+| `ADMIN_HOST`, `ADMIN_PORT` | `HOST`, `43131` | Admin side |
+| `ADMIN_HOSTS` | nothing | Names and addresses agents use, with commas between them. `localhost` always works |
+| `DATA_DIR` | `data` | Projects, history, hosted sites and finished pages |
+| `BUILD_DIR` | `build` | What `npm run build` made |
+| `SITE_URL` | `https://rossi.nz` | For the page addresses in answers |
+
+`npm test` starts the real server with a throwaway data folder. It builds the site too, so don't run it during another build: Vite only does one at a time.
+
+## Where things are
+
+```
+data/
+  versions/00001/     projects.json, media/ and change.json, one folder for each change
+  sites/<name>/00001/ a hosted site, one folder for each upload
+  site/               the finished pages, made again at every start
+  drafts/             half-made versions, emptied at every start
+```
+
+- The version with the highest number is what's on the site. An empty data folder starts with the projects in `projects`. After that the server's own are the real ones, and editing the repo changes nothing on the site.
+- A version has the same layout as `projects`, so copying one over it brings the live projects back into the repo.
+- Pictures that didn't change are hard links to the version before, so a change takes about 100 kB. Old versions aren't cleaned up.
+- The same goes for hosted sites: the highest number is live, and an empty folder means it was taken off.
+- **Back up `data/versions` and `data/sites`.** The rest is made from them. To go back by hand, stop the program, delete the folders after the one you want, and start it.
+
+| File in `server/` | What |
+|---|---|
+| `index.ts`, `site.ts` | Settings, and how the parts fit together |
+| `public.ts`, `admin.ts` | The two sides |
+| `mcp.ts`, `edits.ts` | The tools, and what they do |
+| `store.ts` | Versions. A change is written out of sight and put in place at once, or not at all |
+| `hosted.ts` | Whole sites |
+| `check.ts` | The rules for a project |
+| `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
+| `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
+
+`scripts/pages.mjs` writes the pages, here and in `npm run build:mockup`.
+
+## The real one
+
+`deploy/push-lxc.sh` builds here and sends it to a container, as user and service `rossi-nz`. A later deploy keeps `data/` and `.env`. So the design and the other pages come from the repo, but the projects, with their covers and pictures, only change over MCP.
+
+- Visitors come in through the tunnel and then Caddy, which picks the first server and falls back to the second. It also sends `www` to the bare name.
+- The second server copies the app, `data/versions` and `data/sites` every 5 minutes, and restarts when one of them changed. It makes its own pages.
+- `data/versions`, `data/sites` and `.env` are backed up every night.
+- It uses about 160 MB of memory, 350 MB for a moment with a very large photo, and 600 MB is the limit.

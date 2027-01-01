@@ -42,11 +42,12 @@ This build has a button for leaving notes on anything on the page (`src/mockup`)
 | `/archive` | Old versions of the site and small old pages | `src/pages/Archive.tsx` |
 | `/brand` | Icon, name, colours and fonts, with files | `src/pages/Brand.tsx`, [the guide](../brand/README.md) |
 | `/archive/<name>/` | The old sites themselves, plain files | [`archive/`](../../archive/README.md) |
-| anything else | 404 | `src/pages/NotFound.tsx` |
+| `/<name>/` | Whole sites of other projects, not in this repo | [The server](server.md#put-up-a-whole-site) |
+| anything else | 404 | `src/pages/NotFound.tsx`, and [other errors](server.md#when-something-goes-wrong) |
 
 `src/routes.ts` has the titles and descriptions. `scripts/pages.mjs` writes one finished HTML file per page. In the browser, `src/router.tsx` swaps the page on a click so the top bar stays where it is. Every link is a plain link, so it all works without that too.
 
-The finished site is served by a small Node program that also lets agents change the projects, see [Projects over MCP](projects-mcp.md).
+The finished site is served by [a small Node program](server.md) that also lets agents [change the projects](projects-mcp.md).
 
 ### Add a project
 
