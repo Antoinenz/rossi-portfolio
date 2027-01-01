@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-ssr/
+notes/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env*
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursor/

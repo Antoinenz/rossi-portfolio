@@ -1,0 +1,30 @@
+{
+  "name": "rossi-nz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "author": "Antoine Rossi",
+  "license": "MIT",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite --host",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:mockup": "vite build --mode mockup && vite build --mode mockup --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "mockup": "node server/mockup.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
