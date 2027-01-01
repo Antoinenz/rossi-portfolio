@@ -61,13 +61,11 @@ describe.each(projects.map((project) => [project.slug, project] as const))("%s",
     expect(there).toEqual([...new Set(pictures.flatMap(filesOf))].sort());
   });
 
-  test("has colours that text can be read on", () => {
-    const { accent = "", sky = "" } = project;
+  test("has a colour that text can be read on", () => {
+    const { accent = "" } = project;
     expect(accent).toMatch(/^#[0-9a-f]{6}$/);
-    expect(sky).toMatch(/^#[0-9a-f]{6}$/);
     expect(contrast("#ffffff", accent), "white on the accent").toBeGreaterThanOrEqual(4.5);
     expect(contrast(accent, "#f9fbff"), "the accent on the sheet").toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#181a3c", sky), "the top bar's text on the sky").toBeGreaterThanOrEqual(4.5);
   });
 
   test("is written in plain words", () => {

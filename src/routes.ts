@@ -14,6 +14,7 @@ export type Route = {
   found: boolean;
   /** Whether the page needs the list of projects before it can be drawn. */
   needsProjects: boolean;
+  /** The colour at the very top, when it isn't the normal one. For the browser's own bar. */
   sky?: string;
 };
 
@@ -31,6 +32,17 @@ export const paths = (projects: ProjectData[]) => [
   "/archive",
   ...projects.map((project) => `/projects/${project.slug}`),
 ];
+
+/** What the top of a project's page looks like in the light theme: see .project in globals.css. */
+const skyOf = (accent: string) =>
+  `#${[1, 3, 5]
+    .map((at) => {
+      const part = parseInt(accent.slice(at, at + 2), 16);
+      return Math.round(0.5 * part + 0.5 * (0.09 * part + 0.91 * 255))
+        .toString(16)
+        .padStart(2, "0");
+    })
+    .join("")}`;
 
 /**
  * Cheap enough to ask about any link: it doesn't look at whether the project exists.
@@ -64,7 +76,7 @@ export function match(path: string, projects: ProjectData[]): Route {
       needsProjects: true,
       title: `${project.name} · Antoine Rossi`,
       description: project.line,
-      sky: project.sky,
+      sky: project.accent && skyOf(project.accent),
     };
   return {
     ...blank,

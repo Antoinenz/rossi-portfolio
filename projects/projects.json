@@ -79,7 +79,6 @@
         "text": "If you put the computer to sleep yourself, by closing the lid for example, Fidget takes the hint and turns off. So far I’ve only tried it on a Mac. There are versions for Windows and Linux too."
       }
     ],
-    "sky": "#8fd8c0",
     "accent": "#0c7460"
   },
   {
@@ -149,7 +148,6 @@
         "text": "It keeps everything in one file, which you can put wherever you like. The invoices are set in [IBM Plex Sans](https://github.com/IBM/plex), the same font as this site."
       }
     ],
-    "sky": "#a5d3b1",
     "accent": "#2a6f45"
   },
   {
@@ -228,7 +226,6 @@
         }
       }
     ],
-    "sky": "#f6b78f",
     "accent": "#b0431c"
   },
   {
@@ -273,7 +270,6 @@
         "text": "What I added: video that the Mac’s own hardware decodes, windows that redraw while you resize them, a start screen that remembers your PCs, and everything in English."
       }
     ],
-    "sky": "#8cc3f6",
     "accent": "#0a5bb8"
   },
   {
@@ -344,7 +340,6 @@
         "text": "Extensions made for Safari work, and so do many from the Chrome Web Store. Bookmarks and history can sync between your Macs, and they’re encrypted before they leave. It’s new and still changes quickly."
       }
     ],
-    "sky": "#93b4f5",
     "accent": "#1f4fd8"
   },
   {
@@ -437,7 +432,6 @@
         "text": "It isn’t out yet. Leave your email on [picobot.app](https://picobot.app) if you’d like to hear when it is. That site is mine too, built with React and a small server in Rust."
       }
     ],
-    "sky": "#bcc5d6",
     "accent": "#1b1c22"
   },
   {
@@ -517,7 +511,6 @@
         "text": "It grew out of the script that made my own CV. The navy template is still that one."
       }
     ],
-    "sky": "#f5adc4",
     "accent": "#b91a53"
   },
   {
@@ -558,7 +551,6 @@
         "text": "There’s a test page with it that puts what a website sees next to what’s really going on."
       }
     ],
-    "sky": "#a5bff8",
     "accent": "#1d4fc4"
   },
   {
@@ -599,7 +591,6 @@
         "text": "There’s no download yet, so for now you’d have to build it yourself. It has a demo mode in case you don’t own an amp."
       }
     ],
-    "sky": "#9aaef7",
     "accent": "#2b3fc9"
   },
   {
@@ -667,7 +658,6 @@
         "text": "The whole thing is one file of about half a megabyte, and there’s nothing to install. It can also show you the health of the battery: how much it still holds compared to when it was new."
       }
     ],
-    "sky": "#a0dfb6",
     "accent": "#14713a"
   },
   {
@@ -737,7 +727,6 @@
         "text": "It can draw your card case too, both layers of it, and you drag a card to move it. If you have more than one computer, they can share a library through a small server of your own."
       }
     ],
-    "sky": "#aebad0",
     "accent": "#3f4c69"
   },
   {
@@ -799,7 +788,6 @@
         "text": "It runs on one small server, with one folder to back up. [My own photos](https://portfolio.rossi.nz) are on it."
       }
     ],
-    "sky": "#b3abd6",
     "accent": "#4d4285"
   },
   {
@@ -853,7 +841,6 @@
         "text": "The plan carries on after you close the tab."
       }
     ],
-    "sky": "#cbc8bf",
     "accent": "#2b2a26"
   },
   {
@@ -884,7 +871,6 @@
         "text": "It runs in a terminal for now, and you have to build it yourself. I haven’t been able to try it on a HomePod. If you have one, let me know how it goes."
       }
     ],
-    "sky": "#a1d5de",
     "accent": "#0c6272"
   },
   {
@@ -931,7 +917,6 @@
         "text": "The page is black with one typewriter font, and that’s about it."
       }
     ],
-    "sky": "#949bac",
     "accent": "#16181d"
   },
   {
@@ -1001,7 +986,6 @@
         "text": "If you only want that part, it runs on a server without a window."
       }
     ],
-    "sky": "#f5c78c",
     "accent": "#96510a"
   },
   {
@@ -1054,7 +1038,6 @@
         "text": "Behind it is a dashboard with the videos, the schedule and every device that’s watching. You can put the devices in groups too, and give each group something else to play."
       }
     ],
-    "sky": "#f5a98d",
     "accent": "#b6421d"
   }
 ]

@@ -33,8 +33,7 @@ export type Project = {
   banner?: Picture;
   links: { label: string; href: string }[];
   story: Block[];
-  /** Colours of its page: the sky behind it, and one that white text can sit on. */
-  sky?: string;
+  /** Its own colour, for its page's background, links and buttons. White text has to be readable on it. */
   accent?: string;
 };
 

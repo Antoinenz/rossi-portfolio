@@ -43,13 +43,21 @@ async function square(source) {
     .toBuffer();
 }
 
-export async function projectPicture(input, slug, name, { alt = "", caption, show, to = media } = {}) {
+/**
+ * @param {string | Buffer} input Path of the picture, or the picture itself.
+ * @param {string} slug
+ * @param {string} name
+ * @param {{ alt?: string, caption?: string, show?: string, to?: string, read?: import("sharp").SharpOptions }} [options]
+ *   `read` is how sharp opens it. Drawings (SVG) get 300 dots per inch without it.
+ * @returns {Promise<import("../src/projects.ts").Picture>}
+ */
+export async function projectPicture(input, slug, name, { alt = "", caption, show, to = media, read } = {}) {
   for (const word of [slug, name])
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(word)) throw new Error(`"${word}" can only have small letters, numbers and dashes`);
   const icon = name === "icon";
   if (!icon && !alt) throw new Error("say what's in the picture with --alt");
 
-  const source = sharp(input, { density: 300 }).rotate();
+  const source = sharp(input, { density: 300, ...read }).rotate();
   const whole = icon ? await square(source) : await source.png().toBuffer();
   const { width: full } = await sharp(whole).metadata();
 
@@ -70,7 +78,7 @@ export async function projectPicture(input, slug, name, { alt = "", caption, sho
   return { file: name, widths, width: widths.at(-1), height, alt, ...(caption && { caption }), ...(show && { show }) };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const option = { type: "string" };
   const { values, positionals } = parseArgs({
     allowPositionals: true,
