@@ -1,9 +1,9 @@
 // Writes one finished HTML file per page of the picked design, so every page reads and looks right
-// before any JavaScript runs, and copies the projects' data and pictures next to them.
+// before any JavaScript runs, and copies the projects' data and pictures and the old sites next to them.
 // Usage: node scripts/pages.mjs <folder with dist and dist-ssr> <folder with projects.json and media>
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const site = "https://rossi.nz";
 const [folder, data] = process.argv.slice(2).map((path) => resolve(path));
@@ -55,5 +55,9 @@ written.push(await write("/404", "404.html"));
 
 await cp(join(data, "projects.json"), join(dist, "projects.json"));
 await cp(join(data, "media"), join(dist, "media"), { recursive: true });
+await cp(fileURLToPath(new URL("../archive", import.meta.url)), join(dist, "archive"), {
+  recursive: true,
+  filter: (path) => !path.endsWith(".md"),
+});
 await rm(join(folder, "dist-ssr"), { recursive: true });
 console.log(written.join("\n"));

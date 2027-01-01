@@ -17,12 +17,16 @@ const port = Number(process.env.PORT ?? 5230);
 const types = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
+  ".ico": "image/x-icon",
+  ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".mp4": "video/mp4",
+  ".otf": "font/otf",
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".tsv": "text/tab-separated-values; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
@@ -107,13 +111,18 @@ const find = async (path) => {
 };
 
 const file = async (request, response, path) => {
+  const moved = (to) => {
+    response.writeHead(308, { location: encodeURI(to) });
+    response.end();
+  };
+  // Old sites load their files from beside them, so each one lives in a folder: /archive/clock/.
+  const old = path.startsWith("/archive/") && path !== "/archive/";
+  const folder = old ? await find(`${path}/index.html`) : null;
+  if (folder && !path.endsWith("/")) return moved(`${path}/`);
   // /projects is projects.html, and has one address only.
-  if (path.length > 1 && path.endsWith("/")) {
-    response.writeHead(308, { location: encodeURI(path.replace(/\/+$/, "").replace(/^\/+/, "/") || "/") });
-    return response.end();
-  }
+  if (!folder && path.length > 1 && path.endsWith("/")) return moved(path.replace(/\/+$/, "").replace(/^\/+/, "/") || "/");
   const page = path === "/" ? "/index" : path;
-  const found = (await find(path)) ?? (await find(`${page}.html`));
+  const found = folder ?? (await find(path)) ?? (await find(`${page}.html`));
   const lost = found ? null : await find("/404.html");
   if (!found && !lost) {
     response.writeHead(404, { "content-type": "text/plain" });
