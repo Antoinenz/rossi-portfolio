@@ -126,3 +126,8 @@
 [data-picking] *:not([data-notes] *) {
   cursor: crosshair !important;
 }
+
+/* Room to scroll the end of the page clear of the notes bar. */
+.hi {
+  padding-bottom: 110px;
+}
