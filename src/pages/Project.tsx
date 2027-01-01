@@ -1,4 +1,5 @@
 import { Icon } from "../parts/Icon";
+import { Out } from "../parts/Out";
 import { Badge, colours, Photo } from "../parts/projects/Look";
 import { More } from "../parts/projects/More";
 import { Story } from "../parts/projects/Story";
@@ -33,10 +34,10 @@ export function Project({ slug }: { slug: string }) {
         <ul className="project-links">
           {links.map(({ label, href }, i) => (
             <li key={href}>
-              <a className={i ? "button" : "button main"} href={href}>
+              <Out className={i ? "button" : "button main"} href={href}>
                 <Icon name={/github\.com\/[^/]+\/[^/]+$/.test(href) ? "github" : /^Download/.test(label) ? "download" : "open_in_new"} />
                 {label}
-              </a>
+              </Out>
             </li>
           ))}
         </ul>
@@ -50,10 +51,10 @@ export function Project({ slug }: { slug: string }) {
             return (
               <li key={tool}>
                 {known ? (
-                  <a href={known.href}>
+                  <Out href={known.href}>
                     {known.logo && <Icon name={known.logo} />}
                     {tool}
-                  </a>
+                  </Out>
                 ) : (
                   <span>{tool}</span>
                 )}

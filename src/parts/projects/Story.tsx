@@ -1,5 +1,6 @@
 import { type CSSProperties, useRef } from "react";
 import { type Block, type Picture, type Project, pictureUrl } from "../../projects";
+import { Out } from "../Out";
 import { Viewer, type ViewerHandle } from "../Viewer";
 import { Photo } from "./Look";
 
@@ -12,9 +13,9 @@ function Words({ children }: { children: string }) {
     if (i % 3 === 0) return part;
     if (i % 3 === 2) return null;
     return (
-      <a key={i} href={parts[i + 1]}>
+      <Out key={i} href={parts[i + 1]!}>
         {part}
-      </a>
+      </Out>
     );
   });
 }
