@@ -13,101 +13,107 @@
       } catch {}
     </script>
     <style>
-      /* Caddy sends this when neither server answers, so it can't load anything. Colours and sizes are the site's own. */
+      /* Caddy sends this when no server answers, so it can't load anything. scripts/down.mjs puts in the fonts, the picture and Message.css. */
       @font-face {
         font-family: "IBM Plex Sans";
         font-weight: 100 700;
-        src: url("data:font/woff2;base64,{{font}}") format("woff2");
+        src: url("data:font/woff2;base64,{{plex}}") format("woff2");
+      }
+      @font-face {
+        font-family: "VL-Sentient";
+        font-style: italic;
+        font-weight: 500;
+        src: url("data:font/woff2;base64,{{sentient}}") format("woff2");
       }
       :root {
         color-scheme: light dark;
         --background: light-dark(#e1e7f0, #0f0d1f);
         --foreground: light-dark(#26214d, #eceaf9);
-        --link: light-dark(#0054db, #8fb9ff);
+        --paper: light-dark(#f9fbff, #19163a);
+        --primary: #0054db;
+        --primary-text: light-dark(#0054db, #8fb9ff);
       }
       * {
         box-sizing: border-box;
-        margin: 0;
       }
       body {
-        display: grid;
-        min-height: 100svh;
-        place-items: center;
-        padding: 12px;
-        background: linear-gradient(
-            light-dark(#91b3e9, #24468c),
-            light-dark(#cfdaee, #171a42) 51.92%,
-            var(--background)
-          )
+        margin: 0;
+        background: linear-gradient(light-dark(#91b3e9, #24468c), light-dark(#cfdaee, #171a42) 51.92%, var(--background))
           no-repeat top / 100% 50svh var(--background);
         color: var(--foreground);
         font: 1rem/1.5 "IBM Plex Sans", sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      main {
-        width: 100%;
-        max-width: 56rem;
-        padding: 3rem 1.5rem;
-        border-radius: 1rem;
-        background: light-dark(#fff, #231f4b);
-        text-align: center;
+      .vl-highlight {
+        display: inline-block;
+        margin: 0 0.3rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 7px;
+        background: linear-gradient(92deg, var(--primary) 49.91%, #5d9bff 99.93%);
+        color: #fff;
+        font: italic 500 1em/1 "VL-Sentient", serif;
+        letter-spacing: -0.1rem;
       }
-      svg {
-        display: block;
-        margin: 0 auto 0.5rem;
-      }
-      h1 {
-        font-size: 2.25rem;
-        font-weight: 700;
-        line-height: 1.25;
-      }
-      p {
-        max-width: 30rem;
-        margin: 1rem auto 0;
-        text-wrap: pretty;
-      }
-      a {
-        color: var(--link);
+      .message-buttons a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        height: 2.5rem;
+        padding: 0 1rem;
+        border: 1px solid transparent;
+        border-radius: 1.25rem;
+        background: var(--primary);
+        color: #fff;
         font-weight: 600;
         text-decoration: none;
       }
-      a:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
+      .message-buttons a::after {
+        position: absolute;
+        inset: -5px 0;
+        content: "";
       }
-      a:focus-visible {
-        border-radius: 2px;
-        outline: 3px solid var(--link);
+      .message-buttons a:hover {
+        opacity: 0.9;
+      }
+      .message-buttons a:active {
+        transform: scale(0.95);
+      }
+      .message-buttons a + a {
+        border-color: currentColor;
+        background: none;
+        color: var(--foreground);
+        opacity: 0.65;
+      }
+      .message-buttons a + a:hover {
+        opacity: 1;
+      }
+      .message-buttons a:focus-visible {
+        outline: 3px solid var(--primary-text);
         outline-offset: 3px;
       }
-      .again {
-        display: inline-block;
-        margin-top: -0.625rem;
-        padding: 0.625rem 1rem;
-      }
-      @media (min-width: 64rem) {
-        main {
-          padding: 4rem;
-          border-radius: 1.5rem;
-        }
-      }
+      {{style}}
     </style>
   </head>
   <body>
-    <main>
-      <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path
-          fill-rule="evenodd"
-          d="M12 3c4.097 0 7.727 2.746 8.41 6.785.333 1.968.59 4.057.59 5.807q0 .213-.003.423c-.04 2.8-.061 4.2-1.33 4.683s-2.305-.648-4.375-2.91l-.26-.285c-1.118 2.026-1.677 3.04-2.465 3.272-.37.11-.764.11-1.134 0-.788-.233-1.347-1.246-2.464-3.272l-.261.285c-2.07 2.262-3.106 3.393-4.375 2.91s-1.29-1.883-1.33-4.683Q3 15.805 3 15.592c0-1.75.257-3.839.59-5.807C4.273 5.745 7.903 3 12 3M8.5 9C7.12 9 6 10.193 6 11.664s1.12.332 2.5.332 2.5 1.14 2.5-.332S9.88 9 8.5 9m7 0c-1.38 0-2.5 1.193-2.5 2.664s1.12.332 2.5.332 2.5 1.14 2.5-.332S16.88 9 15.5 9"
-          clip-rule="evenodd"
+    <div class="message">
+      <div class="message-sky">
+        <div class="message-moon"></div>
+        <img
+          class="message-cat"
+          src="data:image/webp;base64,{{cat}}"
+          alt="The silhouette of Katsu the cat, sitting on the edge of the page"
+          width="571"
+          height="640"
         />
-      </svg>
-      <h1>The site is down</h1>
-      <p>
-        Neither of the two computers it runs on is answering. Give it a few minutes, or write to me at
-        <a href="mailto:hello@rossi.nz">hello@rossi.nz</a>.
-      </p>
-      <p><a class="again" href="">Try again</a></p>
-    </main>
+      </div>
+      <main class="message-sheet">
+        <h1>The site is <span class="vl-highlight">down</span></h1>
+        <p>Neither of the two computers it runs on is answering. Katsu is waiting too. Try again in a few minutes.</p>
+        <div class="message-buttons">
+          <a href="">Try again</a>
+          <a href="mailto:hello@rossi.nz">hello@rossi.nz</a>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

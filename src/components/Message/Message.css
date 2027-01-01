@@ -1,0 +1,146 @@
+/* The pages for when something is wrong. Plain CSS, because deploy/down.html uses this same file without the rest of the site. */
+.message {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+/* The sheet is the wall that Katsu sits on. Everything is as tall as he is, so it fits any screen. */
+.message-sky {
+  --cat: min(clamp(8.5rem, 40svh, 25rem), 64vw);
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: max(5.5rem, calc(var(--cat) * 0.44));
+}
+
+/* Always wider than he is at the edge of the sheet. At night it's the only thing that he stands out against. */
+.message-moon {
+  --size: calc(var(--cat) * 1.42);
+  position: absolute;
+  bottom: calc(var(--size) * -0.17);
+  left: 50%;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin-left: calc(var(--size) / -2);
+  border-radius: 50%;
+  /* By day a white disc that fades out at the bottom, by night a full moon. */
+  background:
+    linear-gradient(light-dark(#fff, transparent), transparent 92%),
+    radial-gradient(
+      circle at 42% 30%,
+      light-dark(transparent, #f4f7ff),
+      light-dark(transparent, #b9cdf6) 62%,
+      light-dark(transparent, #8fb0ee)
+    );
+  box-shadow: 0 0 calc(var(--cat) * 0.4) light-dark(rgb(255 255 255 / 0.7), rgb(143 185 255 / 0.35));
+  animation: message-rise 1.4s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+}
+
+.message-cat {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: var(--cat);
+  color: transparent;
+  animation: message-rise 0.9s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+/* Head down he's less tall, but longer. */
+.message-low .message-cat {
+  height: calc(var(--cat) * 0.66);
+}
+
+.message-low .message-moon {
+  --size: calc(var(--cat) * 1.5);
+  bottom: calc(var(--size) * -0.25);
+}
+
+.message-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 56rem;
+  min-height: 38svh;
+  margin: 0 auto;
+  padding: 2.5rem 0.875rem 3rem;
+  border-radius: 1rem 1rem 0 0;
+  outline: none;
+  background: var(--paper);
+  text-align: center;
+}
+
+.message-sheet h1 {
+  margin: 0;
+  font-size: min(2rem, 8vw);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.message-sheet h1 .vl-highlight {
+  animation: message-slap 0.9s 0.5s cubic-bezier(0.3, 1.7, 0.4, 1) both;
+}
+
+.message-sheet p {
+  max-width: 27rem;
+  margin: 1.125rem 0 1.5rem;
+  text-wrap: balance;
+}
+
+.message-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .message {
+    padding: 0 24px;
+  }
+
+  .message-sheet {
+    padding-top: 3rem;
+  }
+
+  .message-sheet h1 {
+    font-size: 2.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .message-sheet {
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+}
+
+@keyframes message-rise {
+  from {
+    transform: translateY(70%);
+  }
+}
+
+@keyframes message-slap {
+  from {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+  to {
+    transform: translateY(-2px) rotate(-1deg) scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}
