@@ -2,8 +2,8 @@
 <html lang="en-NZ">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Antoine Rossi, photographer and full-stack dev in auckland</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Antoine Rossi, photographer and full-stack dev in Auckland</title>
     <meta
       name="description"
       content="Antoine Rossi builds small, fast apps you can run on your own machine, and takes photos in Auckland, New Zealand."
@@ -17,6 +17,22 @@
         [style*="opacity:0"] {
           opacity: 1 !important;
           transform: none !important;
+        }
+        .label path {
+          opacity: 1;
+          stroke-dasharray: none;
+        }
+        .skill-row,
+        .phones-below {
+          display: none !important;
+        }
+        .skill-pile {
+          display: block !important;
+        }
+        .skill-detail,
+        .skill-detail > * {
+          visibility: visible !important;
+          opacity: 1 !important;
         }
       </style>
     </noscript>

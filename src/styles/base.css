@@ -18,6 +18,7 @@
   --paper: #f9fbff;
   --card: #fff;
   --ink: #181a3c;
+  --dark: #0e0f24;
   --quiet: #5a5c76;
   --blue: #0b4fd8;
   --blue-text: #0a47c4;
@@ -30,6 +31,8 @@
 
   --radius: 24px;
   --inset: 64px;
+  /* Past the notch when a phone is on its side. */
+  --side: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
   /* Cards, photos and polaroids are allowed out past the edge of the sheet. */
   --wide: min(1044px, 100vw - 48px);
 
@@ -48,10 +51,14 @@
 }
 
 html {
-  background: var(--sky);
+  background: #91b3e9;
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-block: 96px 24px;
   -webkit-text-size-adjust: 100%;
+}
+
+html.low {
+  background: var(--sky);
 }
 
 body {
@@ -65,14 +72,15 @@ body {
   overflow-x: clip;
 }
 
-/* The sky stays put while the sheet scrolls over it. */
+/* The sky stays put while the sheet scrolls over it. It's taller than the window, so a phone's
+   sliding address bar never uncovers what's behind. */
 body::before {
   content: "";
   position: fixed;
   inset: 0 0 auto;
   z-index: -1;
-  height: max(60vh, 420px);
-  background: linear-gradient(#91b3e9, #cfdaee 52%, var(--sky));
+  height: calc(100lvh + 120px);
+  background: linear-gradient(#91b3e9, #cfdaee max(31vh, 218px), var(--sky) max(60vh, 420px));
 }
 
 h1,
@@ -122,10 +130,12 @@ a {
   cursor: pointer;
 }
 
-p a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+@media (hover: hover) {
+  p a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
 }
 
 p a:active {
@@ -170,7 +180,7 @@ button {
 
 .sheet {
   position: relative;
-  width: min(896px, 100vw - 24px);
+  width: min(896px, 100% - 2 * var(--side));
   margin: 48px auto 0;
   padding: var(--inset);
   border-radius: var(--radius);
@@ -205,6 +215,14 @@ h2 > .sticker {
   margin-left: 0;
 }
 
+.sticker.tight {
+  margin-right: 0.13em;
+}
+
+.together {
+  white-space: nowrap;
+}
+
 .sticker.light {
   background: var(--tint);
   color: var(--blue-text);
@@ -232,9 +250,11 @@ h2 > .sticker {
     border-color 120ms;
 }
 
-.button:hover {
-  border-color: var(--ink);
-  transform: scale(1.04);
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--ink);
+    transform: scale(1.04);
+  }
 }
 
 .button:active {
@@ -247,9 +267,11 @@ h2 > .sticker {
   color: #fff;
 }
 
-.button.main:hover {
-  border-color: #083ea9;
-  background: #083ea9;
+@media (hover: hover) {
+  .button.main:hover {
+    border-color: #083ea9;
+    background: #083ea9;
+  }
 }
 
 .button.orange {
@@ -258,14 +280,20 @@ h2 > .sticker {
   color: #fff;
 }
 
-.button.orange:hover {
-  border-color: #a33a17;
-  background: #a33a17;
+@media (hover: hover) {
+  .button.orange:hover {
+    border-color: #a33a17;
+    background: #a33a17;
+  }
 }
 
 .after {
   margin-top: 28px;
   text-align: center;
+}
+
+.after a {
+  white-space: nowrap;
 }
 
 /* Cards and photos sit on the sheet and hang over both of its edges. */

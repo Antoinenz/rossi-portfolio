@@ -5,13 +5,17 @@ import kestrelPicture from "../assets/pictures/kestrel.webp";
 import moon700 from "../assets/pictures/moon-700.webp";
 import moon from "../assets/pictures/moon.webp";
 import picobotPicture from "../assets/pictures/picobot.webp";
-import vitrinePicture from "../assets/pictures/vitrine.webp";
+import vitrinePicture from "../assets/pictures/vitrine-card.webp";
 import autotypeLogo from "../assets/brand/autotype.svg";
+import autotypeGrey from "../assets/brand/autotype-grey.svg";
 import catalogrIcon from "../assets/brand/catalogr.webp";
 import kestrelIcon from "../assets/brand/kestrel.webp";
 import picobotLogo from "../assets/brand/picobot.svg";
+import picobotGrey from "../assets/brand/picobot-grey.svg";
 import podesentarLogo from "../assets/brand/podesentar.svg";
+import podesentarGrey from "../assets/brand/podesentar-grey.svg";
 import tachyonLogo from "../assets/brand/tachyon.webp";
+import tachyonGrey from "../assets/brand/tachyon-grey.webp";
 import lightroom from "../assets/skills/lightroomclassic.svg";
 import rust from "../assets/skills/rust.svg";
 import swift from "../assets/skills/swift.svg";
@@ -36,10 +40,10 @@ export const links = {
 export const address = email;
 
 export const runs = [
-  { name: "Tachyon Studios", logo: tachyonLogo, href: links.tachyon },
-  { name: "Podesentar", logo: podesentarLogo, href: links.podesentar },
-  { name: "Picobot", logo: picobotLogo, href: links.picobot },
-  { name: "Autotype", logo: autotypeLogo, href: links.autotype },
+  { name: "Tachyon Studios", logo: tachyonLogo, grey: tachyonGrey, href: links.tachyon },
+  { name: "Podesentar", logo: podesentarLogo, grey: podesentarGrey, href: links.podesentar },
+  { name: "Picobot", logo: picobotLogo, grey: picobotGrey, href: links.picobot },
+  { name: "Autotype", logo: autotypeLogo, grey: autotypeGrey, href: links.autotype },
 ];
 
 export type Project = {
@@ -50,7 +54,9 @@ export type Project = {
   href: string;
   icon?: string;
   picture: string;
-  /** Which part of the screenshot the card shows. */
+  width: number;
+  height: number;
+  /** Which part of the screenshot is left when a phone crops it to a narrow strip. */
   show: string;
 };
 
@@ -63,17 +69,21 @@ export const projects: Project[] = [
     href: `${links.github}/kestrel`,
     icon: kestrelIcon,
     picture: kestrelPicture,
-    show: "0% 0%",
+    width: 1200,
+    height: 750,
+    show: "79% 0%",
   },
   {
     name: "Catalogr",
     kind: "Desktop",
-    title: "A library of every drive, USB stick and SD card you own",
-    made: "Rust, for Mac, Windows and Linux",
+    title: "A library of all your drives and SD cards",
+    made: "Rust and GPUI",
     href: `${links.github}/Catalogr`,
     icon: catalogrIcon,
     picture: catalogrPicture,
-    show: "28% 12%",
+    width: 1200,
+    height: 778,
+    show: "27% 0%",
   },
   {
     name: "Vitrine",
@@ -82,7 +92,9 @@ export const projects: Project[] = [
     made: "SvelteKit",
     href: `${links.github}/Vitrine`,
     picture: vitrinePicture,
-    show: "50% 60%",
+    width: 840,
+    height: 510,
+    show: "52% 0%",
   },
 ];
 
@@ -91,12 +103,14 @@ type SkillList = { kind: "sites"; sites: { name: string; href: string }[] };
 
 export type Skill = {
   id: string;
+  /** Short enough for one line on its card. */
   name: string;
+  title?: string;
   field: string;
   logo?: string;
   icon?: IconName;
   text: string[];
-  note: string;
+  link?: { label: string; href: string };
   side: SkillPicture | SkillList;
 };
 
@@ -104,51 +118,52 @@ export const skills: Skill[] = [
   {
     id: "rust",
     name: "Rust",
-    field: "Apps and servers",
+    field: "Desktop apps",
     logo: rust,
     text: [
       "What most of my apps are written in. It starts fast, doesn’t need much memory, and you end up with one file to run.",
       "Catalogr, Chit, Fidget and my three tagging apps are all Rust. So is OpenAir, an AirPlay 2 sender I wrote from scratch, protocol and all.",
     ],
-    note: "Pictured: Catalogr, drawing a real card case slot by slot.",
+    link: { label: "Catalogr on GitHub", href: `${links.github}/Catalogr` },
     side: {
       kind: "picture",
       src: catalogrPicture,
       width: 1200,
       height: 778,
       alt: "Catalogr showing a case of SD cards, slot by slot",
-      show: "30% 20%",
+      show: "27% 20%",
     },
   },
   {
     id: "typescript",
-    name: "TypeScript & React",
-    field: "Websites and web apps",
+    name: "TypeScript",
+    title: "TypeScript and React",
+    field: "Web apps",
     logo: typescript,
     text: [
       "For anything that lives in a browser. Picobot’s site is React, and so is the page you’re reading.",
-      "I started with a website builder, moved to plain HTML, CSS and JavaScript, and ended up here.",
+      "Behind it there’s usually a small server of my own, in Rust or in Node.",
     ],
-    note: "Pictured: picobot.app.",
+    link: { label: "Open picobot.app", href: links.picobot },
     side: {
       kind: "picture",
       src: picobotPicture,
-      width: 1200,
-      height: 750,
+      width: 800,
+      height: 740,
       alt: "The Picobot website, with three phones showing the chat app",
-      show: "50% 40%",
+      show: "50% 0%",
     },
   },
   {
     id: "swift",
     name: "Swift",
-    field: "Mac and iPhone apps",
+    field: "Mac and iPhone",
     logo: swift,
     text: [
       "For when a Mac app should feel like a Mac app. Kestrel’s windows, tabs and menus are Swift and AppKit, with a Rust core underneath.",
-      "It’s made to be light and give you full control. It won’t play DRM video.",
+      "It’s made to be light and give you full control.",
     ],
-    note: "Pictured: Kestrel, looking itself up.",
+    link: { label: "Kestrel on GitHub", href: `${links.github}/kestrel` },
     side: {
       kind: "picture",
       src: kestrelPicture,
@@ -161,13 +176,13 @@ export const skills: Skill[] = [
   {
     id: "homelab",
     name: "Homelab",
-    field: "Servers and networks",
+    field: "My servers",
     icon: "dns",
     text: [
       "Two Proxmox machines and a Raspberry Pi, overkill on purpose. Every app gets a container of its own.",
       "When the main machine goes down, a spare laptop takes over most of these sites.",
+      "All of these run on it. Go and poke one.",
     ],
-    note: "All of these run on it. Go and poke one.",
     side: {
       kind: "sites",
       sites: [
@@ -181,14 +196,15 @@ export const skills: Skill[] = [
   },
   {
     id: "lightroom",
-    name: "Lightroom Classic",
+    name: "Lightroom",
+    title: "Lightroom Classic",
     field: "Photo editing",
     logo: lightroom,
     text: [
       "Where my photos get finished before they go in the gallery.",
       "The gallery itself is Vitrine, which I wrote because I wanted my photos on a site I run myself.",
     ],
-    note: "Pictured: the supermoon behind the Sky Tower.",
+    link: { label: "Open my gallery", href: links.gallery },
     side: {
       kind: "picture",
       src: moon,
@@ -300,7 +316,7 @@ export const jobs: Job[] = [
     title: "Web developer, self-taught",
     where: "rossi.nz",
     when: "Since 2019",
-    text: "My grandfather got me into coding. It went from a website builder to writing HTML, CSS and JavaScript by hand, then Python, then servers of my own.",
+    text: "It started in a website builder. Then came HTML, CSS and JavaScript by hand, then Python, then servers of my own.",
     icon: "home",
   },
 ];

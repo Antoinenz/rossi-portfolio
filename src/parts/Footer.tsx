@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="sheet footer">
       <h2>
-        Up for a chat over a flat white or a <strong>pain au chocolat</strong>?
+        Up for a chat over a <span className="together">flat white</span> or a <strong>pain au chocolat</strong>?
       </h2>
       <ul className="footer-links">
         <li>

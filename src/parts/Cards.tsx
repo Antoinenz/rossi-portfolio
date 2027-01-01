@@ -1,4 +1,5 @@
 import { links, projects } from "../content";
+import { Icon } from "./Icon";
 
 export function Cards() {
   return (
@@ -13,8 +14,8 @@ export function Cards() {
               <span className="card-picture">
                 <img
                   src={project.picture}
-                  width={1200}
-                  height={750}
+                  width={project.width}
+                  height={project.height}
                   alt=""
                   loading="lazy"
                   style={{ objectPosition: project.show }}
@@ -22,7 +23,11 @@ export function Cards() {
               </span>
               <span className="card-words">
                 <span className="card-top">
-                  {project.icon && <img src={project.icon} width={20} height={20} alt="" loading="lazy" />}
+                  {project.icon ? (
+                    <img src={project.icon} width={20} height={20} alt="" loading="lazy" />
+                  ) : (
+                    <Icon name="photo_camera" />
+                  )}
                   <strong>{project.name}</strong>
                   <span>{project.kind}</span>
                 </span>
