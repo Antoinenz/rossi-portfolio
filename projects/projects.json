@@ -60,7 +60,8 @@
           "width": 1100,
           "height": 794,
           "alt": "Fidget’s settings with three modes to pick from: Classic, Personified and Virtual",
-          "caption": "The three ways to fidget."
+          "caption": "The three ways to fidget.",
+          "cut": true
         }
       },
       {
@@ -73,7 +74,8 @@
           ],
           "width": 1100,
           "height": 794,
-          "alt": "Fidget’s general settings"
+          "alt": "Fidget’s general settings",
+          "cut": true
         }
       },
       {
@@ -139,7 +141,8 @@
           ],
           "width": 1400,
           "height": 932,
-          "alt": "Chit with a list of invoices, the details of one of them, and a preview of its PDF"
+          "alt": "Chit with a list of invoices, the details of one of them, and a preview of its PDF",
+          "cut": true
         }
       },
       {
@@ -156,7 +159,8 @@
           "width": 1400,
           "height": 932,
           "alt": "A monthly cleaning job in Chit, ready to be invoiced, with a preview of the invoice",
-          "caption": "A job that repeats every month. The people in it are made up."
+          "caption": "A job that repeats every month. The people in it are made up.",
+          "cut": true
         }
       },
       {
@@ -361,7 +365,8 @@
           "width": 1400,
           "height": 875,
           "alt": "The Kestrel browser with four tabs, open on the Wikipedia page about the common kestrel",
-          "caption": "Kestrel, reading about kestrels. Photo of the bird: Andreas Trepte, CC BY-SA 2.5."
+          "caption": "Kestrel, reading about kestrels. Photo of the bird: Andreas Trepte, CC BY-SA 2.5.",
+          "cut": true
         }
       },
       {
@@ -702,12 +707,13 @@
         "picture": {
           "file": "confidence",
           "widths": [
-            463
+            403
           ],
-          "width": 463,
-          "height": 281,
+          "width": 403,
+          "height": 238,
           "alt": "The time left, 4 hours 21 minutes, with a note that says between 2:10 and 6:32, still learning",
-          "caption": "Point at the time left and it admits how sure it is."
+          "caption": "Point at the time left and it admits how sure it is.",
+          "cut": true
         }
       },
       {
@@ -1054,10 +1060,10 @@
         "picture": {
           "file": "tray",
           "widths": [
-            374
+            355
           ],
-          "width": 374,
-          "height": 318,
+          "width": 355,
+          "height": 298,
           "alt": "Claudeometer’s panel above its icon in the Windows taskbar",
           "caption": "It lives next to the clock."
         }
