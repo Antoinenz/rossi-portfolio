@@ -66,6 +66,11 @@ test.each([
   expect(await ask(path)).toMatchObject({ status: 200, text, headers: { "content-type": "text/html; charset=utf-8" } });
 });
 
+test("the old home page makes a browser forget the old redirect, other pages don't", async () => {
+  expect((await ask("/mine")).headers["clear-site-data"]).toBe('"cache"');
+  expect((await ask("/")).headers["clear-site-data"]).toBeUndefined();
+});
+
 test.each([
   ["/index.html", "/"],
   ["/projects/", "/projects"],

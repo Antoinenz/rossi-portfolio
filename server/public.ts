@@ -179,6 +179,8 @@ async function answer(main: Site, inside: Inside, request: IncomingMessage, resp
       "content-type": types[extname(found.path)],
       "cache-control": page && !theirs && path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
       etag: tag,
+      // Makes the browser forget that "/" used to move here.
+      ...(/^\/mine\/?$/.test(path) && { "clear-site-data": '"cache"' }),
       ...(page && { "accept-ranges": "bytes" }),
     };
     if (page && matches(request.headers["if-none-match"], tag)) return void response.writeHead(304, headers).end();
