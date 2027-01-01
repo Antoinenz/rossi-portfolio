@@ -53,6 +53,8 @@ const ask = (path: string, headers = {}, method = "GET") =>
 
 test.each([
   ["/", "home"],
+  ["/mine", "home"],
+  ["/mine/", "home"],
   ["/?from=cv", "home"],
   ["/projects", "list"],
   ["/projects/fidget", "fidget"],
@@ -71,6 +73,9 @@ test.each([
   ["//projects", "/projects"],
   ["//evil.example//", "/evil.example/"],
   ["/archive/", "/archive"],
+  ["/mine/clock", "/archive/clock/"],
+  ["/mine/clock/", "/archive/clock/"],
+  ["/mine/time_alive/index.html", "/archive/time-alive/"],
   ["/archive/clock", "/archive/clock/"],
   ["/archive/clock/index.html", "/archive/clock/"],
 ])("%s moves to %s", async (path, location) => {
@@ -78,7 +83,7 @@ test.each([
 });
 
 test.each([
-  ["/nope", "/nope/", "/404.html", "/404", "/projects/nope", "/assets/nope.js", "/archive/nope/", "/mcp"],
+  ["/nope", "/nope/", "/404.html", "/404", "/projects/nope", "/assets/nope.js", "/archive/nope/", "/mcp", "/mine/nope"],
   ["/.hidden.txt", "/notes.private", "/../secret.json", "/%2e%2e/secret.json", "/..%2fsecret.json", "/assets/..%2f..%2fsecret.json", "/a%00.html"],
 ].flat())("%s isn't there", async (path) => {
   const { status, text, headers } = await ask(path);

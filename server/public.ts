@@ -27,6 +27,7 @@ const types: Record<string, string> = {
   ".txt": "text/plain; charset=utf-8",
   ".wasm": "application/wasm",
   ".webm": "video/webm",
+  ".webmanifest": "application/manifest+json",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".xml": "application/xml; charset=utf-8",
@@ -66,10 +67,26 @@ async function tagOf({ folder, tags }: Site, path: string) {
   return tag;
 }
 
+/** Where the pages of the old rossi.nz are now. */
+const before: Record<string, string> = {
+  "/invite": "/archive/invite/",
+  "/mine/change_log": "/archive/change-log/",
+  "/mine/checkbox": "/archive/checkbox/",
+  "/mine/clock": "/archive/clock/",
+  "/mine/image_styler": "/archive/image-styler/",
+  "/mine/mindreader": "/archive/mind-reader/",
+  "/mine/multipleWindow3dScene": "/archive/multiple-windows/",
+  "/mine/surface": "/archive/surface/",
+  "/mine/time_alive": "/archive/time-alive/",
+  "/mine/videocompressor": "/archive/video-compressor/",
+};
+
 /** Where an address really lives, if that's somewhere else. Every page has one address. */
 async function moved(site: Site, path: string): Promise<string | null> {
   const tidy = path.replace(/\/{2,}/g, "/");
   if (tidy !== path) return tidy;
+  const old = before[path.replace(/\/(index\.html)?$/, "")];
+  if (old) return old;
   if (path.endsWith("/index.html") && (await exists(site, path))) return path.slice(0, -"index.html".length);
   // Old sites load their files from beside them, so each one is a folder: /archive/clock/.
   if (path.startsWith("/archive/") && path !== "/archive/") {
@@ -81,6 +98,9 @@ async function moved(site: Site, path: string): Promise<string | null> {
 }
 
 async function pageOrFile(site: Site, path: string) {
+  // The old home page. It can't move to "/": that address used to move here for good, and a browser that remembers
+  // it would go back and forth forever.
+  if (path === "/mine" || path === "/mine/") return find(site, "/index.html");
   if (path.endsWith("/")) return path === "/" || path.startsWith("/archive/") ? find(site, `${path}index.html`) : null;
   if (path === "/404" || path === "/404.html") return null;
   return (await find(site, path)) ?? (await find(site, `${path}.html`));
