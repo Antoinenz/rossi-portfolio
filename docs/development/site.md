@@ -16,9 +16,29 @@ systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
   "$(which node)" server/mockup.mjs
 ```
 
+## Pages
+
+| Address | What | Where |
+|---|---|---|
+| `/` | Home | `src/pages/Home.tsx` |
+| `/projects` | Timeline of every project | `src/pages/Projects.tsx` |
+| `/projects/<slug>` | One project | `src/pages/Project.tsx` |
+| `/archive` | Old versions of the site and small old pages | `src/pages/Archive.tsx` |
+| `/archive/<name>/` | The old sites themselves, plain files | [`archive/`](../../archive/README.md) |
+| anything else | 404 | `src/pages/NotFound.tsx` |
+
+`src/routes.ts` has the titles and descriptions. `scripts/pages.mjs` writes one finished HTML file per page. In the browser, `src/router.tsx` swaps the page on a click so the top bar stays where it is. Every link is a plain link, so it all works without that too.
+
+### Add a project
+
+1. Get its pictures ready: `node scripts/project-picture.mjs` prints how. They go to `projects/media/<slug>/`.
+2. Add it to `projects/projects.json`. The fields are described in `src/projects.ts`.
+3. `npm test` checks the fields, pictures, links and colours.
+4. `npm run build:sheet`.
+
 ## What is copied and what isn't
 
-The layout, proportions and the order of the sections follow his site. The code is written from scratch: [his repo](https://github.com/ecnivtwelve/vincelinise.com) is GPL-3.0 and its content is all rights reserved, so nothing from it is in here. The footer credits him.
+The [comparison](compared.md) lists every part. The layout, proportions and the order of the sections follow his site. The code is written from scratch: [his repo](https://github.com/ecnivtwelve/vincelinise.com) is GPL-3.0 and its content is all rights reserved, so nothing from it is in here. The footer credits him.
 
 Antoine is happy with how close it is. Copying his code would be allowed too, but then this whole site has to be GPL-3.0 and its source offered to anyone who asks.
 
@@ -34,6 +54,8 @@ Antoine is happy with how close it is. Copying his code would be allowed too, bu
 | Orange only in the podesentar part | It is podesentar's own colour |
 | The film on three phones | It shows what podesentar does instead of describing it |
 | Map with two pins | Auckland and France explain most of the rest of the page |
+| Projects as a timeline | Asked for. The dates say how much he makes, and the line gives the page one thing to follow |
+| Archive in the top bar | The old sites are part of the story, and it's the only way to them |
 | Icons behind the portrait | Things he actually uses or photographs: camera, sd card, servers, cat, boats, croissant |
 | No smooth-scroll library | The browser's own scrolling is fine, and it keeps working with every input device |
 
