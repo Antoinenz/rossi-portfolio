@@ -9,8 +9,8 @@ const sources = Object.keys(files)
   .map((path) => files[path]!);
 const last = sources.length - 1;
 
-/** The film lasts this long. It plays once by itself, then waits. */
-const seconds = 4;
+/** The film lasts this long. It plays once by itself, then rests on the moon beside the tower. */
+const seconds = 3.2;
 
 /** One film on three phones. Drag on any of them and the others follow. */
 export function Podesentar() {
@@ -23,15 +23,35 @@ export function Podesentar() {
   const [playing, setPlaying] = useState(false);
 
   const draw = useCallback(() => {
-    const frame = frames.current[Math.round(time.current * last)];
-    if (!frame?.complete || !frame.naturalWidth) return;
-    for (const screen of screens.current) screen?.getContext("2d")?.drawImage(frame, 0, 0, screen.width, screen.height);
+    // Between two pictures it shows a bit of both, otherwise six a second looks choppy.
+    const at = time.current * last;
+    const mix = at % 1;
+    const layers = [
+      [frames.current[Math.floor(at)], 1],
+      [frames.current[Math.ceil(at)], mix],
+    ] as const;
+    for (const screen of screens.current) {
+      const canvas = screen?.getContext("2d");
+      if (!screen || !canvas) continue;
+      for (const [frame, strength] of layers) {
+        if (!strength || !frame?.complete || !frame.naturalWidth) continue;
+        canvas.globalAlpha = strength;
+        canvas.drawImage(frame, 0, 0, screen.width, screen.height);
+      }
+    }
   }, []);
+
+  /** Rests on a real picture, not on a mix of two. */
+  const settle = useCallback(() => {
+    time.current = Math.round(time.current * last) / last;
+    draw();
+  }, [draw]);
 
   const stop = useCallback(() => {
     cancelAnimationFrame(running.current);
     setPlaying(false);
-  }, []);
+    settle();
+  }, [settle]);
 
   const play = useCallback(() => {
     cancelAnimationFrame(running.current);
@@ -92,6 +112,7 @@ export function Podesentar() {
   };
   const drop = () => {
     held.current = null;
+    settle();
   };
 
   return (
@@ -112,6 +133,7 @@ export function Podesentar() {
               <canvas
                 width={400}
                 height={500}
+                style={{ background: `url(${sources[0]}) center / cover` }}
                 ref={(element) => {
                   screens.current[i] = element;
                 }}
