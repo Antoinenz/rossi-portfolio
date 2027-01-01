@@ -115,7 +115,7 @@ Normal sentence case, his choice. How they should sound is in the [brand guide](
 ## Portrait
 
 - `assets/source/portrait-cut.png` is the full-size cut-out. The background was removed on our own machines, and the white balance is the only other change: red x0.95, blue x1.14, in linear light. A full correction to the shirt (blue x1.34) made the skin pink.
-- `pictures/portrait.webp`, `pictures/avatar.webp` and `source/cv-photo.png` are crops of it.
+- `pictures/portrait.webp` and `source/cv-photo.png` are crops of it, and so is `pictures/avatar.webp`, which `node scripts/avatar.mjs` makes. The head sits a little above the middle, on purpose.
 
 ## CV
 
