@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Build here (Pi), ship to LXC 114 "web" via proxmox. Prod has Node 24 at /opt/node-24 and no compilers.
-# Everything is plain JS except sharp, so its x64 binary is installed here instead of the Pi's own.
+# Builds here and sends it to a container on a Proxmox host, which has Node 24 at /opt/node-24 and no compilers.
+# Which one is in deploy/.env, see example.env. Everything is plain JS except sharp, so its x64 binary is
+# installed here, also when this is an ARM machine.
 # First run also creates the user, systemd unit and .env. Data (data/) is never overwritten: it starts with the
 # projects in this repo, and after that the ones on the server are the real ones.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/node24/bin:$PATH"
-CT=114; APP=rossi-nz; HOMEDIR=/home/$APP/$APP; PORT=43130; ADMIN_PORT=43131
-# Names and addresses agents open the MCP server with. Requests for any other name are refused.
-ADMIN_HOSTS=192.0.2.10,server.example.ts.net
+# shellcheck source=example.env
+. deploy/.env
+CT=$SERVER_CT; APP=rossi-nz; HOMEDIR=/home/$APP/$APP; PORT=43130; ADMIN_PORT=43131
 
 npm run build
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
@@ -20,10 +21,10 @@ find server -maxdepth 1 -name '*.ts' ! -name '*.test.ts' -exec cp {} "$STAGE/$AP
 (cd "$STAGE/$APP" && npm ci --omit=dev --os=linux --cpu=x64 --ignore-scripts --prefer-offline --no-audit --no-fund >/dev/null)
 [ -d "$STAGE/$APP/node_modules/@img/sharp-linux-x64" ] || { echo "sharp's x64 binary is missing, nothing was sent"; exit 1; }
 tar -C "$STAGE" -czf "$STAGE/$APP.tgz" "$APP"
-scp -q "$STAGE/$APP.tgz" proxmox:/tmp/$APP.tgz
+scp -q "$STAGE/$APP.tgz" "$SERVER_HOST":/tmp/$APP.tgz
 
 # shellcheck disable=SC2029  # the names are filled in here on purpose
-ssh proxmox "set -e
+ssh "$SERVER_HOST" "set -e
 sudo pct push $CT /tmp/$APP.tgz /tmp/$APP.tgz && rm /tmp/$APP.tgz
 sudo pct exec $CT -- bash -c '
 set -e
@@ -61,6 +62,6 @@ UNIT
 systemctl daemon-reload; systemctl enable $APP; fi
 systemctl restart $APP; sleep 3; systemctl is-active $APP'"
 
-curl -fsS -o /dev/null "http://192.0.2.10:$PORT/projects"
-curl -fsS "http://192.0.2.10:$ADMIN_PORT/"; echo
-echo "rossi-nz: http://192.0.2.10:$PORT, MCP: http://192.0.2.10:$ADMIN_PORT/mcp"
+curl -fsS -o /dev/null "http://$SERVER_IP:$PORT/projects"
+curl -fsS "http://$SERVER_IP:$ADMIN_PORT/"; echo
+echo "rossi-nz: http://$SERVER_IP:$PORT, MCP: http://$SERVER_IP:$ADMIN_PORT/mcp"
