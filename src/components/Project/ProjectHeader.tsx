@@ -32,7 +32,7 @@ const ProjectHeader = ({ project }: { project: Project }) => {
         )}
       </div>
 
-      <div className="relative w-full flex justify-center h-24 md:h-36 -mt-16 drop-shadow-lg/20 transition-all ease-(--bezier-jiggle) duration-200 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-xl/30">
+      <div className="relative w-full flex justify-center h-24 md:h-36 -mt-16 drop-shadow-xl/25 transition-all ease-(--bezier-jiggle) duration-200 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-xl/30">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           whileInView={logoLoaded ? { scale: 1, opacity: 1 } : undefined}
@@ -43,9 +43,10 @@ const ProjectHeader = ({ project }: { project: Project }) => {
             <Image
               src={pictureUrl(project, icon)}
               alt=""
-              fill
+              width={icon.width}
+              height={icon.height}
               priority
-              style={{ objectFit: "contain" }}
+              className="h-full w-auto rounded-[22%]"
               onReady={() => setLogoLoaded(true)}
             />
           ) : (

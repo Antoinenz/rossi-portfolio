@@ -38,14 +38,14 @@ export const SkillsDetailRust = () => (
     alt="The icons of Catalogr, Fidget, Chit, Tagsort, Tagfill and Tagedit"
   >
     <p className="opacity-65">
-      Rust is a language for programs that start fast and don’t need much memory. You end up with one file to run.
+      Rust is an increasingly popular language for programs that need to be fast and easy on memory. Parts of Android,
+      Windows and Linux are written in it now.
     </p>
     <p>
       Most of my desktop apps are in <Out href="https://rust-lang.org">Rust</Out>: <Ours to="catalogr">Catalogr</Ours>,{" "}
       <Ours to="fidget">Fidget</Ours>, <Ours to="chit">Chit</Ours> and my three <Ours to="tag-apps">tagging apps</Ours>.
       So is <Ours to="openair">OpenAir</Ours>, an AirPlay 2 sender I wrote from scratch, protocol and all.
     </p>
-    <p className="opacity-65 text-sm">Those are six of them on the right.</p>
   </Detail>
 );
 
@@ -59,7 +59,6 @@ export const SkillsDetailTypeScript = () => (
       <Ours to="picobot">Picobot</Ours>, my chat app for AI agents. The iPhone app itself is{" "}
       <Out href="https://reactnative.dev">React Native</Out>, so it’s the same language all the way through.
     </p>
-    <p className="opacity-65 text-sm">That’s Picobot on the right.</p>
   </Detail>
 );
 
@@ -73,7 +72,6 @@ export const SkillsDetailSwift = () => (
     <p>
       <Ours to="swiftdenon">SwiftDenon</Ours>, my remote for Denon amps, runs on the Mac and the iPhone.
     </p>
-    <p className="opacity-65 text-sm">That’s Kestrel on the right, reading up on kestrels.</p>
   </Detail>
 );
 
@@ -100,6 +98,5 @@ export const SkillsDetailLightroom = () => (
       The good ones go to <Out href={links.gallery}>portfolio.rossi.nz</Out>. It runs on{" "}
       <Ours to="vitrine">Vitrine</Ours>, a gallery I wrote because I wanted my photos on a site of my own.
     </p>
-    <p className="opacity-65 text-sm">That’s Auckland on the right.</p>
   </Detail>
 );
