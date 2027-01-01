@@ -378,7 +378,8 @@
       ],
       "width": 1400,
       "height": 788,
-      "alt": "picobot.app, with three phones showing the app"
+      "alt": "picobot.app, with three phones showing the app",
+      "show": "50% 60%"
     },
     "links": [
       {
@@ -832,7 +833,8 @@
       ],
       "width": 1400,
       "height": 787,
-      "alt": "Autotype’s first page, which says: Your document, typed out like a person would"
+      "alt": "Autotype’s first page, which says: Your document, typed out like a person would",
+      "show": "50% 100%"
     },
     "links": [
       {
