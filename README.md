@@ -10,7 +10,7 @@
 
 </div>
 
-Status: not live yet, rossi.nz still has the old site.
+Status: running on my server, but the address rossi.nz still has the old site.
 
 ## Features
 

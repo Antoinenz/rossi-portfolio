@@ -57,6 +57,19 @@ On the real site an agent does it [over MCP](projects-mcp.md). In the repo:
 3. `npm test` checks the fields, pictures, links and colours.
 4. `npm run build:mockup`.
 
+### Frames in frames
+
+When a picture or a box sits in another one, they share a centre: **outer corner = inner corner + the room between them**, border included, and the room is the same on every side.
+
+| | Outer | Room | Inner |
+|---|---|---|---|
+| Photos on the home page | 20 | 15 + 1 border | 4 |
+| Panel of a skill | 20 | 11 + 1 border | 8 |
+| Cards with a cover | 12 | 1 border | 11 |
+| Top bar, and the photo in it | 24, or 28 before you scroll | 6, or 10 | 18 |
+
+Screenshots of windows and phones with see-through corners get `"cut": true` from `scripts/project-picture.mjs`. They keep their own shape, and the line and the shadow go around that (`vl-own-shape` in `src/globals.css`). Covers follow the same rule.
+
 ### Covers
 
 The picture on top of a project's page is also the one in the list, and for three of them on the home page. They are drawn in `covers/covers.html`, one section per project, from real material: screenshots, the layers of an app's own icon, or the app itself running. To change one, edit its section and run

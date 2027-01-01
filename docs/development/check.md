@@ -9,15 +9,15 @@ Overrides, asked for by Antoine: an identical clone of vincelinise.com. That cov
 | Rule | Result |
 |---|---|
 | R-02 em dashes | PASS, none in the page's own text. One is in a picture, in what OpenAir itself prints |
-| R-03 mobile | PASS, no sideways scrolling, clipped text or small targets at 320, 375, 600, 768, 1024, 1440 and 1920 wide. Small links have a bigger invisible area around them |
+| R-03 mobile | PASS, no sideways scrolling, clipped text or small targets, and the top bar fits at 320, 375, 600, 768, 1024, 1440 and 1920 wide. Small links have a bigger invisible area around them |
 | R-17, R-36 numbers and claims | PASS, figures on the project pages come from each project's README |
 | R-18 testimonials | PASS, there are none |
 | R-23 assets | PASS, icons and covers come from each project's repo, its live site or the app running. A project without an icon gets its first letter. The portrait is Antoine's own photo, with the background removed and the white balance corrected |
-| R-24, R-26 links and controls | PASS, three pages in the top bar, 55 own links and 55 outside links all answer, no control is dead |
+| R-24, R-26 links and controls | PASS, three pages in the top bar, 68 links inside the site and the ones that leave it all answer, no control is dead |
 | R-25 contrast | PASS, measured against what's painted behind the text. Faded text is at least 4.79:1, in both themes |
 | R-27 states | PASS, every page is ready-made HTML. Moving to another page keeps the old one until the new one is in, and if that fails the browser loads it the normal way. An empty list of projects says so |
 | R-28 FAQ | PASS, there isn't one |
-| R-32 keyboard | PASS, 45 stops on the home page and 22 on a project, all with a ring and in view. Esc closes the photos, and the focus goes back to where it was |
+| R-32 keyboard | PASS, 46 stops on the home page, 23 on a project and 42 on the brand page, all with a ring and in view. Esc closes the photos, and the focus goes back to where it was |
 | R-33 patch scripts | PASS, everything is in the source |
 | R-34 themes | PASS, both looked at on every kind of page. The choice stays after a reload and on other pages |
 | R-35 run and clicked | PASS, list below |
@@ -53,7 +53,7 @@ PASS. ENERGY 2, RHYTHM 3, MOTION 2. Each screen has one focal point, blue is the
 | C-2, C-4 works everywhere | PASS, also readable without JavaScript |
 | C-3, R-05 structure | PASS with the override, the order follows vincelinise.com |
 | C-5 evidence | PASS |
-| R-11 radius | PASS with the override |
+| R-11 radius | PASS. Frames in frames share a centre: the outer corner is the inner one plus the room between them. Measured on all 22 pages at 1440 and 390 wide, rule in [site.md](site.md) |
 | R-15, R-16 words | PASS, buttons say where they go, no buzzwords |
 | R-20 identity | PASS, his portrait, rabbits, cat, moon and map |
 | R-21 dark mode | PASS, follows the system, with a switch in the footer |
@@ -64,13 +64,19 @@ PASS. ENERGY 2, RHYTHM 3, MOTION 2. Each screen has one focal point, blue is the
 
 At 1440 wide in light and 390 wide in dark:
 
-- Every link on all 20 pages
+- Every link on all 21 pages
 - Top bar: each page opens at the top with the right tab lit, and back returns to the same place in the list
 - Theme switch, then a reload, then another page
 - Photos: open, next, close with esc, by mouse and by keyboard
 - Skills: each one opens its panel
+- Brand page: copy a colour, every download, and the stickers again
+- The old address: a browser that remembers the redirect from `rossi.nz` to `/mine` ends up on the home page, and `/mine/clock` on the clock in the archive
 - Notes tool: shows only the notes of the page it's on
 - Console errors: none
+
+## On the server
+
+LXC 114 and its standby give the same pages. With the program on 114 stopped, the standby answered within 0.2 seconds. The old page is still what the public sees until the DNS changes.
 
 ## Not tested
 

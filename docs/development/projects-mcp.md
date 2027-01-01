@@ -12,10 +12,10 @@ One small Node program serves the finished site and lets Antoine's coding agents
 ## Connect an agent
 
 ```sh
-claude mcp add --scope user --transport http rossi-nz http://<address>:43131/mcp
+claude mcp add --scope user --transport http rossi-nz https://server.example.ts.net:8448/mcp
 ```
 
-The address has to be in `ADMIN_HOSTS`, otherwise the server answers 403. Requests from web pages are refused too, so a site that's open in a browser at home can't use it.
+That's the tailnet address. On the LAN it's `http://192.0.2.10:43131/mcp`. Any other address has to be in `ADMIN_HOSTS` first, otherwise the server answers 403. Requests from web pages are refused too, so a site that's open in a browser at home can't use it.
 
 ## Add a project
 
@@ -36,7 +36,7 @@ Ask the agent in its own words: "put this on rossi.nz". The tools explain the re
 Most repos are private, so a picture from one is sent as a file. The answer has a name that `add_picture` takes as `upload`:
 
 ```sh
-curl --data-binary @docs/screenshots/main.png http://<address>:43131/upload
+curl --data-binary @docs/screenshots/main.png https://server.example.ts.net:8448/upload
 ```
 
 A change that breaks a rule is refused with what to do about it, and nothing changes. The rules and the longest texts that fit are in `server/check.ts`. `src/projects.test.ts` checks the colours, links and pictures in the same way, so change both. Links that don't open for a stranger, like a private repo, only give a warning.
@@ -85,13 +85,16 @@ data/
 
 `scripts/pages.mjs` writes the pages, here and in `npm run build:mockup`.
 
-## Put it on the server
+## On the server
 
-`deploy/push-lxc.sh` builds here and sends it to LXC 114 `web`, as user and service `rossi-nz`. It hasn't been run yet. It needs:
+`deploy/push-lxc.sh` builds here and sends it to LXC 114 `web`, as user and service `rossi-nz`. A later deploy keeps `data/` and `.env`. So the design and the other pages come from the repo, but the projects, with their covers and pictures, only change over MCP.
 
-1. Node 24 in `/opt/node-24` in the container, which is there, and about 160 MB of memory (350 MB for a moment with a very large photo, 600 MB is the limit).
-2. For agents outside the LAN: `tailscale serve` on LXC 118 to `http://192.0.2.10:43131`, as labmap has. `ADMIN_HOSTS` in `.env` already has that name.
-3. A tunnel route from `rossi.nz` to `http://192.0.2.10:43130`.
-4. `data/versions` in the nightly backup of LXC 114.
+| What | Where |
+|---|---|
+| Site | `192.0.2.10:43130` |
+| MCP | `192.0.2.10:43131`, and `https://server.example.ts.net:8448` through `tailscale serve` on LXC 118 |
+| Visitors | Cloudflare tunnel, then Caddy on LXC 109 or 121 (`127.0.0.1:8088`), which picks 114 and falls back to 124. Caddy also sends `www` to the bare name |
+| Standby | LXC 124 copies the app and `data/versions` every 5 minutes with `mirror-sync`, and restarts when a project changed. It makes its own pages, and its MCP only listens on the machine itself |
+| Backup | `data/versions` and `.env`, nightly to R2 with the rest of LXC 114 |
 
-The site can be looked at on the LAN before the route exists. A later deploy keeps `data/` and `.env`.
+It uses about 160 MB of memory, 350 MB for a moment with a very large photo, and 600 MB is the limit.
