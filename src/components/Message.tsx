@@ -8,7 +8,7 @@ export default function Message({ title, children, link }: { title: string; chil
     <div className="flex flex-col min-h-screen items-center justify-start pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0">
       <main
         tabIndex={-1}
-        className="outline-none flex min-w-0 w-full max-w-4xl flex-col gap-4 p-3 md:p-6 lg:p-16 pb-12 lg:pb-16 bg-card rounded-2xl lg:rounded-3xl overflow-visible"
+        className="outline-none flex min-w-0 w-full max-w-4xl flex-col gap-4 px-3 md:px-6 lg:px-16 pt-16 pb-12 lg:pb-16 bg-card rounded-2xl lg:rounded-3xl overflow-visible"
       >
         <div className="flex flex-col gap-2 items-center justify-center">
           <GhostIcon fill="var(--foreground)" width={64} height={64} />
