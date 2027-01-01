@@ -21,12 +21,12 @@ export function Gallery() {
   return (
     <section className="gallery" id="photos" aria-labelledby="photos-title">
       <h2 className="hidden" id="photos-title">
-        photos
+        Photos
       </h2>
       <ul>
         {photos.map((one, i) => (
           <li key={one.large}>
-            <button type="button" onClick={() => setAt(i)} aria-label={`open “${one.caption}”`}>
+            <button type="button" onClick={() => setAt(i)} aria-label={`Open “${one.caption}”`}>
               <img
                 src={one.small}
                 srcSet={one.small === one.large ? undefined : `${one.small} 700w, ${one.large} 1400w`}
@@ -41,7 +41,7 @@ export function Gallery() {
         ))}
       </ul>
       <p className="after">
-        plenty more on <a href={links.gallery}>portfolio.rossi.nz</a>.
+        Plenty more on <a href={links.gallery}>portfolio.rossi.nz</a>.
       </p>
 
       <dialog
@@ -67,13 +67,13 @@ export function Gallery() {
           </figure>
         )}
         <div className="lightbox-buttons">
-          <button type="button" onClick={() => step(-1)} aria-label="previous photo">
+          <button type="button" onClick={() => step(-1)} aria-label="Previous photo">
             <Icon name="arrow_back" />
           </button>
-          <button type="button" onClick={() => step(1)} aria-label="next photo">
+          <button type="button" onClick={() => step(1)} aria-label="Next photo">
             <Icon name="arrow_forward" />
           </button>
-          <button type="button" onClick={() => box.current?.close()} aria-label="close">
+          <button type="button" onClick={() => box.current?.close()} aria-label="Close">
             <Icon name="close" />
           </button>
         </div>

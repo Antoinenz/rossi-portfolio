@@ -4,7 +4,7 @@ export function Cards() {
   return (
     <section className="cards" id="projects" aria-labelledby="projects-title">
       <h2 className="hidden" id="projects-title">
-        projects
+        Projects
       </h2>
       <ul>
         {projects.map((project) => (
@@ -34,7 +34,7 @@ export function Cards() {
         ))}
       </ul>
       <p className="after">
-        the rest of them are <a href={`${links.github}?tab=repositories`}>on my github</a>.
+        The rest of them are <a href={`${links.github}?tab=repositories`}>on my GitHub</a>.
       </p>
     </section>
   );

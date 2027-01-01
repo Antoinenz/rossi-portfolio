@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 export function Education() {
   return (
     <section className="education" aria-labelledby="education-title">
-      <h2 id="education-title">education</h2>
+      <h2 id="education-title">Education</h2>
       <ul>
         {education.map((school) => (
           <li key={school.year}>
@@ -26,7 +26,7 @@ export function Education() {
 export function Experience() {
   return (
     <section className="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">experience</h2>
+      <h2 id="experience-title">Experience</h2>
       <ul>
         {jobs.map((job) => (
           <li key={job.where}>
@@ -47,10 +47,10 @@ export function Experience() {
         ))}
       </ul>
       <p className="ask">
-        need it on paper?
-        <a className="button main" href={links.askForCv}>
-          <Icon name="mail" />
-          ask me for the pdf
+        Need it on paper?
+        <a className="button main" href={links.cv}>
+          <Icon name="description" />
+          Open my CV (PDF)
         </a>
       </p>
     </section>

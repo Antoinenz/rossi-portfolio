@@ -101,7 +101,7 @@ export function Podesentar() {
           className="phones"
           ref={stage}
           role="img"
-          aria-label="three phones playing the same film of the moon rising, in sync"
+          aria-label="Three phones playing the same film of the moon rising, in sync"
           onPointerDown={grab}
           onPointerMove={drag}
           onPointerUp={drop}
@@ -122,25 +122,25 @@ export function Podesentar() {
         <p className="phones-below">
           <button type="button" className="button" onClick={playing ? stop : play}>
             <Icon name={playing ? "pause" : "replay"} />
-            {playing ? "pause" : "play it again"}
+            {playing ? "Pause" : "Play it again"}
           </button>
-          <span>or drag across any phone</span>
+          <span>Or drag across any phone</span>
         </p>
       </div>
       <div className="podesentar-words">
         <p className="brand">
           <img src={logo} width={32} height={32} alt="" loading="lazy" />
-          podesentar
+          Podesentar
         </p>
-        <h2 id="podesentar-title">“it was a joke.”</h2>
-        <p className="aside">…then i overengineered it</p>
+        <h2 id="podesentar-title">“It was a joke.”</h2>
+        <p className="aside">…then I overengineered it</p>
         <p>
-          podesentar plays the same video on everyone’s phone, in sync. put a few phones side by side and it’s
+          Podesentar plays the same video on everyone’s phone, in sync. Put a few phones side by side and it’s
           a very small, very silly cinema.
         </p>
         <a className="button orange" href={links.podesentar}>
           <Icon name="open_in_new" />
-          open podesentar.com
+          Open podesentar.com
         </a>
       </div>
     </section>

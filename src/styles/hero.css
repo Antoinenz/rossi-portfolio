@@ -132,9 +132,9 @@
 
 .capsule img {
   position: absolute;
-  top: 14px;
-  left: 50%;
-  width: 276px;
+  top: 10px;
+  left: calc(50% - 3px);
+  width: 318px;
   max-width: none;
   height: auto;
   translate: -50%;
@@ -143,7 +143,7 @@
 }
 
 .capsule:hover img {
-  top: 2px;
+  top: 0;
 }
 
 .hero h1 {

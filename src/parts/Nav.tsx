@@ -4,10 +4,10 @@ import { links } from "../content";
 import { Icon, type IconName } from "./Icon";
 
 const tabs: { id: string; label: string; icon: IconName }[] = [
-  { id: "top", label: "home", icon: "home" },
-  { id: "projects", label: "projects", icon: "apps" },
-  { id: "photos", label: "photos", icon: "photo_camera" },
-  { id: "cv", label: "cv", icon: "description" },
+  { id: "top", label: "Home", icon: "home" },
+  { id: "projects", label: "Projects", icon: "apps" },
+  { id: "photos", label: "Photos", icon: "photo_camera" },
+  { id: "cv", label: "CV", icon: "description" },
 ];
 
 /** Which tab you're in, if any. Plenty of the page sits between them, and then none is lit. */
@@ -44,11 +44,11 @@ export function Nav() {
   const { id: here, scrolled } = usePlace();
   return (
     <header className={scrolled ? "nav tight" : "nav"}>
-      <a className="nav-who" href="#top" onClick={toTheTop} aria-label="antoine rossi, back to the top">
+      <a className="nav-who" href="#top" onClick={toTheTop} aria-label="Antoine Rossi, back to the top">
         <img src={avatar} width={112} height={112} alt="" />
-        <span>antoine rossi</span>
+        <span>Antoine Rossi</span>
       </a>
-      <nav aria-label="sections">
+      <nav aria-label="Sections">
         <ul>
           {tabs.map((tab) => (
             <li key={tab.id}>
@@ -66,12 +66,12 @@ export function Nav() {
       </nav>
       <ul className="nav-out">
         <li>
-          <a href={links.github} aria-label="github">
+          <a href={links.github} aria-label="GitHub">
             <Icon name="github" />
           </a>
         </li>
         <li>
-          <a href={links.linkedin} aria-label="linkedin">
+          <a href={links.linkedin} aria-label="LinkedIn">
             <Icon name="linkedin" />
           </a>
         </li>

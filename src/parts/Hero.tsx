@@ -61,47 +61,47 @@ export function Hero() {
         <div className="disc" />
         <img
           src={portrait}
-          width={640}
-          height={1034}
+          width={760}
+          height={927}
           fetchPriority="high"
-          alt="Antoine in mirrored blue sunglasses and a navy jumper, looking up"
+          alt="Antoine smiling, in a dark grey suit with a paisley tie"
         />
       </div>
 
       <h1>
         <span className="line">
-          yo, it’s <span className="sticker">antoine rossi</span>,
+          Yo, it’s <span className="sticker">Antoine Rossi</span>,
         </span>{" "}
         <span className="line">
           <span className="sticker light">photographer</span> &amp; <span className="together">full-stack dev</span>
         </span>
       </h1>
       <p className="intro">
-        kiwi and french, living in auckland. i build <a href={links.github}>small, fast things</a> you can run
+        Kiwi and French, living in Auckland. I build <a href={links.github}>small, fast things</a> you can run
         on your own machine, and take <a href={links.gallery}>photos</a> of the city, the sea and a cat.
       </p>
       <ul className="buttons">
         <li>
           <a className="button" href="#projects">
             <Icon name="apps" />
-            projects
+            Projects
           </a>
         </li>
         <li>
           <a className="button main" href="#cv">
             <Icon name="description" />
-            my cv
+            My CV
           </a>
         </li>
         <li>
           <a className="button" href={links.linkedin}>
             <Icon name="linkedin" />
-            linkedin
+            LinkedIn
           </a>
         </li>
       </ul>
       <div className="runs">
-        <p>i also run</p>
+        <p>I also run</p>
         <ul>
           {runs.map((site) => (
             <li key={site.name}>

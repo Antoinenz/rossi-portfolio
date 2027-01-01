@@ -36,13 +36,13 @@ export function TwoHomes() {
     <section className="homes" ref={ref} aria-labelledby="homes-title">
       <div className="homes-words">
         <h2 id="homes-title">
-          <Sticker>kia ora</Sticker> et bonjour
+          <Sticker>Kia ora</Sticker> et bonjour
         </h2>
         <p>
-          i spent two years at school in france, then moved home to auckland. that’s 18,905 km, and you can’t
+          I spent two years at school in France, then moved home to Auckland. That’s 18,905 km, and you can’t
           move a lot further than that without starting to come back.
         </p>
-        <p>then i got a job at a french bakery, so i’m not sure it worked.</p>
+        <p>Then I got a job at a French bakery, so I’m not sure it worked.</p>
       </div>
 
       <svg className="route" viewBox="0 0 896 760" aria-hidden="true">
@@ -59,12 +59,12 @@ export function TwoHomes() {
       </svg>
 
       <div className="land nz">
-        <svg viewBox="0 0 567.3 800" role="img" aria-label="map of New Zealand, with a pin on Auckland">
+        <svg viewBox="0 0 567.3 800" role="img" aria-label="Map of New Zealand, with a pin on Auckland">
           <path d={map.nz} />
         </svg>
         <Pin className="akl" />
         <p className="label">
-          i live here
+          I live here
           <svg viewBox="0 0 60 40" aria-hidden="true">
             <motion.path d="M4 10 C 18 30, 34 32, 52 22 M42 16 L 53 21 L 46 32" {...arrow} />
           </svg>
@@ -72,7 +72,7 @@ export function TwoHomes() {
       </div>
 
       <div className="land fr">
-        <svg viewBox="0 0 304.5 300" role="img" aria-label="map of France, with a pin on the Vendée coast">
+        <svg viewBox="0 0 304.5 300" role="img" aria-label="Map of France, with a pin on the Vendée coast">
           <path d={map.fr} />
         </svg>
         <Pin className="vendee" />
@@ -80,7 +80,7 @@ export function TwoHomes() {
           <svg viewBox="0 0 60 40" aria-hidden="true">
             <motion.path d="M56 30 C 42 8, 24 6, 8 18 M18 24 L 7 19 L 13 8" {...arrow} />
           </svg>
-          i lived here, 2023 to 2025
+          I lived here, 2023 to 2025
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export function TwoHomes() {
         side="left"
         tilt={-4}
         alt="A row of white wooden beach cabins in soft pink evening light"
-        caption="beach cabins on noirmoutier."
+        caption="Beach cabins on Noirmoutier."
       />
     </section>
   );

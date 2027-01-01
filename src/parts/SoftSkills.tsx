@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 export function SoftSkills() {
   return (
     <section className="soft" aria-labelledby="soft-title">
-      <h2 id="soft-title">the soft skills bit</h2>
+      <h2 id="soft-title">The soft skills bit</h2>
       <ul>
         {softSkills.map((skill) => (
           <li key={skill.title}>

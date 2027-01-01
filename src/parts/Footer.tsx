@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="sheet footer">
       <h2>
-        up for a chat over a flat white or a <strong>pain au chocolat</strong>?
+        Up for a chat over a flat white or a <strong>pain au chocolat</strong>?
       </h2>
       <ul className="footer-links">
         <li>
@@ -15,37 +15,37 @@ export function Footer() {
           </a>
         </li>
         <li>
-          <a href={links.askForCv}>
+          <a href={links.cv}>
             <Icon name="description" />
-            ask for my cv
+            My CV (PDF)
           </a>
         </li>
         <li>
           <a href={links.linkedin}>
             <Icon name="linkedin" />
-            linkedin
+            LinkedIn
           </a>
         </li>
         <li>
           <a href={links.github}>
             <Icon name="github" />
-            github
+            GitHub
           </a>
         </li>
         <li>
           <a href={links.instagram}>
             <Icon name="instagram" />
-            instagram
+            Instagram
           </a>
         </li>
       </ul>
       <p className="legal">
-        © 2027 Antoine Rossi. photos by me.
+        © 2027 Antoine Rossi. Photos by me.
         <br />
-        the look comes from <a href="https://vincelinise.com">vincelinise.com</a>, built again from scratch.
+        The look comes from <a href="https://vincelinise.com">vincelinise.com</a>, built again from scratch.
       </p>
       <p className="wordmark" aria-hidden="true">
-        antoine rossi
+        Antoine Rossi
       </p>
     </footer>
   );

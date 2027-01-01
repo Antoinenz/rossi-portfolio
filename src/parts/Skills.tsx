@@ -39,7 +39,7 @@ export function Skills() {
 
   return (
     <section className="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">what i use</h2>
+      <h2 id="skills-title">What I use</h2>
       <div className="skill-row" role="tablist" aria-labelledby="skills-title" onKeyDown={go}>
         {skills.map((one, i) => (
           <button
