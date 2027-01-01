@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'secondquotes';
+  src: url('secondquotes-regular.otf');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSansMedium';
+  src: url('GmarketSansMedium.otf');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSansLight';
+  src: url('GmarketSansLight.otf');
+  font-display: swap;
+}

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>video compressor</title>
+    <link href="/archive/lib/fonts/source-code-pro.css" rel="stylesheet">
+    <style>
+        :root {
+            --background-color: #000;
+            --text-color: #fff;
+            --accent-color: #333;
+            --border-color: #fff;
+            --toast-bg: #28a745;
+            --toast-error-bg: #dc3545;
+        }
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'source code pro', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            text-transform: lowercase;
+        }
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 20px;
+        }
+        .controls {
+            margin-bottom: 30px;
+        }
+        .controls label {
+            margin-right: 10px;
+            font-weight: 500;
+        }
+        .controls input[type="number"] {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            width: 80px;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        #upload-box {
+            border: 2px dashed var(--border-color);
+            padding: 60px 40px;
+            cursor: pointer;
+            transition: opacity 0.5s ease-out, background-color 0.2s ease, transform 0.2s ease;
+            border-radius: 8px;
+        }
+        #upload-box.dragover {
+            background-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+        #upload-box:hover {
+            background-color: #111;
+        }
+        #file-input {
+            display: none;
+        }
+        #progress-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+        progress {
+            width: 100%;
+            margin: 20px 0;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+        }
+        progress::-webkit-progress-bar {
+            background-color: var(--accent-color);
+            border-radius: 4px;
+        }
+        progress::-webkit-progress-value {
+            background-color: var(--text-color);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+        #status {
+            margin-top: 10px;
+            min-height: 20px;
+        }
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--toast-bg);
+            color: var(--text-color);
+            padding: 15px 25px;
+            border-radius: 8px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, bottom 0.3s;
+        }
+        #toast.show {
+            opacity: 1;
+            visibility: visible;
+            bottom: 30px;
+        }
+        #toast.error {
+            background-color: var(--toast-error-bg);
+        }
+    </style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/archive/back.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>video compressor</h1>
+        <p>compress a video file to under 10mb, processed locally in your browser.</p>
+
+        <div class="controls">
+            <label for="target-size">target size (mb):</label>
+            <input type="number" id="target-size" value="9.5" min="1" max="500" step="0.5">
+        </div>
+        
+        <div id="upload-view">
+            <div id="upload-box">
+                <label for="file-input" style="cursor: pointer;">
+                    <h2>click or drag & drop video</h2>
+                </label>
+                <input type="file" id="file-input" accept="video/*">
+            </div>
+        </div>
+
+        <div id="progress-section">
+            <p>please wait, preparing your video...</p>
+            <progress id="progress-bar" value="0" max="100"></progress>
+            <p id="status"></p>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script type="module">
+        // Use the single-threaded version to avoid worker CORS issues
+        import { FFmpeg } from './ffmpeg/ffmpeg/index.js';
+        import { toBlobURL, fetchFile } from './ffmpeg/util/index.js';
+
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+        const showToast = (message, isError = false, duration = 4000) => {
+            clearTimeout(toastTimeout);
+            toast.textContent = message;
+            toast.className = 'show';
+            if (isError) {
+                toast.classList.add('error');
+            } else {
+                toast.classList.remove('error');
+            }
+            toastTimeout = setTimeout(() => {
+                toast.className = toast.className.replace('show', '');
+            }, duration);
+        };
+        
+        let ffmpeg = null;
+
+        const uploadView = document.getElementById('upload-view');
+        const uploadBox = document.getElementById('upload-box');
+        const fileInput = document.getElementById('file-input');
+        const progressSection = document.getElementById('progress-section');
+        const progressBar = document.getElementById('progress-bar');
+        const status = document.getElementById('status');
+        const targetSizeInput = document.getElementById('target-size');
+
+        const resetUI = () => {
+            fileInput.value = '';
+            progressSection.style.opacity = '0';
+            setTimeout(() => {
+                progressSection.style.display = 'none';
+                uploadView.style.display = 'block';
+                setTimeout(() => {
+                    uploadView.style.opacity = '1';
+                }, 50);
+            }, 500);
+        };
+
+        const downloadFile = (fileData, originalName) => {
+            const blob = new Blob([fileData.buffer], { type: 'video/mp4' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${originalName.split('.').slice(0, -1).join('.')}_compressed.mp4`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+
+        const loadFFmpeg = async () => {
+            if (ffmpeg && ffmpeg.loaded) return ffmpeg;
+            
+            status.textContent = 'loading ffmpeg core... (this may take a minute)';
+            
+            ffmpeg = new FFmpeg();
+            
+            try {
+                // Use single-threaded version to avoid worker CORS issues
+                const baseURL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+                
+                await ffmpeg.load({
+                    coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+                    wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+                });
+                
+                status.textContent = 'ffmpeg loaded successfully!';
+                return ffmpeg;
+            } catch (error) {
+                console.error('Failed to load FFmpeg with single-threaded version:', error);
+                
+                // Fallback: try UNPKG with single-threaded
+                try {
+                    status.textContent = 'trying alternative cdn...';
+                    const fallbackURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
+                    
+                    await ffmpeg.load({
+                        coreURL: await toBlobURL(`${fallbackURL}/ffmpeg-core.js`, 'text/javascript'),
+                        wasmURL: await toBlobURL(`${fallbackURL}/ffmpeg-core.wasm`, 'application/wasm'),
+                    });
+                    
+                    status.textContent = 'ffmpeg loaded with fallback cdn!';
+                    return ffmpeg;
+                } catch (fallbackError) {
+                    console.error('Fallback loading also failed:', fallbackError);
+                    throw new Error('Failed to load FFmpeg. This may be due to network restrictions or browser compatibility issues.');
+                }
+            }
+        };
+        
+        const processVideo = async (file) => {
+            const targetSizeMB = parseFloat(targetSizeInput.value);
+            if (isNaN(targetSizeMB) || targetSizeMB <= 0) {
+                showToast("invalid target size specified.", true);
+                return;
+            }
+
+            const targetSizeBytes = targetSizeMB * 1024 * 1024;
+
+            if (file.size < targetSizeBytes) {
+                showToast("video is already smaller than the target size.", true);
+                return;
+            }
+
+            uploadView.style.opacity = '0';
+            setTimeout(() => {
+                uploadView.style.display = 'none';
+                progressSection.style.display = 'block';
+                setTimeout(() => {
+                    progressSection.style.opacity = '1';
+                }, 50);
+            }, 500);
+
+            try {
+                await loadFFmpeg();
+
+                status.textContent = 'reading file...';
+                await ffmpeg.writeFile(file.name, await fetchFile(file));
+
+                let duration = 0;
+                ffmpeg.on('log', ({ message }) => {
+                    if (message.includes('Duration:')) {
+                        const match = message.match(/Duration: (\d{2}):(\d{2}):(\d{2})\.\d{2}/);
+                        if (match) {
+                            duration = parseInt(match[1]) * 3600 + parseInt(match[2]) * 60 + parseInt(match[3]);
+                        }
+                    }
+                });
+                
+                await ffmpeg.exec(['-i', file.name, '-f', 'null', '-']);
+                
+                if (duration === 0) {
+                    showToast("could not determine video duration.", true);
+                    resetUI();
+                    return;
+                }
+
+                const audioBitrate = 128 * 1024;
+                const targetTotalBitrate = (targetSizeBytes * 8) / duration;
+                const videoBitrate = Math.floor(targetTotalBitrate - audioBitrate);
+                
+                if (videoBitrate < 100000) {
+                    showToast("warning: high compression may result in poor quality.");
+                }
+                if (videoBitrate <= 0) {
+                    showToast("cannot compress to target size. try a larger size.", true);
+                    resetUI();
+                    return;
+                }
+                
+                status.textContent = 'compressing... this can be slow.';
+                
+                ffmpeg.on('progress', ({ progress }) => {
+                    progressBar.value = progress * 100;
+                });
+
+                await ffmpeg.exec([
+                    '-i', file.name,
+                    '-c:v', 'libx264',
+                    '-b:v', `${videoBitrate}`,
+                    '-c:a', 'aac',
+                    '-b:a', '128k',
+                    '-preset', 'fast',
+                    'output.mp4'
+                ]);
+
+                status.textContent = 'finalizing...';
+                const data = await ffmpeg.readFile('output.mp4');
+                downloadFile(data, file.name);
+                showToast("video compressed successfully!");
+
+            } catch (error) {
+                console.error(error);
+                showToast(`compression failed: ${error.message}`, true);
+            } finally {
+                resetUI();
+            }
+        };
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (file) processVideo(file);
+        });
+
+        uploadBox.addEventListener('click', () => fileInput.click());
+        
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.classList.add('dragover');
+        });
+
+        uploadBox.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadBox.classList.remove('dragover');
+        });
+
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.classList.remove('dragover');
+            const file = e.dataTransfer?.files?.[0];
+            if (file && file.type.startsWith('video/')) {
+                processVideo(file);
+            } else {
+                showToast("please drop a valid video file.", true);
+            }
+        });
+
+        // Show ready message
+        showToast("ready to compress videos!");
+    </script>
+<a class="rossi-back" href="/archive">Back to the archive</a>
+</body>
+</html>

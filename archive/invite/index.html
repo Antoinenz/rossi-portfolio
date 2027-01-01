@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Créer une nouvelle invitation</title>
+	<style>
+		body {
+			background-image: url('background.jpg');
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			min-height: 100vh;
+			margin: 0;
+			padding: 20px;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+		h1 {
+			text-align: center;
+			color: white;
+			text-shadow: 0 0 10px rgba(0, 0, 0, 0.827);
+		}
+		p {
+			margin-top: 0;
+		}
+		.card {
+			background-color: rgba(255, 255, 255, 0.579);
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			margin: 0 auto;
+			padding: 20px;
+			width: 300px;
+			margin-bottom: 20px;
+			backdrop-filter: blur(8px);
+			-webkit-backdrop-filter: blur(8px);
+			outline: 2px solid rgba(255, 255, 255, 0.755);
+			transition: all 0.4s ease-in;
+		}
+		label {
+			display: block;
+			font-size: 0.8em;
+			font-weight: bold;
+			margin-bottom: 5px;
+
+			left: 0; width: 100%; 
+			top: 9px; 
+			color: #aaa; 
+			transition: 0.3s; 
+			z-index: -1; 
+			letter-spacing: 0.5px;	
+		}
+		select {
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			padding: 5px;
+			margin: 0;
+			width: 100%;
+			margin-bottom: 20px;
+		}
+		input {
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			padding: 5px;
+			margin: 0;
+			width: calc(100% - 10px);
+			margin-bottom: 0px;
+		}
+		textarea {
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			margin-bottom: 20px;
+			padding: 5px;
+			margin: 0;
+			width: calc(100% - 30px);
+			max-width: calc(100% - 30px);
+			min-width: calc(100% - 30px);
+			font-family: Arial, Helvetica, sans-serif;
+		}
+		button {
+			background-color: rgba(255, 255, 255, 0.579);
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			border: none;
+			margin: 0 auto;
+			display: block;
+			border-radius: 5px;
+			color: white;
+			cursor: pointer;
+			font-size: 1em;
+			font-weight: bold;
+			padding: 10px;
+			width: 100%;
+			color: rgba(0, 0, 0, 0.679);
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+			outline: 2px solid rgba(255, 255, 255, 0.755);
+		}
+		input[type=date], input[type=time] {
+			border: 1px solid #ccc;
+			background-color: #ffffff00;
+			transition: 0.4s;
+			border-width: 1px;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+		input[type=date]:focus, input[type=time]:focus {
+			border-color: #3399FF; 
+			border-width: 2px;
+		}
+		.create {
+			width: 340px;
+			transition: all 0.4s ease-in;
+		}
+		.date-time {
+			display: flex;
+		}
+		.date {
+			margin-right: 10px;
+			width: 100%;
+		}
+		.time {
+			width: 100%;
+		}
+		.popup {
+			display: none;
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 30%;
+			height: 30%;
+			background-color: rgba(255, 255, 255, 0.5);
+			z-index: 2;
+			min-width: 300px;
+		}
+		.backgroundblur {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			background-color: rgba(0, 0, 0, 0.5);
+			z-index: 1;
+			display: none;
+			backdrop-filter: blur(8px);
+			-webkit-backdrop-filter: blur(8px);
+		}
+		.closenotice {
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			font-size: 0.8em;
+		}
+
+
+		/* Input effect 16 */
+		:focus{
+			outline: none;
+		}
+
+		.col-3 {
+			position: relative;
+		}
+
+		input[type="text"] {
+			font: 15px/24px "Lato", Arial, sans-serif;
+			color: #333;
+			width: 100%;
+			box-sizing: border-box;
+			letter-spacing: 1px;
+		}
+
+		.effect-16 {
+			border: 0;
+			padding: 4px 0; 
+			border-bottom: 1px solid #ccc;
+			background-color: transparent;
+		}
+
+		.effect-16 ~ .focus-border{
+			position: absolute; 
+			bottom: 0; 
+			left: 0; 
+			width: 0; 
+			height: 3px; 
+			background-color: #3399FF; 
+			transition: 0.4s;
+			pointer-events: none;
+			/* transform: translate(0px, -20px); */
+			border-radius: 20px;
+		}
+
+		.effect-16:focus ~ .focus-border,
+		.has-content.effect-16 ~ .focus-border{
+			width: 100%;
+			transition: 0.4s;
+		}
+
+		.effect-16 ~ label{
+			position: absolute; 
+			left: 0; width: 100%; 
+			top: 9px; 
+			color: #aaa; 
+			transition: 0.3s; 
+			z-index: -1; 
+			letter-spacing: 0.5px;
+		}
+		
+		.effect-16:focus ~ label, .has-content.effect-16 ~ label {
+			top: -8px; 
+			font-size: 12px; 
+			color: #3399FF; 
+			transition: 0.3s;
+		}
+
+		/* Input effect 19 */
+		.effect-19{
+			border: 1px solid #ccc; 
+			padding: 7px 14px; 
+			transition: 0.4s; 
+			background: transparent;
+		}
+
+		.effect-19 ~ .focus-border:before,
+		.effect-19 ~ .focus-border:after {
+			content: ""; 
+			position: absolute;
+			top: -1px; 
+			left: 50%; 
+			width: 0; 
+			height: 5px; 
+			background-color: #3399FF; 
+			transition: 0.4s;
+			border-radius: 20px;
+		}
+
+		.effect-19 ~ .focus-border:after {
+			top: auto; 
+			bottom: 0;
+		}
+
+		.effect-19 ~ .focus-border i:before,
+		.effect-19 ~ .focus-border i:after {
+			content: ""; 
+			position: absolute; 
+			top: 50%; 
+			left: 0; 
+			width: 4px; 
+			height: 0; 
+			background-color: #3399FF; 
+			transition: 0.6s;
+			border-radius: 20px;
+		}
+
+		.effect-19 ~ .focus-border i:after {
+			left: auto; 
+			right: 0;
+		}
+
+		.effect-19:focus ~ .focus-border:before,
+		.effect-19:focus ~ .focus-border:after,
+		.has-content.effect-19 ~ .focus-border:before,
+		.has-content.effect-19 ~ .focus-border:after {
+			left: 0; 
+			width: 100%; 
+			transition: 0.4s;
+		}
+
+		.effect-19:focus ~ .focus-border i:before,
+		.effect-19:focus ~ .focus-border i:after,
+		.has-content.effect-19 ~ .focus-border i:before,
+		.has-content.effect-19 ~ .focus-border i:after { 
+			top: -1px; 
+			height: 100%; 
+			transition: 0.6s;
+		}
+
+		.effect-19 ~ label {
+			position: absolute; 
+			left: 14px; 
+			width: 100%; 
+			top: 10px; 
+			color: #aaa; 
+			transition: 0.3s; 
+			z-index: -1; 
+			letter-spacing: 0.5px;
+		}
+
+		.effect-19:focus ~ label, .has-content.effect-19 ~ label {
+			top: -18px; 
+			left: 0; 
+			font-size: 12px; 
+			color: #3399FF; 
+			transition: 0.3s;
+		}
+		
+		/* focus animation for all boxes (don't ask me how it works, i guessed) */
+		.unfocused-content.effect-19 ~ label,
+		.unfocused-content.effect-16 ~ label {
+			color: #aaa;
+		}
+
+		.unfocused-content.effect-16 ~ .focus-border,
+		.unfocused-content.effect-19 ~ .focus-border i:before,
+		.unfocused-content.effect-19 ~ .focus-border i:after,
+		.unfocused-content.effect-19 ~ .focus-border:before,
+		.unfocused-content.effect-19 ~ .focus-border:after {
+			background-color: #aaa;
+		}
+
+		/* mobile device styles */
+		@media screen and (max-width: 600px) {
+			body {
+				padding-bottom: 50px;
+			}
+			.card {
+				width: calc(100% - 40px);
+			}
+			.create {
+				width: calc(100% - 40px);
+				position: fixed;
+				bottom: 20px;
+				box-shadow: 10 10 10 #333;
+			}
+			.popup {
+				width: 80%;
+				height: 60%;
+			}
+		}
+	</style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/archive/back.css">
+</head>
+<body>
+	<div class="backgroundblur" id="backgroundBlur"></div>
+	<h1>Créer une nouvelle invitation</h1>
+	<div class="card">
+		<button id="openImagePopup">Choisir une image</button>
+	</div>
+	<div class="popup card imagepopup">
+		<div>
+			<p for="imageInput">Choisir une image</p>
+			<input type="file" id="imageInput" accept="image/*">
+			<p class="closenotice">Cliquez n'importe où pour fermer</p>
+		</div>
+	</div>
+
+
+	<div class="card">
+		<div class="col-3 input-effect">
+			<input type="text" id="type" class="effect-16" placeholder="">
+			<label for="type">Titre de l'événement</label>
+			<span class="focus-border"></span>
+		</div><br>
+		
+		<div class="date-time">
+			<div class="date">
+				<label for="date">Date</label>
+				<input type="date" id="date">
+			</div>
+			<div class="time">
+				<label for="time">Heure</label>
+				<input type="time" id="time">
+		</div>
+	</div><br>
+
+	<div class="col-3 input-effect">
+		<input type="text" id="adress" title="Adresse du lieu" class="effect-16" placeholder="">
+		<label for="type">Lieu</label>
+		<span class="focus-border"></span>
+	</div>
+
+	</div>
+
+	<div class="card">
+		<div class="col-3 input-effect">
+			<input type="text" id="name" class="effect-16" placeholder="" title="Enter your name">
+			<label for="type">Nom</label>
+			<span class="focus-border"></span>
+		</div><br><br>
+
+		<div class="col-3 input-effect">
+			<textarea class="effect-19" title="Entrez votre message" placeholder="" rows="4" id="message"></textarea>
+			<label>Message</label>
+			<span class="focus-border">
+				<i></i>
+			</span>
+		</div>
+
+	</div>
+	<div class="card">
+		<div>
+			<label for="rsvp">Date limite de réponse</label>
+			<input type="date" id="rsvp">
+		</div><br>
+		<div class="col-3 input-effect">
+			<input type="text" id="email" class="effect-16" placeholder="" title="Enter your email">
+			<label for="type">Email de contact</label>
+			<span class="focus-border"></span>
+		</div>
+	</div>
+	<button class="create" id="create">Créer</button>
+
+	<script src="/archive/lib/jquery-3.6.0.min.js"></script>
+	<script>
+		// JavaScript for label effects
+		$(window).on('load', function(){
+			$("input, textarea").val(""); // Target both input and textarea
+			
+			$("input, textarea").focusout(function(){
+				if($(this).val() != ""){
+					$(this).addClass("has-content");
+					$(this).addClass("unfocused-content");
+					console.log("has-content");
+				}else{
+					$(this).removeClass("has-content");
+					$(this).removeClass("unfocused-content");
+					console.log("no-content");
+				}
+			});
+
+			$("input, textarea").focus(function(){
+				$(this).removeClass("unfocused-content");
+			});
+		});
+
+		// open image popup
+		const openImagePopup = document.getElementById('openImagePopup');
+		const imageInput = document.getElementById('imageInput');
+		const popup = document.querySelector('.imagepopup');
+		const blur = document.querySelector('.backgroundblur');
+
+		openImagePopup.addEventListener('click', () => {
+			popup.style.display = 'block';
+			blur.style.display = 'block';
+		});
+
+		imageInput.addEventListener('change', () => {
+			popup.style.display = 'none';
+			blur.style.display = 'none';
+			const file = imageInput.files[0];
+			if (file) {
+				openImagePopup.textContent = file.name;
+			}
+		});
+
+		blur.addEventListener('click', () => {
+			popup.style.display = 'none';
+			blur.style.display = 'none';
+			const file = imageInput.files[0];
+			if (file) {
+				openImagePopup.textContent = file.name;
+			}
+		});
+	</script>
+<a class="rossi-back" href="/archive">Back to the archive</a>
+</body>
+</html>

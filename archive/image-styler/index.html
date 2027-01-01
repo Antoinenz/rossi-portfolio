@@ -1,0 +1,537 @@
+<html>
+	<head>
+		<title>Image Styler</title>
+		<script class="jsbin" src="/archive/lib/jquery.min.js"></script>
+		<style>
+			body {
+				background-color: #e0e0e0;
+				font: bold 12pt inter, arial, helvetica; color:black;
+			}
+			
+			/* Neumorphic style */
+			.input, input[type="button"] {
+				border: none;
+				background: #e0e0e0;
+				box-shadow:  30px 30px 60px #bebebe,
+							-30px -30px 60px #ffffff;
+				padding: 10px 20px;
+				border-radius: 30px;
+				outline: none;
+				cursor: pointer;
+				transition: box-shadow 0.3s ease; /* Add transition here */
+			}
+			
+			.input:hover {
+				box-shadow: inset 10px 10px 20px #bebebe,
+							inset -10px -10px 20px #ffffff;
+			}
+
+			/* Style for slider */
+			.input[type="range"] {
+				appearance: none;
+				width: 100%;
+				height: 25px;
+				border-radius: 30px;
+				background: #e0e0e0;
+				outline: none;
+				opacity: 0.7;
+				-webkit-transition: .2s;
+				transition: opacity .2s;
+			}
+
+			#blur_text, #radius_text {
+				font-family: monospace;
+			}
+	
+			/* Neumorphic style for download button */
+			input[type="button"] {
+				border: none;
+				background: #e0e0e0;
+				box-shadow: 10px 10px 20px #bebebe,
+							-10px -10px 20px #ffffff;
+				padding: 10px 20px;
+				border-radius: 30px;
+				outline: none;
+				cursor: pointer;
+				transition: box-shadow 0.3s ease;
+			}
+	
+			input[type="button"]:active {
+				box-shadow: inset 10px 10px 20px #bebebe,
+							inset -10px -10px 20px #ffffff;
+			}
+	
+			/* Neumorphic style for upload button */
+			input[type="file"] {
+				border: none;
+				background: #e0e0e0;
+				box-shadow:  30px 30px 60px #bebebe,
+							-30px -30px 60px #ffffff;
+				padding: 10px 20px;
+				border-radius: 30px;
+				outline: none;
+				cursor: pointer;
+				transition: box-shadow 0.3s ease;
+				color: transparent;
+				width: 130px;
+			}
+	
+			input[type="file"]:focus {
+				box-shadow: inset 10px 10px 20px #bebebe,
+							inset -10px -10px 20px #ffffff;
+			}
+	
+			input[type="file"]::-webkit-file-upload-button {
+				visibility: hidden;
+			}
+	
+			input[type="file"]::before {
+				content: 'Choose Image';
+				color: black;
+				display: inline-block;
+				visibility: visible;
+				white-space: nowrap;
+			}
+	
+			/* Neumorphic style for image preview */
+			#image_output {
+				box-shadow:  30px 30px 60px #bebebe,
+							-30px -30px 60px #ffffff;
+				border-radius: 30px;
+				padding: 20px;
+				cursor: normal;
+				transition: box-shadow 0.3s ease; /* Add transition here */
+			}
+	
+			/* Hide function */	
+			#download_button, #image_output {
+				display: none;
+			}
+	
+	
+			/* Pop up styles */
+			.popup {
+				display: none;
+				position: fixed;
+				left: 50%;
+				transform: translateX(-50%);
+				background-color: #e0e0e0;
+				padding: 20px;
+				border-radius: 30px;
+				box-shadow: 30px 30px 60px #bebebe, -30px -30px 60px #ffffff;
+				z-index: 1000;
+				bottom: 20px;
+			}
+
+			.popup_display {
+				display: block;
+				animation: slideUpBounce 0.5s;
+			}
+
+			.popup-button {
+				background-color: #e0e0e0;
+				border-radius: 30px;
+				box-shadow: 10px 10px 20px #bebebe, -10px -10px 20px #ffffff;
+				border: none;
+				padding: 10px 20px;
+				cursor: pointer;
+				outline: none;
+				width: 45%;
+				margin-right: 10px;
+			}
+	
+			.button-pressed {
+				box-shadow: inset 10px 10px 20px #bebebe, inset -10px -10px 20px #ffffff;
+			}
+	
+			/* Animations for popup */	
+			.popup.slide-down {
+				animation: slideDown 0.5s forwards;
+			}
+	
+			@keyframes slideUpBounce {
+				0% {
+					transform: translateX(-50%) translateY(100%);
+				}
+				60% {
+					transform: translateX(-50%) translateY(-10%);
+				}
+				80% {
+					transform: translateX(-50%) translateY(5%);
+				}
+				100% {
+					transform: translateX(-50%) translateY(0%);
+				}
+			}
+	
+			@keyframes slideDown {
+				0% {
+					transform: translateX(-50%) translateY(0%);
+				}
+				100% {
+					transform: translateX(-50%) translateY(120%);
+					box-shadow: none;
+				}
+			}
+	
+			/* Animation for image preview and download button */
+			@keyframes slideInBounce {
+				0% {
+					transform: translateX(-100%);
+				}
+				60% {
+					transform: translateX(10%);
+				}
+				80% {
+					transform: translateX(-5%);
+				}
+				100% {
+					transform: translateX(0%);
+				}
+			}
+	
+			@keyframes moveToTopRight {
+				0% {
+					transform: translate(0, 0) scale(1) rotate(0deg);
+				}
+				50% {
+					transform: translate(50vw - 100%) scale(0.6) rotate(180deg);
+				}
+				100% {
+					transform: translate(calc(50vw - 100px), calc(-100vh + 100%)) scale(0.0) rotate(-90deg);
+				}
+			}
+
+			/* Timer styles/animation */
+
+			.timer {
+				height: 5px;
+				width: 0;
+				background-color: #9d9d9d;
+				border-radius: 5px;xxxs
+
+				
+			}
+
+			@keyframes fill-timer {
+				0% {
+					width: 0;
+				}
+				100% {
+					width: 100%;
+				}
+			}
+		</style>
+	<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/archive/back.css">
+</head>
+
+	<body>
+		<input type="file" id="file_input" value="Choose Image" accept="image/*" style="cursor: pointer;" onchange="file_input(this);" >
+		<div style="width: 100%;">
+			<div>
+				<p id="blur_text">Blur: default</p>
+				<input type="range" id="blur_input" class="input" min="0" max="50" value="0" style="width: 20%; cursor: e-resize;" step="0.25" oninput="blur_input()">
+			</div>
+
+			<div>
+				<p id="radius_text">Corner radius: default</p>
+				<input type="range" id="radius_input" class="input" min="20" max="200" value="0" style="width: 20%; cursor: e-resize;" step="1" oninput="radius_input()">
+			</div>
+
+			<br>
+			<input type="button" id="download_button" value="Download Image" style="cursor: pointer;" onclick="saveStyledImage();">
+
+			<!--
+			<div>
+				<p id="color_text">Color Filter: default</p>
+				<input type="color" id="color_input" min="10" class="input" max="99" value="0" oninput="color_input()">
+			</div>
+			-->
+
+		</div>
+		<br>
+		<img id="image_output" accept="image/*" src="#" alt="Select an image first" style="padding: 20px; cursor: normal;">
+		<div id="popup" class="popup">
+			<div id="timer" class="timer"></div>
+			<p>Do you want to reset the input?</p>
+			<button class="popup-button" id="reset_yes">Yes</button>
+			<button class="popup-button" id="reset_no">No</button>
+		</div>
+	<a class="rossi-back" href="/archive">Back to the archive</a>
+</body>
+	<script>
+		// Show the download button and image preview when an image is selected
+		document.getElementById('file_input').onchange = function() {
+			if (this.files && this.files[0]) {
+				// Show the download button and image preview
+				document.getElementById('download_button').style.display = 'block';
+				document.getElementById('image_output').style.display = 'block';
+
+				// Load the selected image into the image preview
+				var reader = new FileReader();
+				reader.onload = function(e) {
+					document.getElementById('image_output').src = e.target.result;
+				}
+				reader.readAsDataURL(this.files[0]);
+				
+				image_output.style.animation = 'slideInBounce 0.5s';
+    			download_button.style.animation = 'slideInBounce 0.5s';
+			} else {
+				// Hide the download button and image preview
+				document.getElementById('download_button').style.display = 'none';
+				document.getElementById('image_output').style.display = 'none';
+			}
+		}
+
+		// Show the download button and image preview when an image is selected
+		function file_input(input) {
+			if (input.files && input.files[0]) {
+				var reader = new FileReader();
+				reader.onload = function (e) {
+					$('#image_output')
+						.attr('src', e.target.result)
+				};
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+
+		// Change the blur of the image
+		function blur_input() {
+  			let blur_var = document.getElementById("blur_input").value;
+			var formatted_blur_var = parseFloat(blur_var).toFixed(1);
+
+			var padded_blur_var = formatted_blur_var.padStart(5);
+			
+			document.getElementById('blur_text').textContent = "Blur: " + formatted_blur_var + "px";
+
+  			document.getElementById("image_output").style.filter = "blur(" + blur_var + "px)";
+  			document.getElementById("image_output").style.webkitFilter = "blur(" + blur_var + "px)";
+
+		}
+
+		// Change the corner radius of the image
+		function radius_input() {
+  			let radius_var = document.getElementById("radius_input").value;
+  			document.getElementById("radius_text").innerHTML = "Corner radius: " + radius_var + "px";
+
+			document.getElementById("image_output").style.borderRadius = radius_var + "px";
+		}
+
+		// Scroll to change value of slider
+		// Select the radius slider
+		var slider = document.querySelector('#radius_input');
+
+		var timeoutId;
+
+		slider.addEventListener('wheel', function(event) {
+			// Prevent the default scroll behavior
+			event.preventDefault();
+
+			// Hide the cursor
+			slider.style.cursor = 'none';
+
+			// Determine the amount to change the slider value by
+			var changeAmount;
+			if (Math.abs(event.deltaY) < 5) {
+				// If the user scrolled slowly, go into precision mode
+				changeAmount = 1;
+			} else {
+				// If the user scrolled quickly, change the slider value by a larger amount
+				changeAmount = 5;
+			}
+
+			// Change the slider value depending on the scroll direction
+			if (event.deltaY < 0) {
+				slider.value = parseFloat(slider.value) - changeAmount;
+			} else {
+				slider.value = parseFloat(slider.value) + changeAmount;
+			}
+
+			// Trigger the input event to update any event listeners
+			var inputEvent = new Event('input');
+			slider.dispatchEvent(inputEvent);
+
+			// Clear the previous timeout
+			clearTimeout(timeoutId);
+
+			// Show the cursor again after a delay
+			timeoutId = setTimeout(function() {
+				slider.style.cursor = 'auto';
+			}, 1000);
+		});
+
+
+
+		// slider 2 = blur input
+		var slider = document.querySelector('#blur_input');
+		var timeoutId;
+
+		slider2.addEventListener('wheel', function(event) {
+			// Prevent the default scroll behavior
+			event.preventDefault();
+
+			// Hide the cursor
+			slider2.style.cursor = 'none';
+
+			// Determine the amount to change the slider2 value by
+			var changeAmount;
+			if (Math.abs(event.deltaY) < 5) {
+				// If the user scrolled slowly, go into precision mode
+				changeAmount = 1;
+			} else {
+				// If the user scrolled quickly, change the slider2 value by a larger amount
+				changeAmount = 5;
+			}
+
+			// Change the slider2 value depending on the scroll direction
+			if (event.deltaY < 0) {
+				slider2.value = parseFloat(slider2.value) - changeAmount;
+			} else {
+				slider2.value = parseFloat(slider2.value) + changeAmount;
+			}
+
+			// Trigger the input event to update any event listeners
+			var inputEvent = new Event('input');
+			slider2.dispatchEvent(inputEvent);
+
+			// Clear the previous timeout
+			clearTimeout(timeoutId);
+
+			// Show the cursor again after a delay
+			timeoutId = setTimeout(function() {
+				slider2.style.cursor = 'auto';
+			}, 1000);
+		});
+
+
+		function saveStyledImage() {
+			// Get the buttons
+			var yesButton = document.getElementById('reset_yes');
+			var noButton = document.getElementById('reset_no');
+
+			// Create a canvas and draw the image with the filter applied
+			var img = document.getElementById('image_output');
+			var canvas = document.createElement('canvas');
+			canvas.width = img.clientWidth;
+			canvas.height = img.clientHeight;
+			var ctx = canvas.getContext('2d');
+
+			// Get the computed styles of the image
+			var computedStyle = getComputedStyle(img);
+			ctx.filter = computedStyle.filter;
+
+			// Create a rounded rectangle path
+			var radius = parseFloat(computedStyle.borderRadius);
+			ctx.beginPath();
+			ctx.moveTo(radius, 0);
+			ctx.lineTo(canvas.width - radius, 0);
+			ctx.quadraticCurveTo(canvas.width, 0, canvas.width, radius);
+			ctx.lineTo(canvas.width, canvas.height - radius);
+			ctx.quadraticCurveTo(canvas.width, canvas.height, canvas.width - radius, canvas.height);
+			ctx.lineTo(radius, canvas.height);
+			ctx.quadraticCurveTo(0, canvas.height, 0, canvas.height - radius);
+			ctx.lineTo(0, radius);
+			ctx.quadraticCurveTo(0, 0, radius, 0);
+			ctx.closePath();
+
+			// Set the clip region to match the image resolution
+			ctx.clip();
+
+			// Draw the image with the same resolution as the image
+			ctx.drawImage(img, 0, 0, img.width, img.height);
+
+			// Reset the animations
+			
+			// Get the elements
+			var image = document.getElementById('image_output');
+			var download_button = document.getElementById('download_button');
+			var timer = document.getElementById('timer');
+			var popup = document.getElementById('popup');
+
+
+			// Reset and manage all animations
+			image.style.animation = 'none';
+			download_button.style.animation = 'none';
+			timer.style.animation = 'none';
+
+			// Hide the popup
+			popup.style.display = 'none';
+
+			// Force a reflow to reset the animations
+			image.offsetHeight; // jshint ignore:line
+			timer.offsetHeight; // jshint ignore:line
+
+			// Start the animations and show the popup after a delay
+			setTimeout(function() {
+				image.style.animation = 'moveToTopRight 1s ease-in-out forwards, slideInBounce 0.5s 5s forwards';
+				download_button.style.animation = '';
+				timer.style.animation = 'fill-timer 10s linear forwards';
+				popup.style.display = 'block';
+			}, 100);
+
+
+			// Download the image
+			var link = document.createElement('a');
+			var randomNum = Math.floor(Math.random() * 1000); // generate a random three-digit number
+			link.download = 'styled_image_' + randomNum + '.png'; // append the random number to the filename
+			link.href = canvas.toDataURL();
+			link.click();
+
+
+			// Show the popup
+			// Turn ids into variables
+			var popup = document.getElementById('popup');
+			var yesButton = document.getElementById('reset_yes');
+			var noButton = document.getElementById('reset_no');
+
+			// Display the popup
+			popup.classList.add('popup_display');
+			document.body.appendChild(popup);
+
+
+			// Remove popup after 10 seconds
+			setTimeout(function() {
+				// Apply the slide down animation
+				popup.classList.add('slide-down');
+
+				setTimeout(function() {
+					document.body.removeChild(popup);
+				}.bind(this), 700);
+			}.bind(this), 10000);
+			
+
+			// Add event listeners to the buttons
+			yesButton.onclick = noButton.onclick = function() {
+				// Apply the slide down animation
+				popup.classList.add('slide-down');
+
+				setTimeout(function() {
+					document.body.removeChild(popup);
+				}.bind(this), 700);
+			}
+
+			// Add event listeners to the buttons
+			yesButton.onclick = function() {
+
+				// Reset the input
+				document.getElementById('file_input').value = '';
+				
+				document.getElementById('blur_input').value = '0';
+				document.getElementById('radius_input').value = '0';
+
+				let blur_var = document.getElementById("blur_input").value;
+				let radius_var = document.getElementById("radius_input").value;
+
+				document.getElementById("image_output").style.filter = "blur(" + blur_var + "px)";
+				document.getElementById("image_output").style.borderRadius = radius_var + "px";
+
+				document.getElementById("blur_text").innerHTML = "Blur: default";
+				document.getElementById("radius_text").innerHTML = "Corner radius: default";
+
+				document.getElementById('image_output').style.display = 'none';
+				document.getElementById('download_button').style.display = 'none';
+			}
+		}
+	</script>
+</html>

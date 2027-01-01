@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Alive</title>
+    <style>
+        body {
+            background-color: #0D1F2A;
+            color: white;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h1 {
+            font-size: 100px;
+            margin-bottom: 30px;
+        }
+        .header {
+            transition: 0.2s all;
+            cursor: default;
+        }
+        .header:hover {
+            color: #b4b4b4;
+        }
+        .main {
+            position: fixed;
+            width: 95%;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        button {
+            color: black;
+            text-decoration: none;
+            background-color: rgb(255, 255, 255);
+            border-radius: 100px;
+            margin-bottom: 10px;
+            transition: 0.2s all;
+        }
+        button:hover {
+            background-color: #c6c6c6;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #switch {
+            font-size: 60px;
+            padding: 20px 100px 30px 100px;
+        }
+        #change {
+            font-size: 30px;
+            padding: 10px 20px 15px 20px;
+        }
+        .menu {
+            background-color: #0d1f2a77;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 55%;
+            left: 50%;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transform: translate(-50%, -50%);
+            display: block;
+        }
+        .date_label {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        #date {
+            font-size: 20px;
+            padding: 10px;
+            margin: 20px;
+        }
+        #cancel, #confirm {
+            width: 150px;
+            font-size: 20px;
+            padding: 10px 20px 15px 20px;
+            margin-right: 20px;
+        }
+
+        /* Media query for smaller devices */
+        @media (max-width: 1000px) {
+            h1 {
+                font-size: 50px;
+            }
+            .main {
+                width: 90%;
+                height: 100%;
+                /* top: 40%; */
+                overflow: visible;
+            }
+            button {
+                font-size: 14px;
+                padding: 10px 20px;
+                margin-bottom: 0px;
+                min-width: 280px;
+                max-width: 500px;
+                width: 100%;
+            }
+            #switch {
+                font-size: 30px;
+                padding: 10px 20px 15px 20px;
+            }
+            #change {
+                font-size: 20px;
+            }
+            #cancel {
+                margin-bottom: 10px;
+            }
+            .menu {
+                -webkit-backdrop-filter: blur(20px);
+                backdrop-filter: blur(20px);
+                background-color: #0d1f2aba;
+            }
+            .date_label {
+                margin-top: 100px;
+            }
+            .header {
+                margin-top: 50%;
+            }
+            .buttons {
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+                left: 50%;
+                transform: translate(-50%, 0%);
+            }
+        }
+    </style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/archive/back.css">
+</head>
+<body>
+    <div class="main">
+        <div class="header" id="header">
+            <h1>please select your date of birth</h1>
+        </div>
+        <div class="buttons">
+            <button id="switch">switch</button><br><br>
+            <button id="change">change my date of birth</button>
+        </div>
+    </div>
+    <div class="menu" id="menu">
+        <div>
+            <label class="date_label" for="date">select date of birth</label><br>
+            <input type="date" id="date" placeholder="YYYY-MM-DD" title="Enter your date of birth"></input><br>
+            <button id="cancel" type="button">cancel</button>
+            <button id="confirm" type="button">confirm</button>
+        </div>
+    </div>
+<a class="rossi-back" href="/archive">Back to the archive</a>
+</body>
+<script>
+    const randomAge = Math.floor(Math.random() * 100) + 1; // Random age between 1 and 100
+
+    document.getElementById('cancel').addEventListener('click', () => {
+        document.getElementById('menu').style.display = 'none';
+    });
+
+    let days = 0;
+    let birth = null;
+    const changeButton = document.getElementById('change');
+
+    changeButton.addEventListener('click', () => {
+        document.getElementById('menu').style.display = 'block';
+    });
+
+    document.getElementById('confirm').addEventListener('click', () => {
+        const dateInput = document.getElementById('date').value;
+        birth = new Date(dateInput);
+        updateAge();
+        document.getElementById('menu').style.display = 'none';
+    });
+
+    document.getElementById('date').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            const dateInput = document.getElementById('date').value;
+            birth = new Date(dateInput);
+            updateAge();
+            document.getElementById('menu').style.display = 'none';
+        }
+    });
+
+    let mode = 'alive';
+
+    document.getElementById('header').addEventListener('click', () => {
+        if (mode === 'alive') {
+            alive = 'dead';
+        } else {
+            alive = 'alive';
+        }
+        updateAge();
+    });
+
+
+    const switchButton = document.getElementById('switch');
+    let currentUnit = 'days';
+
+    function updateAge() {
+        if (!birth) return;
+        const today = new Date();
+        const diff = today - birth;
+        let age;
+
+        if (mode === 'alive') {
+            switch (currentUnit) {
+            case 'seconds':
+                age = Math.floor(diff / 1000).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} seconds old.`;
+                break;
+            case 'minutes':
+                age = Math.floor(diff / (1000 * 60)).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} minutes old.`;
+                break;
+            case 'hours':
+                age = Math.floor(diff / (1000 * 60 * 60)).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} hours old.`;
+                break;
+            case 'days':
+                age = Math.floor(diff / (1000 * 60 * 60 * 24)).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} days old.`;
+                break;
+            case 'months':
+                age = (diff / (1000 * 60 * 60 * 24 * 30.44)).toFixed(1).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} months old.`;
+                break;
+            case 'years':
+                age = (diff / (1000 * 60 * 60 * 24 * 365.25)).toFixed(1).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} years old.`;
+                break;
+            case 'decades':
+                age = (diff / (1000 * 60 * 60 * 24 * 365.25 * 10)).toFixed(2).toLocaleString();
+                document.querySelector('h1').innerHTML = `I am ${age} decades old.`;
+                break;
+            }
+        } else {
+            const deathDate = new Date(birth);
+            deathDate.setFullYear(deathDate.getFullYear() + randomAge);
+            const today = new Date();
+
+            switch (currentUnit) {
+            case 'seconds':
+                remainingDays = Math.floor((deathDate - today) / 1000).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} seconds left.`;
+                break;
+            case 'minutes':
+                remainingDays = Math.floor((deathDate - today) / (1000 * 60)).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} minutes left.`;
+                break;
+            case 'hours':
+                remainingDays = Math.floor((deathDate - today) / (1000 * 60 * 60)).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} hours left.`;
+                break;
+            case 'days':
+                remainingDays = Math.floor((deathDate - today) / (1000 * 60 * 60 * 24)).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} days left.`;
+                break;
+            case 'months':
+                remainingDays = ((deathDate - today) / (1000 * 60 * 60 * 24 * 30.44)).toFixed(1).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} months left.`;
+                break;
+            case 'years':
+                remainingDays = ((deathDate - today) / (1000 * 60 * 60 * 24 * 365.25)).toFixed(1).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} years left.`;
+                break;
+            case 'decades':
+                remainingDays = ((deathDate - today) / (1000 * 60 * 60 * 24 * 365.25 * 10)).toFixed(2).toLocaleString();
+                document.querySelector('h1').innerHTML = `You have ${remainingDays} decades left.`;
+                break;
+            }
+        }
+    };
+
+    switchButton.addEventListener('click', () => {
+        const units = ['seconds', 'minutes', 'hours', 'days', 'months', 'years', 'decades'];
+        currentUnit = units[(units.indexOf(currentUnit) + 1) % units.length];
+        updateAge();
+    });
+
+    setInterval(() => {
+        updateAge();
+    }, 1000);
+</script>
+</html>

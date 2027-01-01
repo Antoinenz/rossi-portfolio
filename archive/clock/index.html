@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Clock</title>
+        <link rel="stylesheet" href="/archive/lib/fonts/inter.css">
+        <link rel="stylesheet" href="/archive/lib/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="/archive/lib/fontawesome/css/solid.min.css">
+        <style>
+            h1 {
+                margin-top: 0;
+                font-family: Inter, Arial;
+                font-weight: 900;
+            }
+            h2 {
+                font-family: Inter, Arial;
+            }
+            #clock {
+                font-family: 'Inter Black', Courier, monospace;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 5em;
+                pointer-events: none;
+            }
+            .settings_item {
+                margin-bottom: 10px;
+                z-index: 100;
+            }
+            #settingsButton {
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                background-color: rgba(0, 0, 0, 0.5);
+                border: none;
+                border-radius: 5px;
+                padding: 5px;
+                cursor: pointer;
+                z-index: 98;
+                box-shadow: 0px 0px 10px 0.2px #414141;
+            }
+            .settingsIcon {
+                font-size: 20px;
+            }
+            .settingsIcon:hover {
+                animation: rotate-anticlockwise 0.2s linear forwards;
+            }
+            @keyframes rotate-anticlockwise {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(-10deg);
+                }
+            }
+            #blurCurtain {
+                transition: 0.5s ease-in-out;
+                opacity: 0;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                z-index: 99;
+                pointer-events: none;
+            }
+            #blurCurtain.visible {
+                opacity: 1;
+                pointer-events: all;
+            }
+            #settings {
+                transition: 0.5s ease-in-out;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                background-color: rgba(0, 0, 0, 0.5);
+                transform: translate(-50%, 150%);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 20px;
+                border-radius: 10px;
+                z-index: 100;
+                box-shadow: 0px 0px 10px 0.2px #414141;
+                opacity: 1;
+                font-family: Inter, Arial;
+                font-size: 15px;
+                color: #ffffff;
+                z-index: 100;
+                max-height: 85%;
+                overflow-y: auto;
+            }
+
+            #settings.visible { 
+                transform: translate(-50%, -50%);
+            }
+        </style>
+    <meta name="robots" content="noindex">
+<link rel="stylesheet" href="/archive/back.css">
+</head>
+    <body>
+        <div id="clock"></div>
+        <div id="blurCurtain"></div>
+        <button id="settingsButton">
+            <i class="fa-solid fa-sliders settingsIcon" id="settingsIcon" style="color: #a4a4a4;"></i>
+        </button>
+        <div id="settings" class="settings">
+            <form id="settingsForm">
+                <h1>Settings</h1>
+
+                <h2>Display</h2>
+                <label class="settings_item" for="clockFormat">Clock Format:</label>
+                <select class="settings_item" id="clockFormat" name="clockFormat">
+                    <option value="24">24 Hour</option>
+                    <option value="12">12 Hour</option>
+                </select><br>
+
+                <label class="settings_item" for="clockFont">Clock Font:</label>
+                <input class="settings_item" type="text" id="clockFont" name="clockFont"><br>
+
+                <label class="settings_item" for="fontSize">Font size:</label>
+                <input class="settings_item" type="range" id="fontSize" name="fontSize" min="5" max="50" step="1"><br>
+
+                <label class="settings_item" for="hideSeconds">Hide Seconds:</label>
+                <input class="settings_item" type="checkbox" id="hideSeconds" name="hideSeconds"><br>
+
+                <label class="settings_item" for="hideLeadingZero">Hide Leading Zero:</label>
+                <input class="settings_item" type="checkbox" id="hideLeadingZero" name="hideLeadingZero" checked><br>
+
+                <h2>Colours</h2>
+                <label class="settings_item" for="textColor">Font color:</label>
+                <input class="settings_item" type="color" id="textColor" name="textColor" value="#ffffff"><br>
+
+                <label class="settings_item" for="backgroundColor">Background color:</label>
+                <input class="settings_item" type="color" id="backgroundColor" name="backgroundColor"><br>
+
+                <h2>Shadows</h2>
+                <label class="settings_item" for="showShadows">Show Shadows:</label>
+                <input class="settings_item" type="checkbox" id="showShadows" name="showShadows" checked><br>
+
+                <label class="settings_item" for="shadowBlur">Shadow Blur:</label>
+                <input class="settings_item" type="range" id="shadowBlur" name="shadowBlur" min="0" max="20" value="10"><br>
+
+                <label class="settings_item" for="shadowColor">Shadow Color:</label>
+                <input class="settings_item" type="color" id="shadowColor" name="shadowColor" value="#000000"><br>
+
+                <h2>Other</h2>
+                <label class="settings_item" for="hideCursor">Hide Cursor (pc):</label>
+                <input class="settings_item" type="checkbox" id="hideCursor" name="hideCursor"><br>
+
+                <label class="settings_item" for="colourMode">E-reader Mode:</label>
+                <select class="settings_item" id="colourMode" name="colourMode">
+                    <option value="off">Off</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                </select><br>
+
+                <button class="settings_item" id="fullscreenButton">Toggle Fullscreen</button>
+                <button id="showAboutButton">About</button><br>
+
+                <button id="saveSettings">Save Settings to Clipboard</button>
+                <button id="loadSettings">Load Settings from Clipboard</button><br><br>
+            </form>
+        </div>
+
+        <script>
+            var settings = JSON.parse(localStorage.getItem('settings')) || {
+                clockFont: 'Inter Black',
+                fontSize: 20,
+                backgroundColor: '#000',
+                textColor: '#fff',
+                clockFormat: '24',
+                hideSeconds: false,
+                hideLeadingZero: true,
+                showShadows: false,
+            };
+
+
+            function applySettings() {
+                document.getElementById('clock').style.fontFamily = settings.clockFont;
+                document.getElementById('clock').style.fontSize = settings.fontSize + 'vh';
+                document.body.style.backgroundColor = settings.backgroundColor;
+                document.body.style.color = settings.textColor;
+                document.getElementById('clockFormat').value = settings.clockFormat;
+                document.getElementById('hideSeconds').checked = settings.hideSeconds;
+                document.getElementById('hideLeadingZero').checked = settings.hideLeadingZero;
+                var hideLeadingZeroCheckbox = document.getElementById('hideLeadingZero');
+                var hideLeadingZeroLabel = document.querySelector('label[for="hideLeadingZero"]');
+                if (settings.clockFormat === '24') {
+                    hideLeadingZeroCheckbox.checked = false;
+                    hideLeadingZeroCheckbox.disabled = true;
+                } else {
+                    hideLeadingZeroCheckbox.disabled = false;
+                }
+                document.getElementById('showShadows').checked = settings.showShadows;
+                document.body.classList.toggle('show-shadows', settings.showShadows);
+                document.getElementById('shadowBlur').value = settings.shadowBlur;
+                document.getElementById('shadowColor').value = settings.shadowColor;
+                document.body.style.textShadow = `2px 2px ${settings.shadowBlur}px ${settings.shadowColor}`;
+
+                switch (settings.colourMode) {
+                    // Your existing cases go here
+
+                    case 'off':
+                        document.getElementById('textColor').disabled = false;
+                        document.getElementById('backgroundColor').disabled = false;
+                        // Apply other settings for 'off' mode
+                        break;
+                    
+                    case 'dark':
+                        document.getElementById('textColor').disabled = true;
+                        document.getElementById('backgroundColor').disabled = true;
+                        document.body.style.color    = '#ffffff';
+                        document.body.style.backgroundColor = '#000000';
+                        break;
+                    
+                    case 'light':
+                        document.getElementById('textColor').disabled = false;
+                        document.getElementById('backgroundColor').disabled = false;
+                        document.body.style.color = '#000000';
+                        document.body.style.backgroundColor = '#ffffff';
+                        break;
+                }
+            }
+
+            document.getElementById('colourMode').addEventListener('change', function() {
+                settings.colourMode = this.value;
+                applySettings();
+            });
+
+            // Get the settings button element
+            var settingsButton = document.getElementById('settingsButton');
+            
+            // Get the blurCurtain and settingsForm elements
+            var blurCurtain = document.getElementById('blurCurtain');
+            var settingsForm = document.getElementById('settings');
+            
+            // Add a click event listener to the settings button
+            settingsButton.addEventListener('click', function() {
+                // Toggle the 'visible' class on the blurCurtain and settingsForm
+                blurCurtain.classList.toggle('visible');
+                settingsForm.classList.toggle('visible');
+            });
+            // Add a click event listener to the blurCurtain
+            blurCurtain.addEventListener('click', function() {
+                // Toggle the 'visible' class on the blurCurtain and settingsForm
+                blurCurtain.classList.toggle('visible');
+                settingsForm.classList.toggle('visible');
+            });
+
+            ['clockFont', 'fontSize', 'backgroundColor', 'textColor', 'clockFormat'].forEach(function(id) {
+                document.getElementById(id).addEventListener('input', function() {
+                    settings[id] = this.value;
+                    localStorage.setItem('settings', JSON.stringify(settings));
+                    applySettings();
+                });
+            });
+
+            document.getElementById('fullscreenButton').addEventListener('click', function() {
+                var body = document.body;
+            
+                if (!document.fullscreenElement) {
+                    if (body.requestFullscreen) {
+                        body.requestFullscreen();
+                    } else if (body.mozRequestFullScreen) { /* Firefox */
+                        body.mozRequestFullScreen();
+                    } else if (body.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                        body.webkitRequestFullscreen();
+                    } else if (body.msRequestFullscreen) { /* IE/Edge */
+                        body.msRequestFullscreen();
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.mozCancelFullScreen) { /* Firefox */
+                        document.mozCancelFullScreen();
+                    } else if (document.webkitExitFullscreen) { /* Chrome, Safari and Opera */
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) { /* IE/Edge */
+                        document.msExitFullscreen();
+                    }
+                }
+            });
+
+            // Get the settings button element
+            var settingsButton = document.getElementById('settingsButton');
+            
+            
+            var clockElement = document.getElementById('clock');
+
+            document.getElementById('showShadows').addEventListener('change', function() {
+                settings.showShadows = this.checked;
+                localStorage.setItem('settings', JSON.stringify(settings));
+                clockElement.classList.toggle('show-shadows', settings.showShadows);
+            });
+
+            document.getElementById('shadowBlur').addEventListener('input', function() {
+                settings.shadowBlur = this.value;
+                localStorage.setItem('settings', JSON.stringify(settings));
+                clockElement.style.textShadow = settings.showShadows ? `2px 2px ${settings.shadowBlur}px ${settings.shadowColor}` : '';
+            });
+
+            document.getElementById('shadowColor').addEventListener('input', function() {
+                settings.shadowColor = this.value;
+                localStorage.setItem('settings', JSON.stringify(settings));
+                clockElement.style.textShadow = settings.showShadows ? `2px 2px ${settings.shadowBlur}px ${settings.shadowColor}` : '';
+            });
+
+            document.getElementById('hideSeconds').addEventListener('change', function() {
+                settings.hideSeconds = this.checked;
+                localStorage.setItem('settings', JSON.stringify(settings));
+                applySettings();
+            });
+
+            document.getElementById('hideLeadingZero').addEventListener('change', function() {
+                settings.hideLeadingZero = this.checked;
+                localStorage.setItem('settings', JSON.stringify(settings));
+                updateClock();
+            });
+
+            document.getElementById('clockFormat').addEventListener('change', function() {
+                var hideLeadingZeroCheckbox = document.getElementById('hideLeadingZero');
+                var hideLeadingZeroLabel = document.querySelector('label[for="hideLeadingZero"]');
+                if (this.value === '24') {
+                    hideLeadingZeroCheckbox.checked = false;
+                    hideLeadingZeroCheckbox.disabled = true;
+                } else {
+                    hideLeadingZeroCheckbox.disabled = false;
+                }
+            });
+
+
+            var timeZone = 'auto'; // default to auto
+            
+            function updateClock() {
+                var now = new Date();
+                if (timeZone !== 'auto') {
+                    now = new Date(now.toLocaleString('en-US', { timeZone: timeZone }));
+                }
+            
+                var hours = now.getHours();
+                var minutes = now.getMinutes();
+                var seconds = now.getSeconds();
+            
+                if (settings.clockFormat === '12') {
+                    hours = hours % 12 || 12;
+                }
+            
+                hours = hours.toString().padStart(2, '0');
+                if (settings.hideLeadingZero && hours.startsWith('0')) {
+                    hours = hours.slice(1);
+                }
+            
+                minutes = minutes.toString().padStart(2, '0');
+                seconds = seconds.toString().padStart(2, '0');
+            
+                var timeString = hours + ':' + minutes;
+                if (!settings.hideSeconds) {
+                    timeString += ':' + seconds;
+                }
+            
+                document.getElementById('clock').textContent = timeString;
+            }
+            
+            function setTimeZone(zone) {
+                if (zone === 'auto') {
+                    timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                } else {
+                    timeZone = zone;
+                }
+                updateClock();
+            }
+            
+            setInterval(updateClock, 1000);
+            setTimeZone('auto'); // set to user's current time zone by default
+
+
+            document.getElementById('saveSettings').addEventListener('click', function() {
+                navigator.clipboard.writeText(JSON.stringify(settings)).then(function() {
+                    console.log('Settings copied to clipboard');
+                }).catch(function(error) {
+                    console.error('Could not copy settings to clipboard: ', error);
+                });
+            });
+
+            document.getElementById('loadSettings').addEventListener('click', function() {
+                navigator.clipboard.readText().then(function(clipboardText) {
+                    try {
+                        var newSettings = JSON.parse(clipboardText);
+                        // Validate newSettings here if necessary
+                        settings = newSettings;
+                        localStorage.setItem('settings', JSON.stringify(settings));
+                        console.log('Settings loaded from clipboard');
+                        applySettings(); // Move this line here
+                    } catch (error) {
+                        console.error('Could not load settings from clipboard: ', error);
+                    }
+                }).catch(function(error) {
+                    console.error('Could not read from clipboard: ', error);
+                });
+            });
+
+
+            
+        </script>
+    <a class="rossi-back" href="/archive">Back to the archive</a>
+</body>
+</html>

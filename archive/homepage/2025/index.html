@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="keyframes.css">
+    <link rel="stylesheet" href="/archive/lib/fonts/rossi-2025.css">
+    <title>rossi.nz in 2025</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/archive/back.css">
+</head>
+<body>
+    <div class="background">
+        <div class="oval1"></div>
+        <div class="oval2"></div>
+        <div class="backgroundblur"></div>
+        <div class="backgroundblur"></div>
+    </div>
+    
+
+    <div class="quote blurscroll">
+        <div class="quote_center">
+            <h1></h1>
+            <p class="quote_details"></p>
+        </div>
+    </div>
+    <div class="container blurscroll">
+        <h2>welcome to my development playground</h2>
+        <p>thank you for visiting. this site serves as a showcase for my web development projects. you can explore all available content through the <a href="#discover">discover</a> tab.</p>
+    </div>
+    <div class="container blurscroll">
+        <h2>about me</h2>
+        <p>hi, my name is Antoine Rossi. i love web development and photography, along with other coding and electronics, as i was lucky to have a grandfather that introduced me to coding at a young age, and has always supported me. i am also proud to say that i am <a href="https://en.wikipedia.org/wiki/Kiwi_(nickname)" target="_blank" rel="noopener">kiwi</a>, and french.</p>
+    </div>
+    <div class="container blurscroll">
+        <h2>contact</h2>
+        <p>if you find a problem, server down, or just wanna chat, feel free to reach out to <a href="mailto:hello@rossi.nz">hello@rossi.nz</a> and we'll try to fix the problem or get back to you as soon as possible. if you are experiencing issues</p>
+    </div>
+    <div class="container blurscroll">
+        <h2>website history</h2>
+        <p>this website has got history! in march 2015 (according to <a href="https://www.whois.com/whois/rossi.nz" target="_blank" rel="noopener">whois lookup</a>) my grandfather registered the domain name rossi.nz. i started off with a website builder (training wheels for web development), but soon enough, i was on my feet, slowly but surely learning more html everyday (then i went to css, and i'm only mastering javascript now). since then, i've also taken some other courses, like python, unity, i'm much better at web development now, and of course, i'm a whiz at scratch. <a href="https://web.archive.org/web/20250000000000*/https://rossi.nz" target="_blank" rel="noopener">(take a look at how my website has changed over time).</a></p>
+    </div>
+    <div class="container blurscroll">
+        <h2>how have i configured it?</h2>
+        <p>at the moment, the site is a little complicated because i use two servers for different things; the main webserver is externally hosted in new zealand, but i also have a raspberry pi at my home in france, where i host larger servers that i use personally. some of my favourites are <a href="https://invidious.io/" target="_blank" rel="noopener">invidious,</a> <a href="https://jellyfin.org/" target="_blank" rel="noopener">jellyfin,</a> storing heavier media for general use, and databases for projects like shortlink.</p>
+    </div>
+    <div class="container blurscroll">
+        <img src="tachyonstudios.png" alt="tachyon studios" class="tachyonstudios">
+        <!-- <h2>tachyon studios</h2> -->
+        <p>tachyon studios is a company that i created for a school project. i've always kept the brand name for fun</p>
+    </div>
+    <div class="container blurscroll">
+        <h2>discover my projects</h2>
+        <p>here you can see all of my projects and pages that are currently available to the public, even though a lot of them have never been finished. i try to keep this updated.</p>
+        <div id="discoverTop"></div>
+    </div>
+    <div class="container tablecontainer blurscroll">
+        <table id="discover" class="projects_table">
+            <tr>
+                <td>site</td>
+                <td>description</td>
+            </tr>
+        </table>
+        <a href="#discover" id="load_more" class="load_more">show more</a>
+    </div>
+    <script>
+        document.body.style.filter = 'blur(100px)';
+        window.addEventListener('load', () => {
+            scrollBlur();
+            randomizeQuotes()
+            setTimeout(() => {
+                document.body.style.filter = 'none';
+            }, 1000);
+        });
+        function randomizeQuotes() {
+            const quotes = [
+            {
+                text: "Programs must be written for people to read, and only incidentally for machines to execute.",
+                author: "Harold Abelson, Computer Scientist"
+            },
+            {
+                text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+                author: "Martin Fowler, Software Developer"
+            },
+            {
+                text: "First, solve the problem. Then, write the code.",
+                author: "John Johnson, Software Engineer"
+            },
+            {
+                text: "Experience is the name everyone gives to their mistakes.",
+                author: "Oscar Wilde, Playwright"
+            },
+            {
+                text: "I choose a lazy person to do a hard job. Because a lazy person will find an easy way to do it.",
+                author: "Bill Gates, Co-founder of Microsoft"
+            },
+        ];
+
+        const currentText = document.querySelector('.quote h1').textContent;
+        let randomIndex = Math.floor(Math.random() * quotes.length);
+        let randomQuote = quotes[randomIndex];
+
+        if (randomQuote.text === currentText) {
+            randomIndex = (randomIndex + 1) % quotes.length;
+            randomQuote = quotes[randomIndex];
+        }
+
+        document.querySelector('.quote h1').textContent = randomQuote.text;
+        document.querySelector('.quote_details').textContent = randomQuote.author;
+        }
+
+        document.querySelector('.quote h1').addEventListener('click', () => {
+            const h1 = document.querySelector('.quote h1');
+            const quoteDetails = document.querySelector('.quote_details');
+
+            h1.style.transition = 'filter 0.5s ease';
+            quoteDetails.style.transition = 'filter 0.5s ease';
+            h1.style.filter = 'blur(50px)';
+            quoteDetails.style.filter = 'blur(50px)';
+                        
+            setTimeout(() => {
+                randomizeQuotes();
+            }, 250);
+            
+            setTimeout(() => {
+                h1.style.filter = 'none';
+                quoteDetails.style.filter = 'none';
+            }, 500);
+        });
+
+        function scrollBlur() {
+            const blurscrollElements = document.querySelectorAll('.blurscroll');
+            blurscrollElements.forEach(el => {
+                // Include transitions for filter, opacity, and transform
+                el.style.transition = 'filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease';
+
+                const rect = el.getBoundingClientRect();
+                const viewportCenter = window.innerHeight / 2;
+                const elementCenter = rect.top + rect.height / 2;
+
+                // If the element's center is past the top or bottom of the viewport, fade out and scale down
+                if (elementCenter < 0 || elementCenter > window.innerHeight) {
+                    el.style.opacity = '0';
+                    el.style.transform = 'scale(0.8)';
+                } else {
+                    el.style.opacity = '1';
+                    el.style.transform = 'scale(1)';
+                    
+                    const blurPadding = 200;
+                    const distance = Math.max(0, Math.abs(viewportCenter - elementCenter) - blurPadding);
+                    const maxBlur = 5;
+                    const blurAmount = Math.min((distance / viewportCenter) * maxBlur, maxBlur);
+                    el.style.filter = `blur(${blurAmount}px)`;
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            scrollBlur();
+        });
+ 
+        window.addEventListener('resize', () => {
+            scrollBlur();
+        });
+
+        document.querySelectorAll('a[href="#discover"]').forEach(anchor => {
+            anchor.addEventListener("click", event => {
+                document.getElementById("discoverTop").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+                });
+            });
+        });
+
+
+
+        // Define the URL to fetch the published TSV version of the Google Sheet
+        const tsvUrl = 'projects.tsv';
+
+        // TSV to HTML table conversion: uses only column 1 (name) and column 2 (description),
+        // hides column 3 (date), and sets column 1 as a link using the URL from column D (4th column).
+        // It also sorts rows (excluding header) from newest to oldest based on the date.
+        function linkify(text) {
+            return text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1">$1</a>');
+        }
+
+        function generateRow(cells) {
+            const name = cells[0].trim();
+            const description = cells[1].trim();
+            const url = cells[3] ? cells[3].trim() : '#';
+            return '<tr>' +
+               `<td><a href="${url}">${linkify(name)}</a></td>` +
+               `<td>${linkify(description)}</td>` +
+               '</tr>';
+        }
+
+        // Process TSV data: display 5 rows initially, then load the remaining on button click.
+        fetch(tsvUrl)
+            .then(response => response.text())
+            .then(tsvText => {
+            let rows = tsvText.split('\n').filter(row => row.trim());
+            // Extract header row for table column names (we only need the first 2 columns)
+            const headerCells = rows.shift().split('\t');
+            const headerHTML =
+                '<tr>' +
+                `<th>${headerCells[0].trim()}</th>` +
+                `<th>${headerCells[1].trim()}</th>` +
+                '</tr>';
+
+            // Sort the remaining rows by date (from column 3) descending
+            rows.sort((a, b) => {
+                const aCells = a.split('\t');
+                const bCells = b.split('\t');
+                const aDate = new Date(aCells[2].trim());
+                const bDate = new Date(bCells[2].trim());
+                return bDate - aDate;
+            });
+
+            // Build the initial table HTML with only the first 3 rows.
+            let tableHTML = headerHTML;
+            const initialRows = rows.slice(0, 3);
+            initialRows.forEach(row => {
+                const cells = row.split('\t');
+                tableHTML += generateRow(cells);
+            });
+            document.getElementById('discover').innerHTML = tableHTML;
+
+            const remainingRowsCount = rows.length - 3;
+            document.getElementById('load_more').textContent = `show more (${remainingRowsCount})`;
+
+            // When "show more" is clicked, append the rest of the rows.
+            document.getElementById('load_more').addEventListener('click', (event) => {
+                let remainingHTML = '';
+                event.preventDefault();
+                document.querySelector('.tablecontainer').classList.remove('blurscroll');
+                const tableContainer = document.querySelector('.tablecontainer');
+                tableContainer.style.opacity = '1';
+                tableContainer.style.transform = 'scale(1)';
+                tableContainer.style.filter = 'none';
+                const remainingRows = rows.slice(3);
+                remainingRows.forEach(row => {
+                const cells = row.split('\t');
+                remainingHTML += generateRow(cells);
+                });
+                document.getElementById('discover').innerHTML += remainingHTML;
+                document.getElementById('load_more').style.display = 'none';
+            });
+            })
+            .catch(err => {
+            console.error('Error fetching Google Sheet TSV:', err);
+        });
+
+        
+        </script>
+<a class="rossi-back" href="/archive">Back to the archive</a>
+</body>
+<!--
+<footer>
+    <p>© 2025 Rossi. All rights reserved.</p>
+    <p>Website by <a href="https://rossi.nz">Rossi</a></p>
+</footer>
+-->
+</html>

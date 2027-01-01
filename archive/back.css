@@ -1,0 +1,58 @@
+.rossi-back,
+.rossi-back:visited {
+  position: fixed;
+  z-index: 2147483000;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff40;
+  border-radius: 22px;
+  background: #101b2d;
+  color: #fff;
+  font: 500 15px/1 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.rossi-back:hover {
+  background: #24344f;
+  color: #fff;
+  text-decoration: none;
+}
+
+.rossi-back:focus-visible {
+  outline: 3px solid #4c8af6;
+  outline-offset: 3px;
+}
+
+/* Only the arrow on a phone, where the words would cover the old page's own buttons. */
+@media (max-width: 600px) {
+  .rossi-back,
+  .rossi-back:visited {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .rossi-back::before {
+    width: 10px;
+    height: 10px;
+    margin-left: 4px;
+    border: solid #fff;
+    border-width: 0 0 2px 2px;
+    content: "";
+    transform: rotate(45deg);
+  }
+}
+
+@media print {
+  .rossi-back {
+    display: none;
+  }
+}

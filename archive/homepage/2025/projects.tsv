@@ -1,0 +1,11 @@
+site	description	date	url	type
+Changelog	part of the old homepage, but i decided to keep it in this list anyways.	2023-11-15	/archive/change-log/	Website
+Clock	one of my first javascript pages — a simple clock where you can change font, color, and more. it's a little buggy and some of the functions don't work, but oh well.	2024-07-15	/archive/clock/	Website
+Time Alive	enter your date of birth, and it will tell you how long you've been alive — seconds, minutes, hours, days, you get the idea. thinking about making a version or feature that calculates your time left hehehahaha.	2024-12-06	/archive/time-alive/	Website
+Image Styler	look! another broken page. sometimes it works, sometimes it doesn't. my first page with css animations.	2024-12-17	/archive/image-styler/	Website
+Checkbox	very simple page, just displaying a checkbox with a very satisfying animation on click. unfortunately, i never found a use for it.	2025-02-01	/archive/checkbox/	Website
+Invite	inspired by the apple invites application, a project for invitations that i never really finished (also it's in french).	2025-02-15	/archive/invite/	Website
+Page not found	an overly complicated and animated page to tell users that their url doesn't exist. i need to make some changes, as some devices are having performance issues.	2025-03-27	/archive/page-not-found/	Website
+podesentar	my try on syncing videos on multiple devices. it runs serverless by using the device's clock, and is able to start videos at about the same time as long as the device clock is synced.	2025-04-05	https://podesentar.com	Website
+multipleWindow3dScene	a cloned repo of bgstaal/multiplewindow3dscene from github, that is able to detect the position of windows on your desktop.	2025-04-27	/archive/multiple-windows/	Website
+Video Compressor	quickly compress videos locally to 10mb on your machine with no annoying ads or payments/paywall or limitations. it uses ffmpeg javascript and allows you to send anything on discord!!	2025-06-16	/archive/video-compressor/	Website

@@ -1,0 +1,41 @@
+@keyframes blurFadeIn {
+    0% { -webkit-filter: blur(10px); filter: blur(10px); opacity: 0;}
+    50% { opacity: 1;}
+    100% { -webkit-filter: blur(0px); filter: blur(0px);}
+}
+@keyframes blurToggle {
+    0% { -webkit-filter: blur(0px); filter: blur(0px);}
+    50% { -webkit-filter: blur(5px); filter: blur(5px);}
+    100% { -webkit-filter: blur(2px); filter: blur(2px);}
+}
+
+@media (orientation: portrait) {
+    h1 {
+        font-size: 2rem;
+        /* padding-top: 40%; */
+    }
+    .quote {
+        height: 70vh;
+    }
+    .backgroundblur {
+        -webkit-backdrop-filter: blur(100px);
+        backdrop-filter: blur(100px);
+    }
+    tr {
+        display: block;
+        border-bottom: 1px solid #dddddd8f;
+        padding-bottom: 20px;
+        margin: 20px 0;
+        max-width: 80vw;
+    }
+    td {
+        display: block;
+        border-bottom: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+    th {
+        border-bottom: none;
+    }
+}

@@ -1,0 +1,14 @@
+site	description	date	url	type
+Changelog	part of the old homepage, but i decided to keep it in this list anyways.	15/11/2023	/archive/change-log/	Website
+Clock	one of my first javascript pages — a simple clock where you can change font, color, and more. it's a little buggy and some of the functions don't work, but oh well.	15/07/2024	/archive/clock/	Website
+Time Alive	enter your date of birth, and it will tell you how long you've been alive — seconds, minutes, hours, days, you get the idea. thinking about making a version or feature that calculates your time left hehehahaha.	06/12/2024	/archive/time-alive/	Website
+Image Styler	look! another broken page. sometimes it works, sometimes it doesn't. my first page with css animations.	17/12/2024	/archive/image-styler/	Website
+Checkbox	very simple page, just displaying a checkbox with a very satisfying animation on click. unfortunately, i never found a use for it.	01/02/2025	/archive/checkbox/	Website
+Invite	inspired by the apple invites application, a project for invitations that i never really finished (also it's in french).	15/02/2025	/archive/invite/	Website
+Page not found	an overly complicated and animated page to tell users that their url doesn't exist. i need to make some changes, as some devices are having performance issues.	27/03/2025	/archive/page-not-found/	Website
+podesentar	my try on syncing videos on multiple devices. it runs serverless by using the device's clock, and is able to start videos at about the same time as long as the device clock is synced.	05/04/2025	https://podesentar.com	Website
+multipleWindow3dScene	a cloned repo of bgstaal/multiplewindow3dscene from github, that is able to detect the position of windows on your desktop.	27/04/2025	/archive/multiple-windows/	Website
+Video Compressor	quickly compress videos locally to 10mb on your machine with no annoying ads or payments/paywall or limitations. it uses ffmpeg javascript and allows you to send anything on discord!!	16/06/2025	/archive/video-compressor/	Website
+DownloadAnything	download media files from the internet. this project is invite only (for legal reasons and abuse preventation). the python backend run on my pi, and uses yt-dlp to download files from the internet, and host them as .mp4 files	18/12/2025	https://downloadanything.nz	Website
+Claudeometer		29/04/2026	https://github.com/Antoinenz/Claudeometer	Desktop App
+USB002	A streaming webapp — homage to the Fred again.. × Thomas Bangalter back-to-back at Alexandra Palace, London, 27 February 2026.	04/04/2026	https://github.com/Antoinenz/USB002	Desktop App
