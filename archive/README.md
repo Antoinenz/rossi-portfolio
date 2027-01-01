@@ -1,8 +1,8 @@
 # Archive
 
 Old versions of rossi.nz and small pages from 2023 to 2025, as plain files. `scripts/pages.mjs` copies this folder to
-`/archive/` on the site. The page that lists them is `designs/sheet/src/pages/Archive.tsx`, and its words are in
-`designs/sheet/src/archive.ts`.
+`/archive/` on the site. The page that lists them is `src/pages/Archive.tsx`, and its words are in
+`src/archive.ts`.
 
 The originals are in `Antoinenz/rossi-nz-archive` (private) and `Antoinenz/Antoine-Rossi`. These are copies that were
 changed so they work here, load nothing from other sites where that could be helped, and show nothing private.

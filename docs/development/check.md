@@ -1,6 +1,6 @@
-# Mock-up check
+# Check
 
-The antislop delivery gate for `.`, run again on 2 January 2027 on the version that uses Vince Linise's own code. Tested against the served build in headless Chromium, Firefox and WebKit.
+The antislop delivery gate for the whole site, run again on 2 January 2027. Tested against the served build in headless Chromium, Firefox and WebKit.
 
 Overrides, asked for by Antoine: an identical clone of vincelinise.com. That covers R-30 (clone), R-10 and R-12 (his cards and shadows), the pill buttons, and the icons and map pins that keep moving for longer than 5 seconds.
 

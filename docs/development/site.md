@@ -1,23 +1,36 @@
-# Mock-up, "the sheet"
+# The site
 
-A clone of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects, and a dark theme. It lives in `.`.
+A clone of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects, and a dark theme.
 
-![The home page](../screenshots/sheet.webp)
-![The list of projects](../screenshots/sheet-projects.webp)
-![A project's page](../screenshots/sheet-project.webp)
-![The archive](../screenshots/sheet-archive.webp)
+![The home page](../screenshots/home.webp)
+![The list of projects](../screenshots/projects.webp)
+![A project's page](../screenshots/project.webp)
+![The archive](../screenshots/archive.webp)
 
 > Reading this as: a personal site for people who just met Antoine, in the style of vincelinise.com, ENERGY 2 / RHYTHM 3 / MOTION 2.
 
-## Run it
+## Run it for review
 
 ```sh
-npm run build:sheet
+npm run build:mockup
 systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
-  -E HOST=<tailscale ip> -E PORT=5231 \
-  -E SITE_DIR="$PWD/dist" -E NOTES_DIR="$PWD/notes/sheet" \
-  "$(which node)" server/mockup.mjs
+  -E HOST=<tailscale ip> -E PORT=5231 "$(which node)" server/mockup.mjs
 ```
+
+This build has a button for leaving notes on anything on the page (`src/mockup`). `server/mockup.mjs` keeps them in `notes/notes.json`, which isn't in git. Set `"done": true` on a note once it's dealt with, and it's hidden. None of this is in `npm run build`.
+
+## Folders
+
+| Folder | What |
+|---|---|
+| `src` | The pages and their parts |
+| `assets` | Pictures, icons and fonts the pages import |
+| `public` | Files with a fixed address: the CV, the icons, the [brand](../brand/README.md) files |
+| `projects` | The list of projects and their pictures |
+| `covers` | What the projects' covers are drawn from |
+| `archive` | The old sites |
+| `server` | The server of the real site, and the small one for reviews |
+| `scripts`, `deploy` | Writing the pages, preparing pictures, sending it to the server |
 
 ## Pages
 
@@ -42,7 +55,7 @@ On the real site an agent does it [over MCP](projects-mcp.md). In the repo:
 1. Get its pictures ready: `node scripts/project-picture.mjs` prints how. They go to `projects/media/<slug>/`.
 2. Add it to `projects/projects.json`. The fields are described in `src/projects.ts`.
 3. `npm test` checks the fields, pictures, links and colours.
-4. `npm run build:sheet`.
+4. `npm run build:mockup`.
 
 ### Covers
 
@@ -58,7 +71,7 @@ OpenAir's terminal comes from `cargo run -p openair-tui --example screens` in it
 
 ## What is copied and what isn't
 
-The layout, components, animations and styles are his code, from [his repo](https://github.com/ecnivtwelve/vincelinise.com), moved from Next.js to Vite. It's GPL-3.0, so `.` is too: see [LICENSE](../../LICENSE) and [NOTICE.md](../../NOTICE.md). Once the site is public, its source has to be available under the same licence, because visitors get the code in their browsers.
+The layout, components, animations and styles are his code, from [his repo](https://github.com/ecnivtwelve/vincelinise.com), moved from Next.js to Vite. It's GPL-3.0, so this repo is too: see [LICENSE](../../LICENSE) and [NOTICE.md](../../NOTICE.md). Once the site is public, its source has to be available under the same licence, because visitors get the code in their browsers.
 
 His photos, texts, map, logos and the drawing of his name are all rights reserved and aren't in here. The [comparison](compared.md) lists what differs and why.
 
@@ -84,7 +97,7 @@ The icons behind the portrait and the pins on the map keep moving, as on his sit
 
 ## Words
 
-Normal sentence case.
+Normal sentence case, his choice. How they should sound is in the [brand guide](../brand/README.md#words).
 
 ## Portrait
 

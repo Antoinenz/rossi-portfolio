@@ -4,7 +4,7 @@
 
 What rossi.nz looks and sounds like, and why. The short version for visitors is at [`/brand`](../../src/pages/Brand.tsx).
 
-![The brand page](../screenshots/sheet-brand.webp)
+![The brand page](../screenshots/brand.webp)
 
 ## Icon
 

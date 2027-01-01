@@ -1,6 +1,6 @@
 import { createContext, use } from "react";
 
-/** One picture of a project. Files are data/media/<slug>/<file>-<width>.webp, one for each width in `widths`. */
+/** One picture of a project. Files are projects/media/<slug>/<file>-<width>.webp, one for each width in `widths`. */
 export type Picture = {
   file: string;
   widths: number[];
@@ -18,7 +18,7 @@ export type Picture = {
 
 export type Block = { heading: string } | { text: string } | { picture: Picture };
 
-/** One project in data/projects.json. `text` may hold [links](https://…) and nothing else. */
+/** One project in projects/projects.json. `text` may hold [links](https://…) and nothing else. */
 export type Project = {
   slug: string;
   name: string;

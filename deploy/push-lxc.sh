@@ -10,12 +10,11 @@ CT=114; APP=rossi-nz; HOMEDIR=/home/$APP/$APP; PORT=43130; ADMIN_PORT=43131
 # Names and addresses agents open the MCP server with. Requests for any other name are refused.
 ADMIN_HOSTS=192.0.2.10,server.example.ts.net
 
-npm run build:site
+npm run build
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/$APP/server" "$STAGE/$APP/scripts" "$STAGE/$APP/."
+mkdir -p "$STAGE/$APP/server" "$STAGE/$APP/scripts"
 cp package.json package-lock.json "$STAGE/$APP/"
-cp -r build archive "$STAGE/$APP/"
-cp -r projects "$STAGE/$APP/"
+cp -r build archive projects "$STAGE/$APP/"
 cp scripts/pages.mjs scripts/project-picture.mjs "$STAGE/$APP/scripts/"
 find server -maxdepth 1 -name '*.ts' ! -name '*.test.ts' -exec cp {} "$STAGE/$APP/server/" \;
 (cd "$STAGE/$APP" && npm ci --omit=dev --os=linux --cpu=x64 --ignore-scripts --prefer-offline --no-audit --no-fund >/dev/null)
@@ -31,7 +30,7 @@ set -e
 id $APP >/dev/null 2>&1 || useradd -m -s /usr/sbin/nologin $APP
 mkdir -p $HOMEDIR/data
 cd $HOMEDIR
-rm -rf server scripts build archive designs node_modules
+rm -rf server scripts build archive projects node_modules
 tar -C /home/$APP -xzf /tmp/$APP.tgz && rm /tmp/$APP.tgz
 [ -f $HOMEDIR/.env ] || printf \"NODE_ENV=production\nHOST=0.0.0.0\nPORT=$PORT\nADMIN_PORT=$ADMIN_PORT\nADMIN_HOSTS=$ADMIN_HOSTS\nDATA_DIR=$HOMEDIR/data\n\" > $HOMEDIR/.env
 chown -R $APP:$APP /home/$APP

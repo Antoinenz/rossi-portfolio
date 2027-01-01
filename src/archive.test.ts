@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { homepages, small } from "./archive";
 import { isPage } from "./routes";
 
-const root = fileURLToPath(new URL("../../../", import.meta.url));
+const root = fileURLToPath(new URL("../", import.meta.url));
 const files = (folder: string): string[] =>
   readdirSync(folder).flatMap((name) => {
     const path = `${folder}/${name}`;

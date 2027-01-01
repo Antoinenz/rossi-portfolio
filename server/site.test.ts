@@ -54,7 +54,7 @@ beforeAll(async () => {
   await writeFile(join(folder, "package.json"), '{"type":"module"}');
 
   const vite = (...rest: string[]) =>
-    run(process.execPath, ["node_modules/vite/bin/vite.js", "build", "-c", "vite.config.ts", ...rest], {
+    run(process.execPath, ["node_modules/vite/bin/vite.js", "build", ...rest], {
       cwd: repo,
       env: { ...process.env, NODE_ENV: "production" },
     });

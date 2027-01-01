@@ -17,7 +17,7 @@ const repo = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.u
 export type Options = {
   /** Where the projects, their history and the finished pages are kept. */
   data: string;
-  /** Folder with dist and dist-ssr, as `npm run build:site` makes them. */
+  /** Folder with dist and dist-ssr, as `npm run build` makes them. */
   build?: string;
   /** What a data folder that's still empty starts with. */
   seed?: string;

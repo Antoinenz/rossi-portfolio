@@ -1,7 +1,6 @@
 # Who made what
 
-The code in this folder is under the GNU General Public License, version 3 (see [LICENSE](LICENSE)). The rest of the
-repository has its own licence.
+The code in this repository is under the GNU General Public License, version 3 (see [LICENSE](LICENSE)).
 
 - **Design, layout, components and animations:** [vincelinise.com](https://vincelinise.com) by Vince Linise,
   [github.com/ecnivtwelve/vincelinise.com](https://github.com/ecnivtwelve/vincelinise.com), GPL-3.0. Files in
@@ -17,7 +16,8 @@ repository has its own licence.
 - **Fonts:** IBM Plex Sans (SIL Open Font License) and Sentient (Fontshare), with their licences in `assets/fonts`.
 - **Frame around the phones** (`covers/src/iphone.webp`, and in Picobot's pictures): the iPhone 18 Pro from
   [Apple Design Resources](https://developer.apple.com/design/resources/), which is Apple's and not under the GPL.
-- **Photos and words:** Antoine Rossi. Not under the GPL.
+- **Photos, words, icon and name:** Antoine Rossi. Not under the GPL.
+- **Old sites** (`archive`): see its [README](archive/README.md).
 
 When the site is public, its visitors get this code in their browsers, so they must also be able to get the source of it
 under the same licence.

@@ -16,5 +16,5 @@ if (root.firstElementChild) hydrateRoot(root, page);
 else createRoot(root).render(page);
 
 if (import.meta.env.MODE === "mockup") {
-  void import("../../../src/mockup/Notes").then(({ startNotes }) => startNotes());
+  void import("./mockup/Notes").then(({ startNotes }) => startNotes());
 }

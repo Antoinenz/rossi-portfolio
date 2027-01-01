@@ -1,4 +1,4 @@
-// Writes one finished HTML file per page of the picked design, so every page reads and looks right
+// Writes one finished HTML file per page, so every page reads and looks right
 // before any JavaScript runs, and copies the projects' data and pictures and the old sites next to them.
 // Usage: node scripts/pages.mjs <folder with dist and dist-ssr> <folder with projects.json and media>
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";

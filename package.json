@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "author": "Antoine Rossi",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "engines": {
     "node": ">=22.12"
   },
@@ -12,12 +12,10 @@
     "dev": "vite --host",
     "check": "tsc --noEmit && tsc --noEmit -p server",
     "test": "vitest run",
-    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "build:mockup": "vite build --mode mockup && vite build --mode mockup --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "mockup": "node server/mockup.mjs",
-    "build:sheet": "vite build -c vite.config.ts --mode mockup && vite build -c vite.config.ts --mode mockup --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/pages.mjs . projects",
-    "build:site": "vite build -c vite.config.ts --outDir ../../build/dist && vite build -c vite.config.ts --ssr src/entry-server.tsx --outDir ../../build/dist-ssr",
-    "site": "node --experimental-strip-types server/index.ts"
+    "build": "vite build --outDir build/dist && vite build --ssr src/entry-server.tsx --outDir build/dist-ssr",
+    "site": "node --experimental-strip-types server/index.ts",
+    "build:mockup": "vite build --mode mockup && vite build --mode mockup --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/pages.mjs . projects",
+    "mockup": "node server/mockup.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

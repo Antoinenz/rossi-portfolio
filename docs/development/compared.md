@@ -1,9 +1,9 @@
 # Compared with vincelinise.com
 
-`.` uses [Vince Linise's own code](https://github.com/ecnivtwelve/vincelinise.com). Two reviews on 2 January 2027 went through it line by line against his repo and his live site: every class, every computed style from 320 to 1920 wide, and every animation frame by frame. Everything they found is either fixed or in the table below.
+The site uses [Vince Linise's own code](https://github.com/ecnivtwelve/vincelinise.com). Two reviews on 2 January 2027 went through it line by line against his repo and his live site: every class, every computed style from 320 to 1920 wide, and every animation frame by frame. Everything they found is either fixed or in the table below.
 
 His pages: home, projects, seven project pages, articles, a page per article, 404.
-Ours: home, projects, a page per project, archive, 404.
+Ours: home, projects, a page per project, archive, brand, 404.
 
 ## The same, measured
 

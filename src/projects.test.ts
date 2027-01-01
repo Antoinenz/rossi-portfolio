@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import { isGrey, listed, newestFirst, type Picture, type Project, when } from "./projects";
 
-const data = fileURLToPath(new URL("../data/", import.meta.url));
+const data = fileURLToPath(new URL("../projects/", import.meta.url));
 const projects: Project[] = JSON.parse(readFileSync(`${data}projects.json`, "utf8"));
 
 const light = (colour: string) => {

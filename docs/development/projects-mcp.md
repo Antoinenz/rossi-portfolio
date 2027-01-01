@@ -44,8 +44,8 @@ A change that breaks a rule is refused with what to do about it, and nothing cha
 ## Run it here
 
 ```sh
-npm run build:site   # into build/
-npm run site         # http://127.0.0.1:43130 and http://127.0.0.1:43131/mcp
+npm run build   # into build/
+npm run site    # http://127.0.0.1:43130 and http://127.0.0.1:43131/mcp
 ```
 
 | Variable | Without it | |
@@ -54,7 +54,7 @@ npm run site         # http://127.0.0.1:43130 and http://127.0.0.1:43131/mcp
 | `ADMIN_HOST`, `ADMIN_PORT` | `HOST`, `43131` | Admin side |
 | `ADMIN_HOSTS` | nothing | Names and addresses agents use, with commas between them. `localhost` always works |
 | `DATA_DIR` | `data` | Projects, history and finished pages |
-| `BUILD_DIR` | `build` | What `build:site` made |
+| `BUILD_DIR` | `build` | What `npm run build` made |
 | `SITE_URL` | `https://rossi.nz` | For the page addresses in answers |
 
 `npm test` starts the real server with a throwaway data folder. It builds the site too, so don't run it during another build: Vite only does one at a time.
@@ -83,7 +83,7 @@ data/
 | `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
 
-`scripts/pages.mjs` writes the pages, here and in `npm run build:sheet`.
+`scripts/pages.mjs` writes the pages, here and in `npm run build:mockup`.
 
 ## Put it on the server
 

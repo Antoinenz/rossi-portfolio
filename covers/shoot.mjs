@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { projectPicture } from "../../../scripts/project-picture.mjs";
+import { projectPicture } from "../scripts/project-picture.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const { chromium } = createRequire(join(process.env.PLAYWRIGHT ?? process.cwd(), "x.js"))("playwright");
