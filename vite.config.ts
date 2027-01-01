@@ -7,7 +7,7 @@ const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig({
   root: here("."),
-  publicDir: here("../../public"),
+  publicDir: here("public"),
   plugins: [react(), tailwindcss()],
   // It ships its React part as an ES module that Node won't load by itself.
   ssr: { noExternal: ["lightgallery"] },
