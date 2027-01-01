@@ -10,7 +10,7 @@ export function Badge({ project, size, lazy = false }: { project: Project; size:
   const { icon, name } = project;
   if (!icon)
     return (
-      <span className="badge letter" style={{ fontSize: size }} aria-hidden="true">
+      <span className="badge letter" style={{ "--size": `${size}px` } as CSSProperties} aria-hidden="true">
         {name[0]}
       </span>
     );

@@ -3,24 +3,18 @@
 .badge {
   flex: none;
   border-radius: 22.5%;
+  box-shadow: 0 0 0 1px rgb(24 26 60 / 0.07);
 }
 
-/* For a project without an icon. Its font size is the size of the tile. */
+/* For a project without an icon. */
 .badge.letter {
   display: grid;
   place-items: center;
-  width: 1em;
-  height: 1em;
+  width: var(--size);
+  height: var(--size);
   background: var(--accent, var(--blue));
   color: #fff;
-}
-
-.badge.letter::first-letter {
-  font-family: Sentient, Georgia, serif;
-  font-size: 0.62em;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1;
+  font: italic 500 calc(var(--size) * 0.62) / 1 Sentient, Georgia, serif;
 }
 
 /* the list */
@@ -58,7 +52,7 @@
   --gutter: calc(var(--inset) / -2);
 
   position: relative;
-  margin-top: 48px;
+  margin-top: 40px;
 }
 
 .rail {
@@ -78,14 +72,19 @@
   stroke: var(--blue);
 }
 
+.sheet > .timeline > section {
+  margin-top: 0;
+}
+
+.sheet > .timeline > section + section {
+  margin-top: 72px;
+}
+
 .timeline h2 {
   position: relative;
   width: max-content;
-  margin-left: calc(var(--gutter) - 14px);
-}
-
-.timeline section + section {
-  margin-top: 72px;
+  margin-left: max(var(--gutter) - 14px, 8px - var(--inset));
+  font-size: 32px;
 }
 
 .month {
@@ -159,7 +158,9 @@
   border-radius: 12px;
   background: var(--sky);
   box-shadow: 0 0 0 1px var(--line);
-  transition: scale 260ms var(--jiggle);
+  transition:
+    scale 260ms var(--jiggle),
+    box-shadow 260ms;
 }
 
 .row-picture > img {
@@ -170,6 +171,9 @@
 
 @media (hover: hover) {
   .row:hover .row-picture {
+    box-shadow:
+      0 0 0 1px var(--line),
+      var(--far);
     scale: 1.045;
   }
 }
@@ -388,7 +392,9 @@
 .tools li > * {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 44px;
   min-height: 44px;
   color: var(--ink);
   font-size: 16px;
@@ -428,6 +434,10 @@
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
+}
+
+.story > p {
+  text-wrap: pretty;
 }
 
 .story > p + p {
@@ -576,6 +586,13 @@
   grid-column: 1 / -1;
   justify-self: center;
   margin-top: 14px;
+}
+
+/* The top bar sits lower on the sheet here. */
+@media (max-width: 1000px) {
+  .projects {
+    padding-top: 80px;
+  }
 }
 
 @media (max-width: 760px) {
