@@ -27,7 +27,7 @@ export function Archive() {
           <Icon name="archive" />
           Archive
         </h1>
-        <p>Older versions of this site, and small pages I made while learning. They still open.</p>
+        <p>Older versions of this site, and small pages I made while learning.</p>
       </header>
       <section aria-labelledby="homepages">
         <h2 id="homepages">Homepages</h2>
