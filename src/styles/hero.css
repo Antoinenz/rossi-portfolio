@@ -385,7 +385,24 @@
   }
 }
 
+/* Three pages don't fit next to them. Both are in the footer as well. */
+@media (max-width: 560px) {
+  .nav .nav-out {
+    display: none;
+  }
+
+  .nav,
+  .nav.tight {
+    grid-template-columns: 44px max-content;
+    padding-right: 8px;
+  }
+}
+
 @media (max-width: 480px) {
+  .nav nav .icon {
+    display: none;
+  }
+
   .hero .button .icon {
     display: none;
   }
@@ -410,9 +427,9 @@
 
 /* The smallest phones, or a big one with the text turned up. */
 @media (max-width: 374px) {
-  /* Both are in the footer as well. */
-  .nav .nav-out {
-    display: none;
+  .nav nav a,
+  .nav.tight nav a {
+    padding: 0 10px;
   }
 
   /* The top bar has it too, and without it the other two fit on one line. */

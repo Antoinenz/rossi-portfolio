@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { Archive } from "./pages/Archive";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Project } from "./pages/Project";
@@ -27,11 +28,15 @@ const blank = { slug: "", found: true, needsProjects: false };
 export const paths = (projects: ProjectData[]) => [
   "/",
   "/projects",
+  "/archive",
   ...projects.map((project) => `/projects/${project.slug}`),
 ];
 
-/** Cheap enough to ask about any link: it doesn't look at whether the project exists. */
-export const isPage = (path: string) => path === "/" || /^\/projects(\/[a-z0-9-]+)?$/.test(path);
+/**
+ * Cheap enough to ask about any link: it doesn't look at whether the project exists.
+ * What's under /archive/ are whole sites of their own, so those load like any other site.
+ */
+export const isPage = (path: string) => path === "/" || path === "/archive" || /^\/projects(\/[a-z0-9-]+)?$/.test(path);
 
 export function match(path: string, projects: ProjectData[]): Route {
   if (path === "/") return { ...blank, ...home, Page: Home };
@@ -42,6 +47,13 @@ export function match(path: string, projects: ProjectData[]): Route {
       needsProjects: true,
       title: "Projects · Antoine Rossi",
       description: "Every app, website and tool I've made and still like, newest first.",
+    };
+  if (path === "/archive")
+    return {
+      ...blank,
+      Page: Archive,
+      title: "Archive · Antoine Rossi",
+      description: "Older versions of rossi.nz from 2020 on, and the small web pages I made while learning.",
     };
   const project = projects.find(({ slug }) => path === `/projects/${slug}`);
   if (project)

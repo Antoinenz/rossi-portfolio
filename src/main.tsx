@@ -5,6 +5,7 @@ import "./styles/base.css";
 import "./styles/hero.css";
 import "./styles/sections.css";
 import "./styles/projects.css";
+import "./styles/archive.css";
 
 const root = document.getElementById("root")!;
 const projects = JSON.parse(document.getElementById("projects-data")?.textContent || "[]");

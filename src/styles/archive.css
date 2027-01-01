@@ -1,0 +1,147 @@
+/* /archive. The top of the page and the h2s are shared with the projects page. */
+
+.archive > section {
+  margin-top: 56px;
+}
+
+.archive > section + section {
+  margin-top: 88px;
+}
+
+.archive h2 {
+  font-size: 32px;
+}
+
+.homepages {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+  margin-top: 24px;
+}
+
+.homepage,
+.old-row {
+  display: block;
+  border-radius: 12px;
+  color: var(--ink);
+  font-weight: 400;
+  outline-offset: 6px;
+  transition: scale 200ms var(--jiggle);
+}
+
+.homepage:active,
+.old-row:active {
+  scale: 0.985;
+}
+
+.homepage img,
+.old-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line);
+  object-fit: cover;
+  transition:
+    scale 260ms var(--jiggle),
+    box-shadow 260ms;
+}
+
+@media (hover: hover) {
+  .homepage:hover img,
+  .old-row:hover img {
+    box-shadow:
+      0 0 0 1px var(--line),
+      var(--far);
+    scale: 1.03;
+  }
+}
+
+.homepage > span {
+  display: block;
+  margin-top: 16px;
+}
+
+/* A year, set like the months are on the projects page. */
+.homepage strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: Sentient, Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.old-rows {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.old-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.old-row img {
+  height: 100px;
+}
+
+.old-row > span > span {
+  display: block;
+}
+
+.old-row .old-top {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.old-top strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.old-top span {
+  flex: none;
+  margin-left: auto;
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+@media (max-width: 620px) {
+  .homepages {
+    grid-template-columns: 1fr;
+  }
+
+  .old-rows {
+    gap: 28px;
+  }
+
+  .old-row {
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .old-row img {
+    height: 72px;
+    border-radius: 10px;
+  }
+
+  /* The date goes under the name, where there's room for both. */
+  .old-row .old-top {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .old-top span {
+    margin-left: 0;
+  }
+}

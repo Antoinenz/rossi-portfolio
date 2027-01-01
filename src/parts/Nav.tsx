@@ -9,6 +9,7 @@ import { Out } from "./Out";
 const pages: { path: string; label: string; icon: IconName }[] = [
   { path: "/", label: "Home", icon: "home" },
   { path: "/projects", label: "Projects", icon: "grid_view" },
+  { path: "/archive", label: "Archive", icon: "archive" },
 ];
 
 function useScrolled() {

@@ -44,7 +44,7 @@ export function Router({
       const mine = ++turn;
       const to = clean(url.pathname);
       let list = latest.current.projects;
-      if (!list.length && to !== "/") list = await load();
+      if (!list.length && to.startsWith("/projects")) list = await load();
       // Somebody clicked something else in the meantime.
       if (mine !== turn) return;
       arrive?.();

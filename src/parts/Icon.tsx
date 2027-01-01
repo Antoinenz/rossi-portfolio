@@ -12,6 +12,7 @@ const icons = Object.fromEntries(
 );
 
 export type IconName =
+  | "archive"
   | "arrow_back"
   | "arrow_forward"
   | "bakery_dining"
