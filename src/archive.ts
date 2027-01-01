@@ -15,30 +15,34 @@ import timeAlive from "../assets/archive/time-alive.webp";
 import videoCompressor from "../assets/archive/video-compressor.webp";
 
 /** The sites themselves are in archive/ at the top of the repo. Two are there but not in here: see its README. */
-export type Old = { path: string; name: string; text: string; picture: string; date?: string };
+export type Old = { path: string; name: string; text: string; picture: string; date?: string; /** For shared links. */ title?: string };
 
 export const homepages: Old[] = [
   {
     path: "/archive/homepage/2026/",
     name: "2026",
+    title: "antoinerossi.nz in 2026",
     text: "The portfolio I had at antoinerossi.nz, with a timeline of everything I’d made.",
     picture: home2026,
   },
   {
     path: "/archive/homepage/2025/",
     name: "2025",
+    title: "rossi.nz in 2025",
     text: "A playground for my small web projects. Click the quote to get another one.",
     picture: home2025,
   },
   {
     path: "/archive/homepage/2023/",
     name: "2023",
+    title: "rossi.nz in 2023",
     text: "Same site, but tachyon studios exists by now and sells video games for $2.49.",
     picture: home2023,
   },
   {
     path: "/archive/homepage/2020/",
     name: "2020",
+    title: "rossi.nz in 2020",
     text: "The oldest one I still have. Bugatti is the bunny, and ringtones were $5, cash.",
     picture: home2020,
   },

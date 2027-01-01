@@ -13,27 +13,40 @@ const archive = fileURLToPath(new URL("../archive", import.meta.url));
 const asJson = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
+/** What apps show when somebody shares a link. */
+const embed = ({ title, description, url, share, shareAlt }) => [
+  `<meta property="og:type" content="website" />`,
+  `<meta property="og:site_name" content="Antoine Rossi" />`,
+  `<meta property="og:title" content="${escape(title)}" />`,
+  `<meta property="og:description" content="${escape(description)}" />`,
+  `<meta property="og:url" content="${site}${url}" />`,
+  `<meta property="og:locale" content="en_NZ" />`,
+  `<meta property="og:image" content="${site}${share}" />`,
+  `<meta property="og:image:type" content="image/jpeg" />`,
+  `<meta property="og:image:width" content="1200" />`,
+  `<meta property="og:image:height" content="630" />`,
+  `<meta property="og:image:alt" content="${escape(shareAlt)}" />`,
+  `<meta name="twitter:card" content="summary_large_image" />`,
+];
+
 function html(shell, page, path, file) {
   const title = escape(page.title);
   const description = escape(page.description);
+  const [day, night] = page.colours;
   const head = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
+    ...(night
+      ? [
+          `<meta name="theme-color" content="${day}" media="(prefers-color-scheme: light)" />`,
+          `<meta name="theme-color" content="${night}" media="(prefers-color-scheme: dark)" />`,
+        ]
+      : [`<meta name="theme-color" content="${day}" />`]),
     ...(["404.html", "500.html"].includes(file)
       ? [`<meta name="robots" content="noindex" />`]
       : [
           `<link rel="canonical" href="${site}${path}" />`,
-          `<meta property="og:type" content="website" />`,
-          `<meta property="og:site_name" content="Antoine Rossi" />`,
-          `<meta property="og:title" content="${title}" />`,
-          `<meta property="og:description" content="${description}" />`,
-          `<meta property="og:url" content="${site}${path}" />`,
-          `<meta property="og:locale" content="en_NZ" />`,
-          `<meta property="og:image" content="${site}${page.share}" />`,
-          `<meta property="og:image:width" content="1200" />`,
-          `<meta property="og:image:height" content="630" />`,
-          `<meta property="og:image:alt" content="${escape(page.shareAlt)}" />`,
-          `<meta name="twitter:card" content="summary_large_image" />`,
+          ...embed({ ...page, title: page.name, url: path }),
           ...(page.facts ? [`<script type="application/ld+json">${asJson(page.facts)}</script>`] : []),
         ]),
   ].join("\n    ");
@@ -51,12 +64,11 @@ function html(shell, page, path, file) {
 /** The ones of the last time, because the server writes all pages again after every change. */
 let shared = new Map();
 
-/** A project's banner for links that get shared, cropped as on the site. Not every app that shows them reads WebP. */
-async function sharePicture({ slug, banner }, media) {
-  const { file, width, height, show = "50% 0%" } = banner;
-  const source = join(media, slug, `${file}-${width}.webp`);
+/** A picture for links that get shared, cropped as on the site. Not every app that shows them reads WebP. */
+async function sharePicture(name, source, { width, height, show = "50% 0%" }) {
   const { mtimeMs, size } = await stat(source);
-  const key = [slug, file, width, show, mtimeMs, size].join(" ");
+  // Without the folder, because that's another one after every change.
+  const key = [name, width, show, mtimeMs, size].join(" ");
   const made = shared.get(key);
   if (made) return [key, made];
 
@@ -83,7 +95,7 @@ export async function writePages({ build, data, to }) {
   const dist = join(build, "dist");
   const shell = await readFile(join(dist, "index.html"), "utf8");
   if (!shell.includes("<!--app-->")) throw new Error(`the pages in ${dist} are already written, build it again first`);
-  const { paths, render } = await import(pathToFileURL(join(build, "dist-ssr/entry-server.js")).href);
+  const { old, paths, render } = await import(pathToFileURL(join(build, "dist-ssr/entry-server.js")).href);
   const projects = JSON.parse(await readFile(join(data, "projects.json"), "utf8"));
 
   if (resolve(to) !== resolve(dist)) await cp(dist, to, { recursive: true });
@@ -111,12 +123,24 @@ export async function writePages({ build, data, to }) {
   const pictures = new Map();
   for (const project of projects) {
     if (!project.banner) continue;
-    const [key, picture] = await sharePicture(project, join(data, "media"));
+    const { file, width } = project.banner;
+    const [key, picture] = await sharePicture(`${project.slug}/${file}`, join(data, "media", project.slug, `${file}-${width}.webp`), project.banner);
     pictures.set(key, picture);
     await writeFile(join(to, "media", project.slug, "share.jpg"), picture);
   }
-  shared = pictures;
   await cp(archive, join(to, "archive"), { recursive: true, filter: (path) => !path.endsWith(".md") });
+  for (const { path, title, text, picture: screenshot } of old) {
+    const source = join(dist, screenshot);
+    const [key, picture] = await sharePicture(screenshot, source, await sharp(source).metadata());
+    pictures.set(key, picture);
+    const share = `${path}rossi-share.jpg`;
+    await writeFile(join(to, share), picture);
+    // Only in the copy that's served. The old pages themselves stay as they are.
+    const page = join(to, path, "index.html");
+    const tags = embed({ title, description: text, url: path, share, shareAlt: `A screenshot of ${title}` }).join("\n");
+    await writeFile(page, (await readFile(page, "utf8")).replace(/<\/title>/i, (end) => `${end}\n${tags}`));
+  }
+  shared = pictures;
   return written;
 }
 

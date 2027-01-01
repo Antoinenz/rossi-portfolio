@@ -125,7 +125,7 @@ test("starts with the projects from the repo", async () => {
     page: "https://rossi.nz/projects/fidget",
     ...projects.find(({ slug }) => slug === "fidget"),
   });
-  expect((await visit("/projects/fidget")).text).toContain("<title>Fidget - Portfolio of Antoine Rossi</title>");
+  expect((await visit("/projects/fidget")).text).toContain("<title>Fidget - Keeps your computer awake</title>");
 });
 
 test("adds a project", async () => {
@@ -369,6 +369,23 @@ test("the page for when something breaks is ready, and comes without scripts", a
   expect(page).not.toMatch(/<script type="module"|modulepreload/);
   expect(page).toContain('name="robots" content="noindex"');
   expect(await visit("/500")).toMatchObject({ status: 404 });
+});
+
+test("every page and every old site shows its own title and picture when it's shared", async () => {
+  const pages = [...(await visit("/sitemap.xml")).text.matchAll(/<loc>https:\/\/rossi\.nz([^<]+)<\/loc>/g)].map(([, path]) => path!).filter((path) => path !== "/openair/");
+  const { old }: { old: { path: string }[] } = await import(join(build, "dist-ssr/entry-server.js"));
+  const seen = new Set<string>();
+  for (const path of [...pages, ...old.map(({ path }) => path)]) {
+    const { text } = await visit(path);
+    const tag = (name: string) => text.match(new RegExp(`property="${name}" content="([^"]+)"`))?.[1];
+    expect(text.match(/property="og:title"/g), path).toHaveLength(1);
+    expect(tag("og:url"), path).toBe(`https://rossi.nz${path}`);
+    expect(tag("og:description"), path).toBeTruthy();
+    const picture = tag("og:image")!.replace("https://rossi.nz", "");
+    if (!seen.has(picture)) expect(await sharp(await bytes(picture)).metadata(), picture).toMatchObject({ width: 1200, height: 630, format: "jpeg" });
+    seen.add(picture);
+  }
+  expect(seen.size).toBeGreaterThan(pages.length + old.length - 3);
 });
 
 test("keeps the two sides apart", async () => {

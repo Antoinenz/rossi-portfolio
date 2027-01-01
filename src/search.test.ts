@@ -6,9 +6,9 @@ import { facts } from "./search";
 
 const list = projects as Project[];
 
-test("only the home page and projects have facts for search engines", () => {
+test("the home page, the list and every project have facts for search engines", () => {
   const told = paths(list).filter((path) => facts(path, list));
-  expect(told).toEqual(["/", ...list.map(({ slug }) => `/projects/${slug}`)]);
+  expect(told).toEqual(["/", "/projects", ...list.map(({ slug }) => `/projects/${slug}`)]);
 });
 
 test("the facts leave out what the pages leave out", () => {

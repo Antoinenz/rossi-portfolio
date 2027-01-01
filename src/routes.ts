@@ -12,6 +12,8 @@ export type Route = {
   Page: ComponentType<{ slug: string }>;
   slug: string;
   title: string;
+  /** Shorter, for shared links, which already say whose site it is. */
+  name: string;
   description: string;
   found: boolean;
   /** Whether the page needs the list of projects before it can be drawn. */
@@ -19,7 +21,8 @@ export type Route = {
 };
 
 export const home = {
-  title: "Antoine Rossi - Portfolio",
+  title: "Antoine Rossi - Photographer and full-stack dev in Auckland",
+  name: "Antoine Rossi",
   description:
     "Antoine Rossi builds small, fast apps you can run on your own machine, and takes photos in Auckland, New Zealand.",
 };
@@ -48,6 +51,7 @@ export function match(path: string, projects: ProjectData[]): Route {
       Page: Projects,
       needsProjects: true,
       title: "Antoine Rossi - Projects",
+      name: "Things I’ve made",
       description: "Every app, website and tool I've made and still like, newest first.",
     };
   if (path === "/archive")
@@ -55,6 +59,7 @@ export function match(path: string, projects: ProjectData[]): Route {
       ...blank,
       Page: Archive,
       title: "Antoine Rossi - Archive",
+      name: "rossi.nz since 2020",
       description: "Older versions of rossi.nz from 2020 on, and the small web pages I made while learning.",
     };
   if (path === "/brand")
@@ -62,6 +67,7 @@ export function match(path: string, projects: ProjectData[]): Route {
       ...blank,
       Page: Brand,
       title: "Antoine Rossi - Brand",
+      name: "The brand of rossi.nz",
       description: "The icon, name, colours and fonts of rossi.nz, with files to download.",
     };
   const project = projects.find(({ slug }) => path === `/projects/${slug}`);
@@ -71,15 +77,17 @@ export function match(path: string, projects: ProjectData[]): Route {
       slug: project.slug,
       found: true,
       needsProjects: true,
-      title: `${project.name} - Portfolio of Antoine Rossi`,
+      title: `${project.name} - ${project.line}`,
+      name: project.name,
       description: project.line,
     };
-  if (path === "/500") return { ...blank, Page: Broken, found: false, title: "Antoine Rossi - Something broke", description: "The server tripped." };
+  if (path === "/500") return { ...blank, Page: Broken, found: false, title: "Antoine Rossi - Something broke", name: "Something broke", description: "The server tripped." };
   return {
     ...blank,
     Page: NotFound,
     found: false,
     title: "Antoine Rossi - Nothing here",
+    name: "Nothing here",
     description: "This page doesn't exist.",
   };
 }

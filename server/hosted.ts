@@ -101,6 +101,7 @@ async function inspect(folder: string, name: string, files: Found[], taken: (pat
     ...(/<title>\s*\S/.test(home) ? [] : ["index.html has no title"]),
     ...(/name=["']description["']/.test(home) ? [] : ["index.html has no description, and search engines show that"]),
     ...(/property=["']og:image["']/.test(home) ? [] : ["index.html has no og:image, so a shared link has no picture"]),
+    ...(/property=["']og:image["'][^>]+content=["'](?!https?:)/.test(home) ? ["og:image has to be a whole address, with https:// in front"] : []),
   ];
 }
 

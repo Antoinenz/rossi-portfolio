@@ -1,5 +1,5 @@
 import { address, links } from "./content";
-import type { Project } from "./projects";
+import { newestFirst, type Project } from "./projects";
 
 const site = "https://rossi.nz";
 const me = { "@id": `${site}/#antoine` };
@@ -9,18 +9,42 @@ export function facts(path: string, projects: Project[]): object | null {
   if (path === "/")
     return {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      url: `${site}/`,
+      "@graph": [
+        // The name Google shows above a result
+        { "@type": "WebSite", name: "Antoine Rossi", alternateName: "rossi.nz", url: `${site}/` },
+        {
+          "@type": "ProfilePage",
+          url: `${site}/`,
+          mainEntity: {
+            ...me,
+            "@type": "Person",
+            name: "Antoine Rossi",
+            url: `${site}/`,
+            image: `${site}/share.jpg`,
+            email: address,
+            jobTitle: ["Photographer", "Full-stack developer"],
+            homeLocation: { "@type": "City", name: "Auckland, New Zealand" },
+            knowsLanguage: ["en", "fr"],
+            sameAs: [links.github, links.linkedin, links.gallery],
+          },
+        },
+      ],
+    };
+  if (path === "/projects")
+    return {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Projects",
+      url: `${site}/projects`,
+      author: me,
       mainEntity: {
-        ...me,
-        "@type": "Person",
-        name: "Antoine Rossi",
-        url: `${site}/`,
-        image: `${site}/share.jpg`,
-        email: address,
-        homeLocation: { "@type": "City", name: "Auckland, New Zealand" },
-        knowsLanguage: ["en", "fr"],
-        sameAs: [links.github, links.linkedin, links.gallery],
+        "@type": "ItemList",
+        itemListElement: newestFirst(projects).map(({ slug, name }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          url: `${site}/projects/${slug}`,
+        })),
       },
     };
   const project = projects.find(({ slug }) => path === `/projects/${slug}`);
@@ -33,7 +57,7 @@ export function facts(path: string, projects: Project[]): object | null {
         name: project.name,
         description: project.line,
         url: `${site}${path}`,
-        image: `${site}${shareOf(project)}`,
+        image: `${site}${ofProject(project)}`,
         dateCreated: project.date,
         keywords: project.made,
         author: { ...me, "@type": "Person", name: "Antoine Rossi", url: `${site}/` },
@@ -49,5 +73,15 @@ export function facts(path: string, projects: Project[]): object | null {
   };
 }
 
-/** The picture of a shared link. A project's is made from its banner by scripts/pages.mjs. */
-export const shareOf = (project?: Project) => (project?.banner ? `/media/${project.slug}/share.jpg` : "/share.jpg");
+/** The pictures of a shared link. brand/share.mjs draws these, and scripts/pages.mjs makes a project's from its cover. */
+const pictures: Record<string, { share: string; shareAlt: string }> = {
+  "/projects": { share: "/share-projects.jpg", shareAlt: "Things I’ve made, next to the covers of Catalogr, Podesentar and Kestrel" },
+  "/archive": { share: "/share-archive.jpg", shareAlt: "rossi.nz since 2020, next to three old versions of the site" },
+  "/brand": { share: "/share-brand.jpg", shareAlt: "The brand of rossi.nz, next to the icon and its colours" },
+};
+const ofProject = (project: Project) => (project.banner ? `/media/${project.slug}/share.jpg` : "/share.jpg");
+
+export const shareOf = (path: string, project?: Project) =>
+  project?.banner
+    ? { share: ofProject(project), shareAlt: project.banner.alt }
+    : (pictures[path] ?? { share: "/share.jpg", shareAlt: "Antoine Rossi, smiling, next to his name" });
