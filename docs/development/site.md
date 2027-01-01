@@ -100,6 +100,7 @@ His photos, texts, map, logos and the drawing of his name are all rights reserve
 | Map with two pins | Auckland and France explain most of the rest of the page. The line starts in Auckland, where he lives |
 | Archive in the top bar | The old sites are part of the story, and it's the only way to them |
 | Icons behind the portrait | Things he does: photos, video, code, design, sound, food |
+| Katsu on the error pages | The sheet becomes the wall he sat on in Antoine's own photos. Three poses for three pages: looking around, head down, waiting. At night the moon is what he stands out against |
 
 Each project page takes its colours from the project's `accent`, in both themes.
 
@@ -118,6 +119,10 @@ Normal sentence case, his choice. How they should sound is in the [brand guide](
 - `assets/source/portrait-cut.png` is the full-size cut-out. The background was removed on our own machines, and the white balance is the only other change: red x0.95, blue x1.14, in linear light. A full correction to the shirt (blue x1.34) made the skin pink.
 - `pictures/portrait.webp` and `source/cv-photo.png` are crops of it, and so is `pictures/avatar.webp`, which `node scripts/avatar.mjs` makes. The head sits a little above the middle, on purpose.
 
+## Katsu
+
+`katsu-looking`, `katsu-sniffing` and `katsu-waiting` in `assets/pictures` are cut out of three photos in the [gallery](https://portfolio.rossi.nz/c/katsu). They are level with the wall he sat on and end exactly at its top, so he sits on anything with a straight edge.
+
 ## CV
 
 `public/cv.pdf` is Antoine's own CV, the same file he sends out, without his phone number. Nothing is covered up: the number and its icon are deleted from the page, the rows under it move up, and the cover letter page is gone. His age, school and workplace are in it, which is his choice.
@@ -135,10 +140,12 @@ The script stops if the contact part of the CV has a different layout, instead o
 
 `scripts/pages.mjs` adds these to every page, so a project added over MCP gets them too:
 
-- Title, description and canonical address
-- A picture for shared links: `public/share.jpg`, or the project's banner as a 1200 by 630 JPEG, because not every chat app reads WebP. `brand/share.mjs` draws the first one
-- Facts for search engines, from `src/search.ts`: who the site is about, and what each project is. They only say what the page itself says
-- `sitemap.xml` and `robots.txt`. The old sites in the archive ask not to be indexed, and the 404 page too
+- Title, description and canonical address. Embeds get a shorter title, because they already say whose site it is
+- A picture for shared links. `brand/share.mjs` draws the ones of the home page, the lists and the brand page from `brand/share.html`. A project gets its cover as a 1200 by 630 JPEG, because not every chat app reads WebP
+- The same for every old site in the archive, with its screenshot. They ask search engines to stay away, but a shared link looks right. The tags are only in the copy that's served, not in `archive/`
+- A colour for the browser's own bar and the edge of an embed: the sky, or the project's accent
+- Facts for search engines, from `src/search.ts`: who the site is about, its name, the list of projects, and what each one is. They only say what the page itself says
+- `sitemap.xml` and `robots.txt`. The error pages and the archive's old sites ask not to be indexed
 
 ## Old addresses
 

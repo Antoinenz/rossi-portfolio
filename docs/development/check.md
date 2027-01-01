@@ -15,7 +15,7 @@ Overrides, asked for by Antoine: an identical clone of vincelinise.com. That cov
 | R-23 assets | PASS, icons and covers come from each project's repo, its live site or the app running. A project without an icon gets its first letter. The portrait is Antoine's own photo, with the background removed and the white balance corrected |
 | R-24, R-26 links and controls | PASS, three pages in the top bar, 68 links inside the site and the ones that leave it all answer, no control is dead |
 | R-25 contrast | PASS, measured against what's painted behind the text. Faded text is at least 4.79:1, in both themes |
-| R-27 states | PASS, every page is ready-made HTML. Moving to another page keeps the old one until the new one is in, and if that fails the browser loads it the normal way. An empty list of projects says so |
+| R-27 states | PASS, every page is ready-made HTML. Designed pages for a wrong address, an error and the site being down, looked at from 320 to 2560 wide, in both themes and on a phone held sideways. Moving to another page keeps the old one until the new one is in, and if that fails the browser loads it the normal way. An empty list of projects says so |
 | R-28 FAQ | PASS, there isn't one |
 | R-32 keyboard | PASS, 46 stops on the home page, 23 on a project and 42 on the brand page, all with a ring and in view. Esc closes the photos, and the focus goes back to where it was |
 | R-33 patch scripts | PASS, everything is in the source |
@@ -76,7 +76,9 @@ At 1440 wide in light and 390 wide in dark:
 
 ## On the server
 
-LXC 114 and its standby give the same pages. With the program on 114 stopped, the standby answered within 0.2 seconds. The old page is still what the public sees until the DNS changes.
+Both servers give the same pages. With the program on the first one stopped, the second answered within 0.2 seconds. With neither, a copy of the proxy sent the page that says so, with a 503, and left the other sites alone.
+
+A whole site was put up, asked for, taken off and brought back, on both servers. Every page and every old site has its own title and a picture of 1200 by 630 when it's shared, which `npm test` checks. The old page is still what the public sees until the DNS changes.
 
 ## Not tested
 
