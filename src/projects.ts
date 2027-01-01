@@ -12,6 +12,8 @@ export type Picture = {
   caption?: string;
   /** Which part is left where it gets cropped, as in CSS: "50% 0%" is the middle of the top. */
   show?: string;
+  /** See-through around the edges, like a phone in its frame, so it gets no border or corners of its own. */
+  cut?: boolean;
 };
 
 export type Block = { heading: string } | { text: string } | { picture: Picture };
@@ -46,6 +48,12 @@ export const pictureUrl = (project: Project, picture: Picture, width = picture.w
   `/media/${project.slug}/${picture.file}-${width}.webp`;
 export const pictureSet = (project: Project, picture: Picture) =>
   picture.widths.map((width) => `${pictureUrl(project, picture, width)} ${width}w`).join(", ");
+
+/** Black, white and the greys between them. Text in such a colour doesn't look like a link. */
+export function isGrey(accent: string) {
+  const parts = [1, 3, 5].map((at) => parseInt(accent.slice(at, at + 2), 16));
+  return Math.max(...parts) - Math.min(...parts) < 24;
+}
 
 const months = new Intl.DateTimeFormat("en-NZ", { month: "long", year: "numeric", timeZone: "UTC" });
 export const when = (date: string) => (date.length > 4 ? months.format(new Date(`${date}-01T00:00:00Z`)) : date);

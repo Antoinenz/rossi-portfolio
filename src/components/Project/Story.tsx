@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { Fragment } from "react";
 import { type Block, type Picture, pictureSet, pictureUrl, type Project } from "../../projects";
 import LightGalleryWrapper from "../Gallery/LightGalleryWrapper";
@@ -63,7 +64,7 @@ export default function Story({ project }: { project: Project }) {
                     height={picture.height}
                     alt={picture.alt}
                     loading="lazy"
-                    className="w-full min-w-0 my-0! rounded-lg border border-line shadow-lg"
+                    className={clsx("w-full min-w-0 my-0!", picture.cut ? "drop-shadow-lg/20" : "rounded-lg border border-line shadow-lg")}
                   />
                 </a>
               ))}

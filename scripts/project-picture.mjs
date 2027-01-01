@@ -43,6 +43,13 @@ async function square(source) {
     .toBuffer();
 }
 
+/** Whether all four corners are see-through. */
+async function cutOut(source) {
+  const { data, info } = await source.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  return [0, width - 1, (height - 1) * width, height * width - 1].every((at) => data[at * 4 + 3] === 0);
+}
+
 /**
  * @param {string | Buffer} input Path of the picture, or the picture itself.
  * @param {string} slug
@@ -58,7 +65,8 @@ export async function projectPicture(input, slug, name, { alt = "", caption, sho
   if (!icon && !alt) throw new Error("say what's in the picture with --alt");
 
   const source = sharp(input, { density: 300, ...read }).rotate();
-  const whole = icon ? await square(source) : await source.png().toBuffer();
+  const cut = !icon && (await cutOut(source));
+  const whole = icon ? await square(source) : await (cut ? source.trim() : source).png().toBuffer();
   const { width: full } = await sharp(whole).metadata();
 
   // Never bigger than it was: a small screenshot only gets the sizes it can fill.
@@ -75,7 +83,7 @@ export async function projectPicture(input, slug, name, { alt = "", caption, sho
     const file = join(folder, `${name}-${width}.webp`);
     ({ height } = await sharp(whole).resize({ width }).webp({ quality: 80, effort: 5 }).toFile(file));
   }
-  return { file: name, widths, width: widths.at(-1), height, alt, ...(caption && { caption }), ...(show && { show }) };
+  return { file: name, widths, width: widths.at(-1), height, alt, ...(caption && { caption }), ...(show && { show }), ...(cut && { cut }) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

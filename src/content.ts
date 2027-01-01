@@ -11,7 +11,7 @@ import catalogrPicture from "../assets/pictures/catalogr.webp";
 import kestrelPicture from "../assets/pictures/kestrel.webp";
 import moon700 from "../assets/pictures/moon-700.webp";
 import moon from "../assets/pictures/moon.webp";
-import vitrinePicture from "../assets/pictures/vitrine-card.webp";
+import vitrinePicture from "../assets/pictures/vitrine.webp";
 
 export const address = "hello@rossi.nz";
 
@@ -34,7 +34,7 @@ export const runs = [
   { name: "Autotype", logo: autotypeLogo, href: links.autotype },
 ];
 
-/** The three on the home page. `show` is the part of the screenshot that's left when a phone crops it to a strip. */
+/** The three on the home page. */
 export const cards = [
   {
     href: "/projects/kestrel",
@@ -44,7 +44,6 @@ export const cards = [
     info: "Rust, Swift and WebKit",
     icon: kestrelIcon,
     banner: kestrelPicture,
-    show: "79% 0%",
   },
   {
     href: "/projects/catalogr",
@@ -54,7 +53,6 @@ export const cards = [
     info: "Rust and GPUI",
     icon: catalogrIcon,
     banner: catalogrPicture,
-    show: "27% 0%",
   },
   {
     href: "/projects/vitrine",
@@ -64,7 +62,6 @@ export const cards = [
     info: "SvelteKit",
     icon: vitrineIcon,
     banner: vitrinePicture,
-    show: "52% 0%",
   },
 ];
 

@@ -7,7 +7,7 @@ import { Download, ExternalLink } from "../components/Icons/papicons";
 import ProjectHeader from "../components/Project/ProjectHeader";
 import Story from "../components/Project/Story";
 import { tools as toolsList } from "../components/Project/tools";
-import { useProjects, when } from "../projects";
+import { isGrey, useProjects, when } from "../projects";
 
 /** "Live" goes without saying. */
 const states = { live: "", "in progress": "In progress", finished: "Finished" };
@@ -19,7 +19,7 @@ export function Project({ slug }: { slug: string }) {
   return (
     <div
       className="project flex flex-col min-h-screen items-center justify-start pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0 bg-(--project-background)"
-      style={{ "--accent": accent } as CSSProperties}
+      style={{ "--accent": accent, ...(accent && isGrey(accent) && { "--accent-text": "var(--primary-text)" }) } as CSSProperties}
     >
       <div
         className="w-full h-full fixed top-0 left-0 z-0 opacity-50"
@@ -40,7 +40,7 @@ export function Project({ slug }: { slug: string }) {
         </div>
 
         <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
-          <span className="px-3 py-1.5 rounded-full text-sm font-semibold text-white bg-(--accent)">{when(date)}</span>
+          <span className="px-3 py-1.5 rounded-full text-sm font-semibold text-white bg-(--accent) dark:ring-1 dark:ring-inset dark:ring-white/25">{when(date)}</span>
 
           {[kind, states[status]].filter(Boolean).map((tag) => (
             <span key={tag} className="px-3 py-1.5 border border-line rounded-full text-sm">
@@ -89,6 +89,7 @@ export function Project({ slug }: { slug: string }) {
                 href={href}
                 target="_blank"
                 variant={index ? "outlined" : "primary"}
+                className={index ? undefined : "dark:ring-1 dark:ring-inset dark:ring-white/25"}
                 color="var(--accent)"
                 leading={
                   /github\.com\/[^/]+\/[^/]+$/.test(href) ? (

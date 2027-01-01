@@ -15,6 +15,8 @@ repository has its own licence.
   logos themselves belong to their owners.
 - **Map:** [Natural Earth](https://www.naturalearthdata.com), public domain.
 - **Fonts:** IBM Plex Sans (SIL Open Font License) and Sentient (Fontshare), with their licences in `assets/fonts`.
+- **Frame around the phones** (`covers/src/iphone.webp`, and in Picobot's pictures): the iPhone 18 Pro from
+  [Apple Design Resources](https://developer.apple.com/design/resources/), which is Apple's and not under the GPL.
 - **Photos and words:** Antoine Rossi. Not under the GPL.
 
 When the site is public, its visitors get this code in their browsers, so they must also be able to get the source of it

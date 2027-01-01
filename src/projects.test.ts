@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-import { listed, newestFirst, type Picture, type Project, when } from "./projects";
+import { isGrey, listed, newestFirst, type Picture, type Project, when } from "./projects";
 
 const data = fileURLToPath(new URL("../data/", import.meta.url));
 const projects: Project[] = JSON.parse(readFileSync(`${data}projects.json`, "utf8"));
@@ -80,6 +80,10 @@ test("puts the newest first, and ones without a month last in their year", () =>
   const project = (slug: string, date: string) => ({ slug, date }) as Project;
   const list = [project("a", "2025"), project("b", "2026-03"), project("c", "2026-12"), project("d", "2026-12"), project("e", "2025-06")];
   expect(newestFirst(list).map(({ slug }) => slug)).toEqual(["c", "d", "b", "e", "a"]);
+});
+
+test("knows which colours are only grey", () => {
+  expect(["#000000", "#1b1c22", "#2b2a26", "#3f4c69", "#0054db"].map(isGrey)).toEqual([true, true, true, false, false]);
 });
 
 test("writes dates and lists the way people do", () => {

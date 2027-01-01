@@ -43,6 +43,18 @@ On the real site an agent does it [over MCP](projects-mcp.md). In the repo:
 3. `npm test` checks the fields, pictures, links and colours.
 4. `npm run build:sheet`.
 
+### Covers
+
+The picture on top of a project's page is also the one in the list, and for three of them on the home page. They are drawn in `covers/covers.html`, one section per project, from real material: screenshots, the layers of an app's own icon, or the app itself running. To change one, edit its section and run
+
+```sh
+PLAYWRIGHT=<folder with playwright installed> node covers/shoot.mjs <slug>
+```
+
+It writes the WebP files and prints the `banner` for `projects.json`. The top bar hangs over the top of the cover and the icon over the bottom, and the comment in `covers.html` says how much room to leave. Phones go in Apple's own frame.
+
+OpenAir's terminal comes from `cargo run -p openair-tui --example screens` in its repo, with the colours kept. Still Here's popup is the extension in Chromium. SwiftDenon and remoteapps only run on a Mac, so theirs are made from the layers of their icons.
+
 ## What is copied and what isn't
 
 The layout, components, animations and styles are his code, from [his repo](https://github.com/ecnivtwelve/vincelinise.com), moved from Next.js to Vite. It's GPL-3.0, so `.` is too: see [LICENSE](../../LICENSE) and [NOTICE.md](../../NOTICE.md). Once the site is public, its source has to be available under the same licence, because visitors get the code in their browsers.

@@ -1,0 +1,260 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Covers</title>
+<style>
+  /* One cover is 896 x 504, and on a project's page only the middle 384 px show. The top bar hangs over the first 32 of
+     those (a bit more on a phone), and the icon covers the middle of the last 64. So things start at 126, and what
+     matters ends before 380. */
+  body {
+    margin: 0;
+    background: #888;
+  }
+  section {
+    position: relative;
+    width: 896px;
+    height: 504px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  section > * {
+    position: absolute;
+  }
+  .crop {
+    background-repeat: no-repeat;
+  }
+  .window {
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px #0000001f,
+      0 24px 60px #0000004d,
+      0 6px 16px #0000002e;
+  }
+  .paper {
+    border-radius: 4px;
+  }
+
+  /* Apple's own frame of the iPhone 18 Pro, 1350 x 2760 with a screen of 1206 x 2622 in the middle. */
+  .phone {
+    --w: 220px;
+    width: var(--w);
+    aspect-ratio: 1350 / 2760;
+    filter: drop-shadow(0 18px 26px #00000047);
+  }
+  .phone > * {
+    position: absolute;
+  }
+  .phone > .screen {
+    inset: 2.5% 5.333%;
+    border-radius: calc(var(--w) * 0.125);
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+  }
+  .phone > .frame,
+  .phone > .whole {
+    inset: 0;
+    width: 100%;
+  }
+
+  /* A film fills a phone that lies on its side, so it's turned the other way. */
+  .phone > .film::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--w) * 1.9422);
+    aspect-ratio: 2622 / 1206;
+    translate: -50% -50%;
+    rotate: 90deg;
+    background: url(src/moon.webp) center / cover;
+  }
+  .phone > .film {
+    overflow: hidden;
+  }
+
+  #fidget {
+    background: linear-gradient(165deg, #b9ebdf, #27957f);
+  }
+  #chit {
+    background: linear-gradient(165deg, #3f8f5f, #123f27);
+  }
+  #tag-apps {
+    background: linear-gradient(165deg, #ffd9bd, #f07a48);
+  }
+  #remoteapps {
+    background: linear-gradient(165deg, #1a9efa, #0d52db);
+  }
+  #kestrel {
+    background: linear-gradient(165deg, #b4caff, #2c5be3);
+  }
+  #picobot {
+    background: linear-gradient(180deg, #fdfdfd, #e6e6ea);
+  }
+  #cv-studio {
+    background: linear-gradient(165deg, #ffc2d8, #dd3474);
+  }
+  #still-here {
+    background: linear-gradient(165deg, #a9c4ff, #2457d6);
+  }
+  #swiftdenon {
+    background: linear-gradient(165deg, #4d85ff, #2933c7);
+  }
+  #battery-tray {
+    background: linear-gradient(165deg, #a9e3bb, #2f9a5a);
+  }
+  #catalogr {
+    background: linear-gradient(165deg, #cdd7ec, #6476a3);
+  }
+  /* White on white would leave the cover without an edge. */
+  #vitrine {
+    background: linear-gradient(180deg, #fff, #e4e1dc);
+  }
+  #autotype {
+    background: linear-gradient(180deg, #fff, #e6e5e2);
+  }
+  #vitrine > *,
+  #autotype > * {
+    mix-blend-mode: multiply;
+    filter: brightness(1.04);
+  }
+  #openair {
+    background: linear-gradient(165deg, #7cc7d6, #0c6272);
+  }
+  #usb002 {
+    background: #000;
+  }
+  #claudeometer {
+    background: linear-gradient(165deg, #f8cf8f, #cf7d17);
+  }
+  #podesentar {
+    background: linear-gradient(165deg, #f7b08c, #c9481f);
+  }
+
+  /* A picture for the home page, with its own size. */
+  #skill-proxmox {
+    width: 960px;
+    height: 1104px;
+    background: linear-gradient(160deg, #2b2118 0%, #4a2a10 45%, #e57000 130%);
+  }
+  #skill-proxmox .phone > .bar {
+    inset: 2.5% 5.333% auto;
+    width: 89.333%;
+    mix-blend-mode: multiply;
+    border-radius: calc(var(--w) * 0.125) calc(var(--w) * 0.125) 0 0;
+  }
+</style>
+
+<section id="fidget" aria-label="Fidget’s settings with three modes to pick from: Classic, Personified and Virtual">
+  <div class="crop window" style="left: 98px; top: 128px; width: 700px; height: 506px; background: url(src/fidget.webp) 0 0/700px auto"></div>
+</section>
+
+<section id="chit" aria-label="An invoice in Chit, with a preview of the finished PDF next to it">
+  <div class="crop window" style="left: 88px; top: 128px; width: 720px; height: 500px; background: url(src/chit.webp) -409px 0/1150px auto"></div>
+</section>
+
+<section id="tag-apps" aria-label="The icons of Tagfill, Tagsort and Tagedit next to each other">
+  <img src="src/tagfill.webp" style="left: 160px; top: 160px; width: 184px; transform: rotate(-8deg); filter: drop-shadow(0 18px 26px #7a2b0a55)" />
+  <img src="src/tagedit.webp" style="right: 160px; top: 160px; width: 184px; transform: rotate(8deg); filter: drop-shadow(0 18px 26px #7a2b0a55)" />
+  <img src="src/tagsort.webp" style="left: 343px; top: 134px; width: 210px; filter: drop-shadow(0 22px 32px #7a2b0a66)" />
+</section>
+
+<section id="remoteapps" aria-label="A Windows window in front of a Mac one, as on the icon of remoteapps">
+  <img src="src/remoteapps-back.svg" style="left: -52px; top: -94px; width: 1000px; opacity: 0.55; filter: drop-shadow(0 20px 30px #06246e66)" />
+  <div style="left: 176px; top: 222px; width: 592px; height: 300px; background: #1268e3; border-radius: 58px"></div>
+  <img src="src/remoteapps-front.svg" style="left: -52px; top: -94px; width: 1000px; filter: drop-shadow(0 20px 30px #06246e80)" />
+</section>
+
+<section id="kestrel" aria-label="The Kestrel browser with four tabs, open on the Wikipedia page about the common kestrel">
+  <div class="crop window" style="left: 68px; top: 128px; width: 760px; height: 476px; background: url(src/kestrel.webp) 0 0/760px auto"></div>
+</section>
+
+<section id="picobot" aria-label="Three iPhones with Picobot: the list of chats, a chat where a bot asks before it runs a command, and a new bot">
+  <div class="phone" style="--w: 206px; left: 138px; top: 152px"><img class="whole" src="src/picobot-home.webp" /></div>
+  <div class="phone" style="--w: 206px; left: 552px; top: 152px"><img class="whole" src="src/picobot-new.webp" /></div>
+  <div class="phone" style="--w: 224px; left: 336px; top: 124px"><img class="whole" src="src/picobot-chat.webp" /></div>
+  <img src="src/picobot-face-1.svg" style="left: 52px; top: 168px; width: 62px" />
+  <img src="src/picobot-face-2.svg" style="left: 788px; top: 146px; width: 58px" />
+  <img src="src/picobot-face-3.svg" style="left: 74px; top: 330px; width: 52px" />
+  <img src="src/picobot-face-4.svg" style="left: 776px; top: 318px; width: 60px" />
+</section>
+
+<section id="cv-studio" aria-label="Two CVs made with CV Studio, in two of its looks">
+  <div class="crop window paper" style="left: 180px; top: 136px; width: 264px; height: 372px; transform: rotate(-5deg); background: url(src/cv-studio.webp) -25px -126px/600px auto"></div>
+  <div class="crop window paper" style="left: 446px; top: 128px; width: 264px; height: 372px; transform: rotate(4deg); background: url(src/cv-studio.webp) -316px -126px/600px auto"></div>
+</section>
+
+<section id="still-here" aria-label="Still Here’s switches for one website, like tab focus and the mouse leaving the page">
+  <div class="crop window" style="left: 222px; top: 128px; width: 452px; height: 500px; background: url(src/still-here.webp) 0 0/452px auto"></div>
+</section>
+
+<section id="swiftdenon" aria-label="A volume knob with a scale of dots around it, as on the icon of SwiftDenon">
+  <img src="src/swiftdenon-ticks.svg" style="left: 8px; top: 10px; width: 880px; filter: drop-shadow(0 6px 10px #0b1a8044)" />
+  <img src="src/swiftdenon-ticks-dim.svg" style="left: 8px; top: 10px; width: 880px; opacity: 0.35" />
+  <img src="src/swiftdenon-knob.svg" style="left: 8px; top: 10px; width: 880px; filter: drop-shadow(0 20px 34px #0b1a8099)" />
+  <img src="src/swiftdenon-indicator.svg" style="left: 8px; top: 10px; width: 880px" />
+</section>
+
+<section id="battery-tray" aria-label="Three panels of battery-tray, the one in front at 98.49% with 3 hours and 22 minutes left">
+  <div class="crop window" style="border-radius: 9px; left: 36px; top: 168px; width: 300px; height: 177px; background: url(src/battery-tray-out.webp) 0 0/300px auto"></div>
+  <div class="crop window" style="border-radius: 9px; left: 560px; top: 168px; width: 300px; height: 177px; background: url(src/battery-tray-charged.webp) -28px -28.7px/353.6px auto"></div>
+  <div class="crop window" style="border-radius: 11px; left: 260px; top: 134px; width: 376px; height: 222px; background: url(src/battery-tray.webp) -30.8px -34.6px/435.7px auto"></div>
+</section>
+
+<section id="catalogr" aria-label="A case of memory cards, drawn as it is in Catalogr">
+  <div class="crop window" style="left: 124px; top: 128px; width: 648px; height: 500px; background: url(src/catalogr.webp) -212px -42px/1180px auto"></div>
+</section>
+
+<section id="vitrine" aria-label="Three stacks of photos: a cat at dusk, a full moon behind the Sky Tower, and sailing boats">
+  <div class="crop" style="left: -50px; top: 170px; width: 290px; height: 240px; background: url(src/vitrine.webp) -52px -1040px/1180px auto"></div>
+  <div class="crop" style="left: 640px; top: 170px; width: 330px; height: 260px; background: url(src/vitrine.webp) -428px -1020px/1180px auto"></div>
+  <div class="crop" style="left: 228px; top: 118px; width: 440px; height: 330px; background: url(src/vitrine.webp) -66px -356px/1680px auto"></div>
+</section>
+
+<section id="autotype" aria-label="The title of Autotype’s first page: Your document, typed out like a person would">
+  <div class="crop" style="left: 0; top: 140px; width: 896px; height: 250px; background: url(src/autotype.webp) 0 -166px/896px auto"></div>
+</section>
+
+<section id="openair" aria-label="OpenAir in a terminal, playing a song on three receivers in different rooms">
+  <div class="crop window" style="border-radius: 10px; left: 62px; top: 128px; width: 772px; height: 499px; background: url(src/openair.webp) 0 0/772px auto"></div>
+</section>
+
+<section id="usb002" aria-label="The title of the page: USB002, Fred again.. and Thomas Bangalter, Alexandra Palace, London, 27 February 2026">
+  <div class="crop" style="left: 0; top: 102px; width: 896px; height: 300px; background: url(src/usb002.webp) 0 0/896px auto"></div>
+</section>
+
+<section id="claudeometer" aria-label="Claudeometer’s window and its small panel, at 72% of the 5-hour limit and 41% of the 7-day one">
+  <div class="crop window" style="left: 128px; top: 130px; width: 404px; height: 258px; background: url(src/claudeometer.webp) -48px -53px/508px auto"></div>
+  <div class="crop window" style="left: 556px; top: 176px; width: 228px; height: 153px; border-radius: 9px; background: url(src/claudeometer-tray.webp) -53.5px -54px/326.8px auto"></div>
+</section>
+
+<section id="podesentar" aria-label="Three iPhones next to each other, all playing the same film of the moon behind the Sky Tower">
+  <div class="phone" style="--w: 168px; left: 112px; top: 90px; rotate: -90deg">
+    <div class="screen film"></div>
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+  <div class="phone" style="--w: 168px; left: 616px; top: 90px; rotate: -90deg">
+    <div class="screen film"></div>
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+  <div class="phone" style="--w: 210px; left: 343px; top: 31px; rotate: -90deg">
+    <div class="screen film"></div>
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+</section>
+
+<section id="skill-proxmox" aria-label="The websites of Tachyon Studios, Picobot and my photo gallery on three phones">
+  <div class="phone" style="--w: 470px; left: -36px; top: 350px; transform: rotate(-8deg)">
+    <div class="screen" style="background-image: url(src/site-tachyon.webp); background-position: 0 calc(470px * 0.1378); background-color: #faf9f7"></div>
+    <img class="bar" src="src/status-bar.webp" />
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+  <div class="phone" style="--w: 470px; left: 526px; top: 350px; transform: rotate(8deg)">
+    <div class="screen" style="background-image: url(src/site-gallery.webp); background-position: 0 calc(470px * 0.1378); background-color: #faf9f7"></div>
+    <img class="bar" src="src/status-bar.webp" />
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+  <div class="phone" style="--w: 470px; left: 245px; top: 190px">
+    <div class="screen" style="background-image: url(src/site-picobot.webp); background-position: 0 calc(470px * 0.1378); background-color: #fff"></div>
+    <img class="bar" src="src/status-bar.webp" />
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+</section>

@@ -26,6 +26,12 @@ test("cuts a picture to the sizes the page uses", async () => {
   expect(warnings).toEqual([]);
 });
 
+test("a picture without a background keeps its own outline, without the empty edge around it", async () => {
+  const empty = { create: { width: 600, height: 800, channels: 4 as const, background: "#0000" } };
+  const phone = await sharp(empty).composite([{ input: await plain(500, 700), left: 40, top: 50 }]).png().toBuffer();
+  expect((await prepare(phone, wanted, scratch)).picture).toMatchObject({ cut: true, width: 500, height: 700 });
+});
+
 test("draws a small SVG big enough, and says when a photo is too small", async () => {
   expect((await prepare(svg(red), { ...wanted, file: "icon" }, scratch)).picture).toMatchObject({ widths: [128, 256], height: 256 });
   expect((await prepare(svg(red), wanted, scratch)).picture.width).toBe(1400);
