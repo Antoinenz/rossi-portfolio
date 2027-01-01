@@ -90,7 +90,7 @@ The script stops if the contact part of the CV has a different layout, instead o
 
 ## Worth knowing
 
-- **No CSS `filter` on the logos.** `filter: grayscale()` on them crashed the whole page in WebKit (Linux build 2336, tested with Playwright), so each has a grey file of its own in `assets/brand`.
+- **No CSS `filter` on the logos.** Each has a grey file of its own in `assets/brand`, and the two are faded over each other. The filter once looked like it crashed Safari's engine, but that was the test browser on the Pi (see below).
 - **Things that change place are piled up, not swapped.** Skills and photos are all in the page, and the next one fades in over the last one. Nothing goes blank in between and the height never jumps. Words fade out first, because two texts on top of each other look broken.
 - **The route on the map is measured** from where the two pins are, so it meets them at every width.
 - **The footer needs `display: flow-root`.** Without it the big name's negative margin leaks out and the letters float above the edge.
@@ -110,5 +110,7 @@ The script stops if the contact part of the CV has a different layout, instead o
 - 38 tab stops, all with a visible ring and in view.
 
 Not checked on a real iPhone, iPad or Mac.
+
+Running Playwright's WebKit on the Pi: set `WEBKIT_SKIA_ENABLE_CPU_RENDERING=1`. Without it the page dies now and then with "Could not negotiate a suitable buffer format", which is the Pi's video driver and not the site.
 
 Map outlines: Natural Earth, public domain. Icons: Material Symbols (Apache 2.0) and Simple Icons (CC0).

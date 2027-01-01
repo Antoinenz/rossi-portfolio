@@ -259,7 +259,7 @@
     transform 200ms var(--jiggle);
 }
 
-/* Two pictures rather than a grey filter, which crashes WebKit on Linux. */
+/* Two pictures rather than a grey filter, so the browser only has to fade one over the other. */
 .run-logo {
   display: grid;
   flex: none;

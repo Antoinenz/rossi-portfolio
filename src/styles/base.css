@@ -87,8 +87,8 @@ body {
 
 /* The sky stays put while the sheet scrolls over it. It's taller than the window, so a phone's
    sliding address bar never uncovers what's behind.
-   --sky-top fades here and not on html: there, everything on the page inherits it, and WebKit
-   crashed as soon as the top bar tucked in. */
+   --sky-top fades here and not on html, where everything on the page inherits it and would be
+   worked out again on every frame. */
 body::before {
   content: "";
   position: fixed;
