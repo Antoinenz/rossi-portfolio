@@ -1,6 +1,6 @@
 # Mock-up check
 
-The antislop delivery gate for `.`, 1 January 2027. Run again after the polish. Tested in headless Chromium, WebKit and Firefox against the served build.
+The antislop delivery gate for `.`, 1 January 2027. Run again with the project pages and the archive in it. Tested in headless Chromium, WebKit and Firefox against the served build.
 
 Override, asked for by Antoine: copy vincelinise.com. That covers R-30 (clone), the pill buttons, and the photo mosaic.
 
@@ -9,15 +9,15 @@ Override, asked for by Antoine: copy vincelinise.com. That covers R-30 (clone), 
 | Rule | Result |
 |---|---|
 | R-02 em dashes | PASS, none in the rendered text |
-| R-03 mobile | PASS, no sideways scrolling or clipped text from 320 to 2560 wide, sizes listed in [site.md](site.md). Targets are at least 44 px |
-| R-17, R-36 numbers and claims | PASS, the only figure is 18,905 km, worked out from the two coordinates |
+| R-03 mobile | PASS, no sideways scrolling or clipped text from 320 to 1920 wide on the three main pages, and from 320 to 1440 on each project, sizes listed in [site.md](site.md). Targets are at least 44 px |
+| R-17, R-36 numbers and claims | PASS, 18,905 km is worked out from the two coordinates. Figures on the project pages come from each project's README |
 | R-18 testimonials | PASS, there are none |
-| R-23 assets | PASS, every picture, icon and logo already existed. The portrait is Antoine's own photo, with the background removed and the white balance corrected |
-| R-24, R-26 links and controls | PASS, 4 anchors and 15 outside pages all answer, and no control is dead |
-| R-25 contrast | PASS, 151 texts measured. The lowest is 4.46:1 on large text |
-| R-27 states | PASS, nothing is fetched as data. Pictures and the film have a coloured placeholder while they load |
+| R-23 assets | PASS, pictures and icons come from each project's repo or its live site. A project without an icon gets its first letter, one without a picture gets its own colours. The portrait is Antoine's own photo, with the background removed and the white balance corrected |
+| R-24, R-26 links and controls | PASS, three pages in the top bar, 176 own links and 81 outside links all answer, and no control is dead |
+| R-25 contrast | PASS, measured on the home page, list, archive, 404 and six projects. The lowest is 3.35:1, on large sticker text |
+| R-27 states | PASS, every page is ready-made HTML. The project list is fetched only when moving there from another page: the old page stays until it is in, and if it fails the browser loads the page the normal way. Pictures have a coloured placeholder |
 | R-28 FAQ | PASS, there isn't one |
-| R-32 keyboard | PASS, 38 stops with a ring, arrow keys in the skills and photos, esc closes photos |
+| R-32 keyboard | PASS, 39 stops on the home page, 31 on the list, 27 on the archive, all with a ring. Arrow keys in the skills and photos, esc closes photos |
 | R-33 patch scripts | PASS, everything is in the source |
 | R-34 themes | PASS, one theme |
 | R-35 run and clicked | PASS, list below |
@@ -37,7 +37,7 @@ Override, asked for by Antoine: copy vincelinise.com. That covers R-30 (clone), 
 | R-09 badges | PASS, only the years in the education part |
 | R-10, R-13 glass and glow | PASS, none |
 | R-12 shadows | PASS, only on things lying on the sheet or floating over it |
-| R-14 cards | PASS, three projects with different pictures, the rest is not in cards |
+| R-14 cards | PASS, three projects with different pictures on the home page, the list is a timeline of rows |
 | R-19 motion | PASS, each one listed with its reason in [site.md](site.md) |
 | R-22 illustrations | PASS, a map of the two places he has lived |
 
@@ -62,7 +62,9 @@ PASS. ENERGY 2, RHYTHM 3, MOTION 2. Each screen has one focal point, blue is the
 
 ## Clicked
 
-- Nav: name, home, projects, photos and cv each land in the right place, and the right tab lights up
+- Nav: name, home, projects, archive, GitHub and LinkedIn each land in the right place, and the right tab lights up
+- Projects: a card, a row, previous, next and all projects, and back returns to the same place in the list
+- Archive: the old home pages, the small sites, and the pill that leads back
 - Hero: Projects, My CV
 - `cv.pdf` opens from the experience section and the footer, without the phone number in its text
 - Skills: all five by mouse, left arrow wraps around, home key goes to the first

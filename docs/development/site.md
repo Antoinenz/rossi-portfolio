@@ -2,7 +2,10 @@
 
 A copy of the look of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects. It lives in `.`.
 
-![The top of the mock-up](../screenshots/sheet.webp)
+![The home page](../screenshots/sheet.webp)
+![The list of projects](../screenshots/sheet-projects.webp)
+![A project's page](../screenshots/sheet-project.webp)
+![The archive](../screenshots/sheet-archive.webp)
 
 > Reading this as: a personal site for people who just met Antoine, in the style of vincelinise.com, ENERGY 2 / RHYTHM 3 / MOTION 2.
 
@@ -98,16 +101,17 @@ The script stops if the contact part of the CV has a different layout, instead o
 
 ## Checked on 1 January 2027
 
-| Engine | Sizes |
-|---|---|
-| Chromium | 320x568, 360x740, 393x760, 820x1180, 852x393, 1024x1366, 1280x720, 1440x900, 1674x872, 2560x1440 |
-| WebKit (Safari's engine) | 393x760, 820x1180, 1180x820, 1674x872 |
-| Firefox | 1440x900 |
+| Engine | What | Sizes |
+|---|---|---|
+| Chromium | every page | 320, 393, 820 and 1440 wide, the home page, list and archive at 11 widths from 320 to 1920 |
+| WebKit (Safari's engine) | every page | 13 widths for the projects, 393, 820 and 1440 for the archive, 393 and 1674 for the home page |
+| Firefox | home, list, Kestrel, archive | 393, 820 and 1440 for the list and Kestrel, 1280 for the rest |
 
-- No sideways scrolling, no clipped text and no console errors at any of them. Buttons and links outside running text are at least 44 px.
-- Every link, tab, photo and button pressed, by mouse, keyboard and touch. All 15 outside links and the CV answer 200.
-- Normal text is above 4.5:1. The light end of the blue sticker is 4.46:1, on text over 30 px.
-- 38 tab stops, all with a visible ring and in view.
+- No sideways scrolling, no clipped text and no console errors at any of them. Buttons and links outside running text are at least 44 px by touch.
+- Moving between pages, back and forward, the place in the list, pictures, the archive and the way back from an old site were clicked through in all three.
+- All 176 links to our own pages and files and 81 to other sites answer 200.
+- Normal text is above 4.5:1. The light end of the blue sticker is 3.35:1, on large text.
+- Tab stops, all with a ring and in view: 39 on the home page, 31 on the list, 27 on the archive, 24 on Kestrel.
 
 Not checked on a real iPhone, iPad or Mac.
 
