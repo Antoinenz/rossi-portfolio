@@ -19,7 +19,7 @@ function html(shell, page, path, file) {
   const head = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
-    ...(file === "404.html"
+    ...(["404.html", "500.html"].includes(file)
       ? [`<meta name="robots" content="noindex" />`]
       : [
           `<link rel="canonical" href="${site}${path}" />`,
@@ -40,7 +40,9 @@ function html(shell, page, path, file) {
   const list = page.projects.length
     ? `<script type="application/json" id="projects-data">${asJson(page.projects)}</script>`
     : "";
-  return shell
+  // Scripts would draw the page that belongs to the address over it.
+  const start = file === "500.html" ? shell.replace(/<script type="module"[^>]*><\/script>|<link rel="modulepreload"[^>]*>/g, "") : shell;
+  return start
     .replace("<!--head-->", () => head)
     .replace("<!--app-->", () => page.app)
     .replace("<!--data-->", () => list);
@@ -95,6 +97,7 @@ export async function writePages({ build, data, to }) {
   };
   for (const path of paths(projects)) await write(path, path === "/" ? "index.html" : `${path.slice(1)}.html`);
   await write("/404", "404.html");
+  await write("/500", "500.html");
 
   const pages = paths(projects).map((path) => `  <url><loc>${site}${path}</loc></url>\n`);
   await writeFile(

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { Archive } from "./pages/Archive";
 import { Brand } from "./pages/Brand";
+import { Broken } from "./pages/Broken";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Project } from "./pages/Project";
@@ -73,6 +74,7 @@ export function match(path: string, projects: ProjectData[]): Route {
       title: `${project.name} - Portfolio of Antoine Rossi`,
       description: project.line,
     };
+  if (path === "/500") return { ...blank, Page: Broken, found: false, title: "Antoine Rossi - Something broke", description: "The server tripped." };
   return {
     ...blank,
     Page: NotFound,
