@@ -1,6 +1,8 @@
 import { type KeyboardEvent, useRef, useState } from "react";
 import { type Skill, skills } from "../content";
 import { Icon } from "./Icon";
+import { Out } from "./Out";
+import { RiseBox } from "./Rise";
 
 function Side({ skill }: { skill: Skill }) {
   if (skill.side.kind === "sites") {
@@ -8,7 +10,7 @@ function Side({ skill }: { skill: Skill }) {
       <ul className="sites">
         {skill.side.sites.map((site) => (
           <li key={site.href}>
-            <a href={site.href}>{site.name}</a>
+            <Out href={site.href}>{site.name}</Out>
           </li>
         ))}
       </ul>
@@ -40,23 +42,24 @@ export function Skills() {
       <h2 id="skills-title">What I use</h2>
       <div className="skill-row" role="tablist" aria-labelledby="skills-title" onKeyDown={go}>
         {skills.map((one, i) => (
-          <button
-            key={one.id}
-            ref={(element) => {
-              buttons.current[i] = element;
-            }}
-            type="button"
-            role="tab"
-            id={`skill-${one.id}`}
-            aria-selected={i === at}
-            aria-controls={`about-${one.id}`}
-            tabIndex={i === at ? 0 : -1}
-            onClick={() => setAt(i)}
-          >
-            {one.logo ? <img src={one.logo} width={40} height={40} alt="" loading="lazy" /> : one.icon && <Icon name={one.icon} />}
-            <strong>{one.name}</strong>
-            <span>{one.field}</span>
-          </button>
+          <RiseBox key={one.id} order={i} role="presentation">
+            <button
+              ref={(element) => {
+                buttons.current[i] = element;
+              }}
+              type="button"
+              role="tab"
+              id={`skill-${one.id}`}
+              aria-selected={i === at}
+              aria-controls={`about-${one.id}`}
+              tabIndex={i === at ? 0 : -1}
+              onClick={() => setAt(i)}
+            >
+              {one.logo ? <img src={one.logo} width={48} height={48} alt="" loading="lazy" /> : one.icon && <Icon name={one.icon} />}
+              <strong>{one.name}</strong>
+              <span>{one.field}</span>
+            </button>
+          </RiseBox>
         ))}
       </div>
       {/* All of them are on the page, in one pile: the next one covers the last, so nothing ever goes blank. */}
@@ -75,10 +78,10 @@ export function Skills() {
                 <p key={text}>{text}</p>
               ))}
               {one.link && (
-                <a className="button" href={one.link.href}>
+                <Out className="button" href={one.link.href}>
                   <Icon name="open_in_new" />
                   {one.link.label}
-                </a>
+                </Out>
               )}
             </div>
             <Side skill={one} />

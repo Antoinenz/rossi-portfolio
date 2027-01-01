@@ -2,6 +2,7 @@ import { type PointerEvent, useCallback, useEffect, useRef, useState } from "rea
 import logo from "../../assets/brand/podesentar.svg";
 import { links } from "../content";
 import { Icon } from "./Icon";
+import { Out } from "./Out";
 
 const files = import.meta.glob<string>("../../assets/phones/*.webp", { import: "default", eager: true });
 const sources = Object.keys(files)
@@ -160,10 +161,10 @@ export function Podesentar() {
           Podesentar plays the same video on everyone’s phone, in sync. Put a few phones side by side and it’s
           a very small, very silly cinema.
         </p>
-        <a className="button orange" href={links.podesentar}>
+        <Out className="button orange" href={links.podesentar}>
           <Icon name="open_in_new" />
           Open podesentar.com
-        </a>
+        </Out>
       </div>
     </section>
   );

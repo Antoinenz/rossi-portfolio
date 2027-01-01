@@ -46,12 +46,13 @@ export const runs = [
   { name: "Autotype", logo: autotypeLogo, grey: autotypeGrey, href: links.autotype },
 ];
 
-export type Project = {
+export type Card = {
+  /** Its page is /projects/<slug>. */
+  slug: string;
   name: string;
   kind: string;
   title: string;
   made: string;
-  href: string;
   icon?: string;
   picture: string;
   width: number;
@@ -60,13 +61,13 @@ export type Project = {
   show: string;
 };
 
-export const projects: Project[] = [
+export const projects: Card[] = [
   {
+    slug: "kestrel",
     name: "Kestrel",
     kind: "Mac app",
     title: "A light, compact web browser for the Mac",
     made: "Rust, Swift and WebKit",
-    href: `${links.github}/kestrel`,
     icon: kestrelIcon,
     picture: kestrelPicture,
     width: 1200,
@@ -74,11 +75,11 @@ export const projects: Project[] = [
     show: "79% 0%",
   },
   {
+    slug: "catalogr",
     name: "Catalogr",
     kind: "Desktop",
     title: "A library of all your drives and SD cards",
     made: "Rust and GPUI",
-    href: `${links.github}/Catalogr`,
     icon: catalogrIcon,
     picture: catalogrPicture,
     width: 1200,
@@ -86,11 +87,11 @@ export const projects: Project[] = [
     show: "27% 0%",
   },
   {
+    slug: "vitrine",
     name: "Vitrine",
     kind: "Self-hosted",
     title: "A photo gallery you run yourself, like I do",
     made: "SvelteKit",
-    href: `${links.github}/Vitrine`,
     picture: vitrinePicture,
     width: 840,
     height: 510,

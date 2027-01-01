@@ -1,5 +1,6 @@
 import { address, links } from "../content";
 import { Icon } from "./Icon";
+import { Out } from "./Out";
 
 export function Footer() {
   return (
@@ -15,34 +16,34 @@ export function Footer() {
           </a>
         </li>
         <li>
-          <a href={links.cv}>
+          <Out href={links.cv}>
             <Icon name="description" />
             My CV (PDF)
-          </a>
+          </Out>
         </li>
         <li>
-          <a href={links.linkedin}>
+          <Out href={links.linkedin}>
             <Icon name="linkedin" />
             LinkedIn
-          </a>
+          </Out>
         </li>
         <li>
-          <a href={links.github}>
+          <Out href={links.github}>
             <Icon name="github" />
             GitHub
-          </a>
+          </Out>
         </li>
         <li>
-          <a href={links.instagram}>
+          <Out href={links.instagram}>
             <Icon name="instagram" />
             Instagram
-          </a>
+          </Out>
         </li>
       </ul>
       <p className="legal">
         © 2027 Antoine Rossi. Photos by me.
         <br />
-        The look comes from <a href="https://vincelinise.com">vincelinise.com</a>, built again from scratch.
+        The look comes from <Out href="https://vincelinise.com">vincelinise.com</Out>, built again from scratch.
       </p>
       <p className="wordmark" aria-hidden="true">
         Antoine Rossi

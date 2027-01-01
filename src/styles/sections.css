@@ -7,7 +7,7 @@
 .cards > ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 8px;
 }
 
 .cards li {
@@ -20,11 +20,11 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--card);
   color: var(--ink);
   font-weight: 400;
-  box-shadow: 0 4px 10px rgb(24 26 60 / 0.08);
+  box-shadow: var(--near);
   transition:
     transform 200ms var(--jiggle),
     border-color 160ms,
@@ -44,7 +44,7 @@
 }
 
 .card-picture {
-  height: 168px;
+  height: 152px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--sky);
@@ -60,7 +60,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 16px 18px 18px;
+  padding: 16px;
 }
 
 .card-top {
@@ -85,16 +85,17 @@
 }
 
 .card-title {
-  margin-top: 10px;
-  font-size: 18px;
+  margin-top: 8px;
+  font-size: 19px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .card-made {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 8px;
   color: var(--quiet);
   font-size: 15px;
 }
@@ -104,7 +105,7 @@
 .skill-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  gap: 8px;
   margin-top: 32px;
 }
 
@@ -112,12 +113,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 18px 8px 16px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   font-size: 15px;
   line-height: 1.35;
+  box-shadow: var(--near);
   transition:
     transform 200ms var(--jiggle),
     border-color 160ms,
@@ -138,23 +142,30 @@
 .skill-row [aria-selected="true"] {
   border-color: var(--blue);
   background: #eef3fe;
-  box-shadow: inset 0 0 0 1px var(--blue);
+  box-shadow:
+    inset 0 0 0 1px var(--blue),
+    var(--near);
 }
 
 .skill-row img,
 .skill-row .icon,
 .skill-row .icon svg {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
 }
 
 .skill-row .icon {
   color: var(--blue);
 }
 
+/* Icons have air around them that the logos don't. */
+.skill-row .icon svg {
+  scale: 1.22;
+}
+
 .skill-row strong {
   margin-top: 12px;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -166,11 +177,12 @@
 
 .skill-pile {
   display: grid;
-  margin-top: 12px;
+  margin-top: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--card);
+  box-shadow: var(--near);
 }
 
 /* The picture that's leaving stays put until the next one has covered it. Words
@@ -285,7 +297,7 @@
   grid-template-columns: repeat(3, 1fr);
   /* Lower on a tablet, or the boats lose their ends. */
   grid-auto-rows: min(250px, 21vw);
-  gap: 14px;
+  gap: 12px;
 }
 
 .gallery li:first-child {
@@ -298,14 +310,19 @@
   height: 100%;
   padding: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   background: #b9c5da;
+  box-shadow: var(--far);
   cursor: zoom-in;
-  transition: transform 200ms var(--jiggle);
+  transition:
+    transform 200ms var(--jiggle),
+    box-shadow 160ms;
 }
 
 @media (hover: hover) {
   .gallery li button:hover {
+    box-shadow: 0 20px 28px -6px rgb(24 26 60 / 0.2);
     transform: translateY(-4px);
   }
 }
@@ -469,14 +486,16 @@ html:has(.lightbox[open]) {
 }
 
 .about-words h2 {
-  font-size: clamp(28px, 4vw, 34px);
+  font-size: clamp(30px, 4vw, 36px);
   font-weight: 600;
   line-height: 1.25;
 }
 
 .about-words p,
 .homes-words p {
-  margin-top: 18px;
+  margin-top: 20px;
+  color: #44465f;
+  font-size: 18px;
 }
 
 .flip .about-words {
@@ -492,11 +511,11 @@ html:has(.lightbox[open]) {
 }
 
 .polaroid {
-  padding: 14px 14px 18px;
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--card);
-  box-shadow: 0 6px 16px rgb(24 26 60 / 0.12);
+  box-shadow: var(--far);
 }
 
 .polaroid img {
@@ -510,8 +529,8 @@ html:has(.lightbox[open]) {
 .polaroid figcaption {
   margin-top: 12px;
   color: var(--quiet);
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 /* two homes: the map runs to the edges of the sheet */
@@ -531,7 +550,7 @@ html:has(.lightbox[open]) {
 }
 
 .homes-words h2 {
-  font-size: clamp(28px, 4vw, 34px);
+  font-size: clamp(30px, 4vw, 36px);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -677,7 +696,7 @@ html:has(.lightbox[open]) {
   padding: 2px 12px;
   border: 1px solid #a9afc4;
   border-radius: 99px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -692,7 +711,7 @@ html:has(.lightbox[open]) {
 
 .education h3 {
   margin: 8px 0 4px;
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -719,7 +738,9 @@ html:has(.lightbox[open]) {
   width: 56px;
   height: 56px;
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: 12px;
+  box-shadow: var(--near);
 }
 
 .tile img {
@@ -728,6 +749,8 @@ html:has(.lightbox[open]) {
 }
 
 .tile.drawn {
+  border-color: transparent;
+  box-shadow: none;
   background: var(--tint);
   color: var(--blue-text);
   font-size: 25px;
@@ -857,16 +880,50 @@ html:has(.lightbox[open]) {
 
 .soft h3 .icon {
   color: var(--blue);
+  font-size: 19.2px;
 }
 
 .soft p {
   margin-top: 8px;
+  color: #44465f;
+  line-height: 1.625;
+}
+
+/* 404 */
+
+.lost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 88px 96px;
+  text-align: center;
+}
+
+.lost .polaroid {
+  width: min(320px, 82%);
+  rotate: -3deg;
+}
+
+.lost h1 {
+  margin-top: 40px;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.lost > p {
+  max-width: 28em;
+  margin-top: 8px;
+  text-wrap: balance;
 }
 
 /* footer */
 
 .footer {
-  margin-block: 24px 48px;
+  --inset: var(--footer-inset);
+
+  margin-block: 32px 48px;
   padding-bottom: 0;
   /* Not hidden: that can still be scrolled, by a search on the page for one. */
   overflow: clip;
@@ -887,6 +944,7 @@ html:has(.lightbox[open]) {
 
 .footer a {
   color: #fff;
+  font-weight: 500;
 }
 
 @media (hover: hover) {
@@ -919,12 +977,13 @@ html:has(.lightbox[open]) {
 
 .footer-links .icon {
   color: var(--footer-blue);
+  font-size: 19.2px;
 }
 
 .legal {
   margin-top: 32px;
   color: #b9bed3;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .legal a {
@@ -991,13 +1050,16 @@ html:has(.lightbox[open]) {
     grid-template-columns: repeat(6, 1fr);
   }
 
-  .skill-row button {
+  .skill-row > div {
     grid-column: span 2;
-    padding: 14px 6px 12px;
   }
 
-  .skill-row button:nth-child(n + 4) {
+  .skill-row > div:nth-child(n + 4) {
     grid-column: span 3;
+  }
+
+  .skill-row button {
+    padding: 14px 6px 12px;
   }
 
   .skill-row strong {
@@ -1106,6 +1168,13 @@ html:has(.lightbox[open]) {
 
   .podesentar-words {
     order: -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-words p,
+  .homes-words p {
+    font-size: 17px;
   }
 }
 

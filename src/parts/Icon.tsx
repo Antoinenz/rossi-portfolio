@@ -12,7 +12,6 @@ const icons = Object.fromEntries(
 );
 
 export type IconName =
-  | "apps"
   | "arrow_back"
   | "arrow_forward"
   | "bakery_dining"
@@ -25,6 +24,7 @@ export type IconName =
   | "flight"
   | "github"
   | "graphic_eq"
+  | "grid_view"
   | "groups"
   | "headphones"
   | "home"

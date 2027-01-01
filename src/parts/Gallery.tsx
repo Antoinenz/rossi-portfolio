@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import { links, photos } from "../content";
+import { Out } from "./Out";
+import { Rise } from "./Rise";
 import { Viewer, type ViewerHandle } from "./Viewer";
 
 export function Gallery() {
@@ -11,7 +13,7 @@ export function Gallery() {
       </h2>
       <ul>
         {photos.map((one, i) => (
-          <li key={one.large}>
+          <Rise key={one.large} order={i}>
             <button type="button" onClick={() => viewer.current?.open(i)} aria-label={`Open “${one.caption}”`}>
               <img
                 src={one.small}
@@ -23,11 +25,11 @@ export function Gallery() {
                 loading="lazy"
               />
             </button>
-          </li>
+          </Rise>
         ))}
       </ul>
       <p className="after">
-        Plenty more on <a href={links.gallery}>portfolio.rossi.nz</a>.
+        Plenty more on <Out href={links.gallery}>portfolio.rossi.nz</Out>.
       </p>
       <Viewer pictures={photos} label="Photos" handle={viewer} />
     </section>

@@ -2,6 +2,7 @@ import { type CSSProperties, type PointerEvent, useRef } from "react";
 import portrait from "../../assets/pictures/portrait.webp";
 import { links, runs } from "../content";
 import { Icon, type IconName } from "./Icon";
+import { Out } from "./Out";
 
 /** What's on my desk, more or less. Place is in percent of the field, depth is how far it follows the pointer. */
 const things: { icon: IconName; x: number; y: number; size: number; turn: number; depth: number }[] = [
@@ -77,27 +78,27 @@ export function Hero() {
         </span>
       </h1>
       <p className="intro">
-        Kiwi and French, living in Auckland. I build <a href={links.github}>small, fast things</a> you can run
-        on your own machine, and take <a href={links.gallery}>photos</a> of the city, the sea and a cat.
+        Kiwi and French, living in Auckland. I build <a href="/projects">small, fast things</a> you can run
+        on your own machine, and take <Out href={links.gallery}>photos</Out> of the city, the sea and a cat.
       </p>
       <ul className="buttons">
         <li>
-          <a className="button" href="#projects">
-            <Icon name="apps" />
+          <a className="button" href="/projects">
+            <Icon name="grid_view" />
             Projects
           </a>
         </li>
         <li>
-          <a className="button main" href="#cv">
+          <Out className="button main" href={links.cv}>
             <Icon name="description" />
             My CV
-          </a>
+          </Out>
         </li>
         <li>
-          <a className="button" href={links.linkedin}>
+          <Out className="button" href={links.linkedin}>
             <Icon name="linkedin" />
             LinkedIn
-          </a>
+          </Out>
         </li>
       </ul>
       <div className="runs">
@@ -105,13 +106,13 @@ export function Hero() {
         <ul>
           {runs.map((site) => (
             <li key={site.name}>
-              <a href={site.href}>
+              <Out href={site.href}>
                 <span className="run-logo">
                   <img src={site.grey} width={28} height={28} alt="" />
                   <img src={site.logo} width={28} height={28} alt="" />
                 </span>
                 {site.name}
-              </a>
+              </Out>
             </li>
           ))}
         </ul>

@@ -3,11 +3,12 @@ import avatar from "../../assets/pictures/avatar.webp";
 import { links } from "../content";
 import { useHere } from "../router";
 import { Icon, type IconName } from "./Icon";
+import { Out } from "./Out";
 
 /** Only pages that exist. */
 const pages: { path: string; label: string; icon: IconName }[] = [
   { path: "/", label: "Home", icon: "home" },
-  { path: "/projects", label: "Projects", icon: "apps" },
+  { path: "/projects", label: "Projects", icon: "grid_view" },
 ];
 
 function useScrolled() {
@@ -56,14 +57,14 @@ export function Nav() {
       </nav>
       <ul className="nav-out">
         <li>
-          <a href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub, in a new tab">
+          <Out href={links.github} aria-label="GitHub">
             <Icon name="github" />
-          </a>
+          </Out>
         </li>
         <li>
-          <a href={links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn, in a new tab">
+          <Out href={links.linkedin} aria-label="LinkedIn">
             <Icon name="linkedin" />
-          </a>
+          </Out>
         </li>
       </ul>
     </header>

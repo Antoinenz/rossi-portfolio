@@ -1,30 +1,33 @@
-import { links, projects } from "../content";
+import { projects } from "../content";
 import { Icon } from "./Icon";
+import { Rise } from "./Rise";
+
+/** A laptop shows only the top of them, and that has to be there to tell you there's more. */
+const atOnce = { once: true, amount: 0 };
 
 export function Cards() {
   return (
-    <section className="cards" id="projects" aria-labelledby="projects-title">
+    <section className="cards" aria-labelledby="projects-title">
       <h2 className="hidden" id="projects-title">
         Projects
       </h2>
       <ul>
-        {projects.map((project) => (
-          <li key={project.name}>
-            <a className="card" href={project.href}>
+        {projects.map((project, i) => (
+          <Rise key={project.slug} order={i} viewport={atOnce}>
+            <a className="card" href={`/projects/${project.slug}`}>
               <span className="card-picture">
                 <img
                   src={project.picture}
                   width={project.width}
                   height={project.height}
                   alt=""
-                  loading="lazy"
                   style={{ objectPosition: project.show }}
                 />
               </span>
               <span className="card-words">
                 <span className="card-top">
                   {project.icon ? (
-                    <img src={project.icon} width={20} height={20} alt="" loading="lazy" />
+                    <img src={project.icon} width={20} height={20} alt="" />
                   ) : (
                     <Icon name="photo_camera" />
                   )}
@@ -35,11 +38,11 @@ export function Cards() {
                 <span className="card-made">{project.made}</span>
               </span>
             </a>
-          </li>
+          </Rise>
         ))}
       </ul>
       <p className="after">
-        The rest of them are <a href={`${links.github}?tab=repositories`}>on my GitHub</a>.
+        The rest are on <a href="/projects">the projects page</a>.
       </p>
     </section>
   );
