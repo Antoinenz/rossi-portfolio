@@ -115,6 +115,13 @@
   font-size: 15px;
 }
 
+/* The top bar sits lower on the sheet here. */
+@media (max-width: 1000px) {
+  .archive {
+    padding-top: 80px;
+  }
+}
+
 @media (max-width: 620px) {
   .homepages {
     grid-template-columns: 1fr;
