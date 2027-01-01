@@ -59,6 +59,7 @@ export default function Footer({ backgroundColor = "var(--background)" }: Footer
           >
             free licence
           </a>
+          .
         </p>
         <button
           type="button"

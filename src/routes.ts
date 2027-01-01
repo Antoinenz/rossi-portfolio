@@ -17,7 +17,7 @@ export type Route = {
 };
 
 export const home = {
-  title: "Antoine Rossi, photographer and full-stack dev in Auckland",
+  title: "Antoine Rossi - Portfolio",
   description:
     "Antoine Rossi builds small, fast apps you can run on your own machine, and takes photos in Auckland, New Zealand.",
 };
@@ -44,14 +44,14 @@ export function match(path: string, projects: ProjectData[]): Route {
       ...blank,
       Page: Projects,
       needsProjects: true,
-      title: "Projects · Antoine Rossi",
+      title: "Antoine Rossi - Projects",
       description: "Every app, website and tool I've made and still like, newest first.",
     };
   if (path === "/archive")
     return {
       ...blank,
       Page: Archive,
-      title: "Archive · Antoine Rossi",
+      title: "Antoine Rossi - Archive",
       description: "Older versions of rossi.nz from 2020 on, and the small web pages I made while learning.",
     };
   const project = projects.find(({ slug }) => path === `/projects/${slug}`);
@@ -61,14 +61,14 @@ export function match(path: string, projects: ProjectData[]): Route {
       slug: project.slug,
       found: true,
       needsProjects: true,
-      title: `${project.name} · Antoine Rossi`,
+      title: `${project.name} - Portfolio of Antoine Rossi`,
       description: project.line,
     };
   return {
     ...blank,
     Page: NotFound,
     found: false,
-    title: "Nothing here · Antoine Rossi",
+    title: "Antoine Rossi - Nothing here",
     description: "This page doesn't exist.",
   };
 }

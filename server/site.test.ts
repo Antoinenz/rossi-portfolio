@@ -125,7 +125,7 @@ test("starts with the projects from the repo", async () => {
     page: "https://rossi.nz/projects/fidget",
     ...projects.find(({ slug }) => slug === "fidget"),
   });
-  expect((await visit("/projects/fidget")).text).toContain("<title>Fidget · Antoine Rossi</title>");
+  expect((await visit("/projects/fidget")).text).toContain("<title>Fidget - Portfolio of Antoine Rossi</title>");
 });
 
 test("adds a project", async () => {

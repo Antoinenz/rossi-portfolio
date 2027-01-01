@@ -17,7 +17,9 @@ const LightGalleryWrapper = ({ children, className }: { children: ReactNode; cla
       speed={500}
       plugins={[lgThumbnail, lgZoom]}
       onBeforeOpen={() => {
-        opener.current = document.activeElement;
+        // Only for the keyboard: after a click, the browser would draw a focus ring on the photo.
+        const from = document.activeElement;
+        opener.current = from?.matches(":focus-visible") ? from : null;
       }}
       onAfterClose={() => {
         if (opener.current instanceof HTMLElement) opener.current.focus({ preventScroll: true });
