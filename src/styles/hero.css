@@ -410,16 +410,13 @@
 
 /* The smallest phones, or a big one with the text turned up. */
 @media (max-width: 374px) {
-  .nav nav a {
-    padding: 0 10px;
-    font-size: 15px;
+  /* Both are in the footer as well. */
+  .nav .nav-out {
+    display: none;
   }
 
-  .nav-out a {
-    width: 36px;
-  }
-
-  .hero .button {
-    padding-inline: 14px;
+  /* The top bar has it too, and without it the other two fit on one line. */
+  .hero .buttons li:first-child {
+    display: none;
   }
 }
