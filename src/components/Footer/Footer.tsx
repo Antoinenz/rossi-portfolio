@@ -60,6 +60,12 @@ export default function Footer({ backgroundColor = "var(--background)" }: Footer
             free licence
           </a>
           .
+          <br />
+          My icon and colours are on the{" "}
+          <a href="/brand" className="link-hidden-stale text-white">
+            brand page
+          </a>
+          .
         </p>
         <button
           type="button"

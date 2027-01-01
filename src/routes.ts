@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { Archive } from "./pages/Archive";
+import { Brand } from "./pages/Brand";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Project } from "./pages/Project";
@@ -28,14 +29,15 @@ export const paths = (projects: ProjectData[]) => [
   "/",
   "/projects",
   "/archive",
+  "/brand",
   ...projects.map((project) => `/projects/${project.slug}`),
 ];
 
 /**
  * Cheap enough to ask about any link: it doesn't look at whether the project exists.
- * What's under /archive/ are whole sites of their own, so those load like any other site.
+ * What's under /archive/ are whole sites of their own, so those load like any other site. Under /brand/ are files.
  */
-export const isPage = (path: string) => path === "/" || path === "/archive" || /^\/projects(\/[a-z0-9-]+)?$/.test(path);
+export const isPage = (path: string) => ["/", "/archive", "/brand"].includes(path) || /^\/projects(\/[a-z0-9-]+)?$/.test(path);
 
 export function match(path: string, projects: ProjectData[]): Route {
   if (path === "/") return { ...blank, ...home, Page: Home };
@@ -53,6 +55,13 @@ export function match(path: string, projects: ProjectData[]): Route {
       Page: Archive,
       title: "Antoine Rossi - Archive",
       description: "Older versions of rossi.nz from 2020 on, and the small web pages I made while learning.",
+    };
+  if (path === "/brand")
+    return {
+      ...blank,
+      Page: Brand,
+      title: "Antoine Rossi - Brand",
+      description: "The icon, name, colours and fonts of rossi.nz, with files to download.",
     };
   const project = projects.find(({ slug }) => path === `/projects/${slug}`);
   if (project)
