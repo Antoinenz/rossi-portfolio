@@ -1,6 +1,6 @@
 # Mock-up, "the sheet"
 
-A copy of the look of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects. It lives in `.`.
+A clone of [vincelinise.com](https://vincelinise.com), asked for by Antoine, with his own words, photos and projects, and a dark theme. It lives in `.`.
 
 ![The home page](../screenshots/sheet.webp)
 ![The list of projects](../screenshots/sheet-projects.webp)
@@ -24,7 +24,7 @@ systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
 | Address | What | Where |
 |---|---|---|
 | `/` | Home | `src/pages/Home.tsx` |
-| `/projects` | Timeline of every project | `src/pages/Projects.tsx` |
+| `/projects` | Every project, newest first | `src/pages/Projects.tsx` |
 | `/projects/<slug>` | One project | `src/pages/Project.tsx` |
 | `/archive` | Old versions of the site and small old pages | `src/pages/Archive.tsx` |
 | `/archive/<name>/` | The old sites themselves, plain files | [`archive/`](../../archive/README.md) |
@@ -32,7 +32,11 @@ systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
 
 `src/routes.ts` has the titles and descriptions. `scripts/pages.mjs` writes one finished HTML file per page. In the browser, `src/router.tsx` swaps the page on a click so the top bar stays where it is. Every link is a plain link, so it all works without that too.
 
+The finished site is served by a small Node program that also lets agents change the projects, see [Projects over MCP](projects-mcp.md).
+
 ### Add a project
+
+On the real site an agent does it [over MCP](projects-mcp.md). In the repo:
 
 1. Get its pictures ready: `node scripts/project-picture.mjs` prints how. They go to `projects/media/<slug>/`.
 2. Add it to `projects/projects.json`. The fields are described in `src/projects.ts`.
@@ -41,33 +45,29 @@ systemd-run --user --unit=rossi-mockup-2 --working-directory="$PWD" \
 
 ## What is copied and what isn't
 
-The [comparison](compared.md) lists every part. The layout, proportions and the order of the sections follow his site. The code is written from scratch: [his repo](https://github.com/ecnivtwelve/vincelinise.com) is GPL-3.0 and its content is all rights reserved, so nothing from it is in here. The footer credits him.
+The layout, components, animations and styles are his code, from [his repo](https://github.com/ecnivtwelve/vincelinise.com), moved from Next.js to Vite. It's GPL-3.0, so `.` is too: see [LICENSE](../../LICENSE) and [NOTICE.md](../../NOTICE.md). Once the site is public, its source has to be available under the same licence, because visitors get the code in their browsers.
 
-Antoine is happy with how close it is. Copying his code would be allowed too, but then this whole site has to be GPL-3.0 and its source offered to anyone who asks.
+His photos, texts, map, logos and the drawing of his name are all rights reserved and aren't in here. The [comparison](compared.md) lists what differs and why.
 
 ## Reasons
 
 | Choice | Why |
 |---|---|
-| White sheet on a blue sky | The idea being copied. The blues are the ones in Antoine's CV, so the site and the CV match |
-| IBM Plex Sans | Light weights look good large, and it reads well small. Same as the original |
-| Sentient italic, only in stickers, map labels and the footer name | It is the handwriting of the page. Used everywhere it would stop meaning anything |
-| Cards, photos and polaroids hang over the edge of the sheet | It makes the page feel put together by hand |
-| Pill buttons and nav | From the original. Cards, photos and the skill panel use 10 to 14 px corners instead |
-| Orange only in the podesentar part | It is podesentar's own colour |
-| The film on three phones | It shows what podesentar does instead of describing it |
-| Map with two pins | Auckland and France explain most of the rest of the page |
-| Projects as a timeline | Asked for. The dates say how much he makes, and the line gives the page one thing to follow |
+| White sheet on a blue sky | The idea being copied. The colours are his |
+| IBM Plex Sans, and Sentient italic only in the stickers and the footer name | The same as the original. Sentient is the handwriting of the page, and used everywhere it would stop meaning anything |
+| Dark theme | Asked for. It follows the system, and the button in the footer changes it. The night sky is the same gradient in the blue of the stickers |
+| Orange only in the Podesentar part | It is Podesentar's own colour |
+| Map with two pins | Auckland and France explain most of the rest of the page. The line starts in Auckland, where he lives |
 | Archive in the top bar | The old sites are part of the story, and it's the only way to them |
-| Icons behind the portrait | Things he actually uses or photographs: camera, sd card, servers, cat, boats, croissant |
-| No smooth-scroll library | The browser's own scrolling is fine, and it keeps working with every input device |
+| Icons behind the portrait | Things he does: photos, video, code, design, sound, food |
+
+Each project page takes its colours from the project's `accent`, in both themes.
 
 ## Motion
 
-- The hero springs in once, in CSS, so it doesn't wait for JavaScript.
-- Polaroids slide in with the scroll, stickers land once, the route draws itself, the pins ring three times.
-- The film plays once (3.2 seconds), ends on the moon beside the tower and has a pause button. Nothing else runs for longer than that. The original's icons drift forever, these follow the mouse instead.
-- With reduced motion on, only fades are left and the film waits for the button. Without JavaScript the whole page is still there.
+All of it comes from the original: things spring in once when they come into view, polaroids turn a little with the scroll, the route draws itself, the top bar narrows once the page moves, and [Lenis](https://lenis.dev) smooths the scrolling.
+
+The icons behind the portrait and the pins on the map keep moving, as on his site. With reduced motion on they stand still, nothing slides and scrolling is the browser's own. Without JavaScript the whole page is still there.
 
 ## Words
 
@@ -93,28 +93,14 @@ The script stops if the contact part of the CV has a different layout, instead o
 
 ## Worth knowing
 
-- **No CSS `filter` on the logos.** Each has a grey file of its own in `assets/brand`, and the two are faded over each other. The filter once looked like it crashed Safari's engine, but that was the test browser on the Pi (see below).
-- **Things that change place are piled up, not swapped.** Skills and photos are all in the page, and the next one fades in over the last one. Nothing goes blank in between and the height never jumps. Words fade out first, because two texts on top of each other look broken.
-- **The route on the map is measured** from where the two pins are, so it meets them at every width.
-- **The footer needs `display: flow-root`.** Without it the big name's negative margin leaks out and the letters float above the edge.
-- **Hover styles are inside `@media (hover: hover)`,** otherwise they stick after a tap on a phone.
+- **Colours** are variables with `light-dark()` in `src/globals.css`, and `color-scheme` picks the side. `index.html` sets `data-theme` before the first paint, so the wrong theme never flashes.
+- **The colour of the browser's own bar** (`theme-color`) is read from the sky that's really on the page, in `src/router.tsx`.
+- **`src/components/Image.tsx`** does what `next/image` does for him: sizes, a placeholder, and no jump when the picture arrives.
+- **Tap areas** are made bigger with `after:` on small links, so nothing looks different.
+- **The photo viewer** is lightGallery, in the page from the start. Without JavaScript a photo opens as a file.
 
-## Checked on 1 January 2027
-
-| Engine | What | Sizes |
-|---|---|---|
-| Chromium | every page | 320, 393, 820 and 1440 wide, the home page, list and archive at 11 widths from 320 to 1920 |
-| WebKit (Safari's engine) | every page | 13 widths for the projects, 393, 820 and 1440 for the archive, 393 and 1674 for the home page |
-| Firefox | home, list, Kestrel, archive | 393, 820 and 1440 for the list and Kestrel, 1280 for the rest |
-
-- No sideways scrolling, no clipped text and no console errors at any of them. Buttons and links outside running text are at least 44 px by touch.
-- Moving between pages, back and forward, the place in the list, pictures, the archive and the way back from an old site were clicked through in all three.
-- All 176 links to our own pages and files and 81 to other sites answer 200.
-- Normal text is above 4.5:1. The light end of the blue sticker is 3.35:1, on large text.
-- Tab stops, all with a ring and in view: 39 on the home page, 31 on the list, 27 on the archive, 24 on Kestrel.
-
-Not checked on a real iPhone, iPad or Mac.
+What was tested is in the [check](check.md).
 
 Running Playwright's WebKit on the Pi: set `WEBKIT_SKIA_ENABLE_CPU_RENDERING=1`. Without it the page dies now and then with "Could not negotiate a suitable buffer format", which is the Pi's video driver and not the site.
 
-Map outlines: Natural Earth, public domain. Icons: Material Symbols (Apache 2.0) and Simple Icons (CC0).
+Where the map, icons and logos come from is in [NOTICE.md](../../NOTICE.md).

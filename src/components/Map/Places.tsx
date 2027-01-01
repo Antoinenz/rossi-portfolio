@@ -58,10 +58,7 @@ const Places = () => {
             strokeOpacity={0.2}
             strokeWidth={8}
             rx={10}
-            animate={{
-              scale: [0, 1.5],
-              opacity: [1, 1, 0],
-            }}
+            animate={still ? undefined : { scale: [0, 1.5], opacity: [1, 1, 0] }}
             transition={{ duration: 2, ease: "easeInOut", times: [0, 0.7, 1], repeat: Infinity }}
           />
           <motion.rect
