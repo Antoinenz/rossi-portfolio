@@ -18,6 +18,8 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".mp4": "video/mp4",
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
@@ -98,14 +100,27 @@ const api = async (request, response, path) => {
   return json(response, 404, { error: "no such thing" });
 };
 
-const file = async (request, response, path) => {
-  const wanted = normalize(join(root, path === "/" ? "index.html" : path));
+const find = async (path) => {
+  const wanted = normalize(join(root, path));
   const info = wanted.startsWith(root + sep) ? await stat(wanted).catch(() => null) : null;
-  if (!info?.isFile() || !types[extname(wanted)]) {
+  return info?.isFile() && types[extname(wanted)] ? { wanted, info } : null;
+};
+
+const file = async (request, response, path) => {
+  // /projects is projects.html, and has one address only.
+  if (path.length > 1 && path.endsWith("/")) {
+    response.writeHead(308, { location: encodeURI(path.replace(/\/+$/, "").replace(/^\/+/, "/") || "/") });
+    return response.end();
+  }
+  const page = path === "/" ? "/index" : path;
+  const found = (await find(path)) ?? (await find(`${page}.html`));
+  const lost = found ? null : await find("/404.html");
+  if (!found && !lost) {
     response.writeHead(404, { "content-type": "text/plain" });
     return response.end("not found");
   }
-  response.writeHead(200, {
+  const { wanted, info } = found ?? lost;
+  response.writeHead(found ? 200 : 404, {
     "content-type": types[extname(wanted)],
     "content-length": info.size,
     "cache-control": path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
