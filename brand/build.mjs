@@ -146,3 +146,13 @@ for (const width of [192, 512]) {
   await png(icon, width).toFile(`${files}icon-${width}.png`);
   await png(tile, width).flatten().toFile(`${files}icon-square-${width}.png`);
 }
+const sized = (file, purpose) =>
+  [192, 512].map((width) => ({ src: `/brand/${file}-${width}.png`, sizes: `${width}x${width}`, type: "image/png", purpose }));
+const manifest = {
+  name: "Antoine Rossi",
+  start_url: "/",
+  display: "browser",
+  background_color: "#E1E7F0",
+  icons: [...sized("icon", "any"), ...sized("icon-square", "maskable")],
+};
+await writeFile(`${site}site.webmanifest`, `${JSON.stringify(manifest, null, 2)}\n`);

@@ -117,6 +117,19 @@ python3 -m venv /tmp/cv && /tmp/cv/bin/pip install pikepdf
 
 The script stops if the contact part of the CV has a different layout, instead of guessing. Open the result before publishing it.
 
+## Search and shared links
+
+`scripts/pages.mjs` adds these to every page, so a project added over MCP gets them too:
+
+- Title, description and canonical address
+- A picture for shared links: `public/share.jpg`, or the project's banner as a 1200 by 630 JPEG, because not every chat app reads WebP. `brand/share.mjs` draws the first one
+- Facts for search engines, from `src/search.ts`: who the site is about, and what each project is. They only say what the page itself says
+- `sitemap.xml` and `robots.txt`. The old sites in the archive ask not to be indexed, and the 404 page too
+
+## Old addresses
+
+The old site was at `rossi.nz/mine/`. Its small pages move to the archive, see `before` in `server/public.ts`. `/mine` itself is the home page and doesn't move: `/` used to send people there for good, and a browser that remembers that would otherwise go back and forth forever. `src/main.tsx` then puts `/` in the address bar.
+
 ## Worth knowing
 
 - **Colours** are variables with `light-dark()` in `src/globals.css`, and `color-scheme` picks the side. `index.html` sets `data-theme` before the first paint, so the wrong theme never flashes.

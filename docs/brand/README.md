@@ -38,6 +38,8 @@ In [`public/brand`](../../public/brand), all with an SVG and a PNG:
 | `name-ink`, `name-white` | The name, for big sizes |
 | `icon-192`, `icon-512`, `icon-square-192`, `icon-square-512` | Only PNG, for places that ask for a size |
 
+`share.jpg`, for links that get shared, is drawn from `brand/share.html` with `node brand/share.mjs`.
+
 `favicon.svg`, `favicon.ico` (16, 32 and 48) and `apple-touch-icon.png` are one folder up, where browsers look for them.
 
 All of them are drawn by one script. Change the shape there, never in a file:
