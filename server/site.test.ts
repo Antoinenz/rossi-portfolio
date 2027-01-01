@@ -143,6 +143,9 @@ test("adds a project", async () => {
   const list: Project[] = JSON.parse((await visit("/projects.json")).text);
   // First of its month, and with the colour tidied up.
   expect(list[0]).toMatchObject({ slug: "kettle-timer", accent: "#0c7460" });
+  // Search engines hear about it, and a shared link gets the site's own picture until it has a banner.
+  expect((await visit("/sitemap.xml")).text).toContain("<loc>https://rossi.nz/projects/kettle-timer</loc>");
+  expect(page.text).toContain('property="og:image" content="https://rossi.nz/share.jpg"');
 });
 
 test("warns about a link that strangers can't open, and adds the project anyway", async () => {
@@ -214,6 +217,8 @@ test("adds pictures from an upload, from a link and from GitHub", async () => {
   expect(page).toContain("/media/kettle-timer/main-900.webp");
   expect(page).toContain("Hot.");
   expect((await sharp(await bytes("/media/kettle-timer/main-900.webp")).metadata()).width).toBe(900);
+  expect(page).toContain('property="og:image" content="https://rossi.nz/media/kettle-timer/share.jpg"');
+  expect(await sharp(await bytes("/media/kettle-timer/share.jpg")).metadata()).toMatchObject({ format: "jpeg", width: 1200, height: 630 });
 });
 
 test("replaces a picture, and undo brings the old one back to the byte", async () => {

@@ -1,13 +1,16 @@
 // Writes one finished HTML file per page, so every page reads and looks right
 // before any JavaScript runs, and copies the projects' data and pictures and the old sites next to them.
 // Usage: node scripts/pages.mjs <folder with dist and dist-ssr> <folder with projects.json and media>
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import sharp from "sharp";
 
 const site = "https://rossi.nz";
 const archive = fileURLToPath(new URL("../archive", import.meta.url));
 
+/** Safe to put in a script tag. */
+const asJson = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
 function html(shell, page, path, file) {
@@ -25,15 +28,45 @@ function html(shell, page, path, file) {
           `<meta property="og:title" content="${title}" />`,
           `<meta property="og:description" content="${description}" />`,
           `<meta property="og:url" content="${site}${path}" />`,
+          `<meta property="og:locale" content="en_NZ" />`,
+          `<meta property="og:image" content="${site}${page.share}" />`,
+          `<meta property="og:image:width" content="1200" />`,
+          `<meta property="og:image:height" content="630" />`,
+          `<meta property="og:image:alt" content="${escape(page.shareAlt)}" />`,
+          `<meta name="twitter:card" content="summary_large_image" />`,
+          ...(page.facts ? [`<script type="application/ld+json">${asJson(page.facts)}</script>`] : []),
         ]),
   ].join("\n    ");
   const list = page.projects.length
-    ? `<script type="application/json" id="projects-data">${JSON.stringify(page.projects).replace(/</g, "\\u003c")}</script>`
+    ? `<script type="application/json" id="projects-data">${asJson(page.projects)}</script>`
     : "";
   return shell
     .replace("<!--head-->", () => head)
     .replace("<!--app-->", () => page.app)
     .replace("<!--data-->", () => list);
+}
+
+/** The ones of the last time, because the server writes all pages again after every change. */
+let shared = new Map();
+
+/** A project's banner for links that get shared, cropped as on the site. Not every app that shows them reads WebP. */
+async function sharePicture({ slug, banner }, media) {
+  const { file, width, height, show = "50% 0%" } = banner;
+  const source = join(media, slug, `${file}-${width}.webp`);
+  const { mtimeMs, size } = await stat(source);
+  const key = [slug, file, width, show, mtimeMs, size].join(" ");
+  const made = shared.get(key);
+  if (made) return [key, made];
+
+  const scale = Math.max(1200 / width, 630 / height);
+  const whole = { width: Math.max(1200, Math.round(width * scale)), height: Math.max(630, Math.round(height * scale)) };
+  const [x, y] = show.split(" ").map((part) => parseFloat(part) / 100);
+  const picture = await sharp(source)
+    .resize({ ...whole, fit: "fill" })
+    .extract({ left: Math.round((whole.width - 1200) * x), top: Math.round((whole.height - 630) * y), width: 1200, height: 630 })
+    .jpeg({ quality: 82 })
+    .toBuffer();
+  return [key, picture];
 }
 
 /**
@@ -63,8 +96,23 @@ export async function writePages({ build, data, to }) {
   for (const path of paths(projects)) await write(path, path === "/" ? "index.html" : `${path.slice(1)}.html`);
   await write("/404", "404.html");
 
+  const pages = paths(projects).map((path) => `  <url><loc>${site}${path}</loc></url>\n`);
+  await writeFile(
+    join(to, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.join("")}</urlset>\n`,
+  );
+  await writeFile(join(to, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+
   await cp(join(data, "projects.json"), join(to, "projects.json"));
   await cp(join(data, "media"), join(to, "media"), { recursive: true });
+  const pictures = new Map();
+  for (const project of projects) {
+    if (!project.banner) continue;
+    const [key, picture] = await sharePicture(project, join(data, "media"));
+    pictures.set(key, picture);
+    await writeFile(join(to, "media", project.slug, "share.jpg"), picture);
+  }
+  shared = pictures;
   await cp(archive, join(to, "archive"), { recursive: true, filter: (path) => !path.endsWith(".md") });
   return written;
 }

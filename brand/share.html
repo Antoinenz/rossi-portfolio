@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- The picture that shows up when somebody shares a link. brand/share.mjs turns it into public/share.jpg. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Plex;
+    font-weight: 100 700;
+    src: url("../assets/fonts/plex-sans.woff2");
+  }
+  @font-face {
+    font-family: Sentient;
+    src: url("../assets/fonts/sentient-medium-italic.woff2");
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    position: relative;
+    font-family: Plex;
+    color: #26214d;
+    background: linear-gradient(180deg, #91b3e9, #cfdaee 60%, #e1e7f0);
+  }
+  .sheet {
+    position: absolute;
+    inset: 64px 64px -60px;
+    border-radius: 44px;
+    background: #f9fbff;
+  }
+  /* The same crop and circle as on the home page, 1.75 times as big. */
+  .portrait {
+    position: absolute;
+    left: 118px;
+    top: 24px;
+    width: 378px;
+    height: 532px;
+    border-radius: 189px;
+    overflow: hidden;
+  }
+  .portrait i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 378px;
+    height: 378px;
+    border-radius: 50%;
+    background:
+      radial-gradient(54.81% 54.81% at 50.19% 76.11%, #003ea1 47.12%, #0054db00 100%),
+      radial-gradient(65.04% 65.04% at 50.19% 76.11%, #5d9bff 58.17%, #5d9bff00 100%), #0054db4d;
+  }
+  .portrait img {
+    position: absolute;
+    top: 35px;
+    left: -113px;
+    width: 619px;
+  }
+  h1 {
+    position: absolute;
+    left: 556px;
+    top: 178px;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 80px;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .small {
+    font-size: 38px;
+  }
+  b {
+    display: inline-block;
+    font: 500 1em/1 Sentient;
+    font-style: italic;
+    letter-spacing: -0.04em;
+    color: #fff;
+    background: linear-gradient(92deg, #0054db 49.91%, #5d9bff 99.93%);
+    border-radius: 12px;
+    padding: 0.12em 0.25em 0.14em;
+    transform: rotate(-1deg) translateY(-3px);
+  }
+  b.name {
+    font-size: 78px;
+  }
+  b.light {
+    color: #0054db;
+    background: #0054db29;
+  }
+  p {
+    position: absolute;
+    left: 556px;
+    bottom: 92px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 32px;
+    font-weight: 600;
+  }
+</style>
+<div class="sheet"></div>
+<div class="portrait"><i></i><img src="../assets/pictures/portrait.webp" /></div>
+<h1>Yo, it’s<br /><b class="name">Antoine Rossi</b><br /><span class="small"><b class="light">photographer</b> &amp; full-stack dev</span></h1>
+<p><img src="../public/brand/icon.svg" width="52" height="52" />rossi.nz</p>
