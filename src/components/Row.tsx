@@ -29,7 +29,7 @@ export default function Row({
         <div className="flex flex-col gap-2 flex-1 min-w-0 py-1">
           <div className="flex gap-2 items-center w-full">
             {icon}
-            <p className="font-semibold flex-1 truncate text-sm md:text-base">{name}</p>
+            <p className="font-semibold flex-1 md:truncate text-sm md:text-base">{name}</p>
             {date && <p className="font-regular opacity-65 truncate max-w-[50%] text-sm md:text-base">{date}</p>}
           </div>
           {title && <h2 className="font-semibold text-md md:text-xl tracking-tight leading-tight">{title}</h2>}

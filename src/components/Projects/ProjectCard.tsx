@@ -31,7 +31,7 @@ const ProjectCard = ({
         <div className="flex gap-2 items-center w-full">
           <Image src={icon} alt="" width={20} height={20} className="w-[20px] h-[20px]" />
           <p className="font-semibold tracking-[-0.015em] flex-1 truncate text-sm md:text-base">{name}</p>
-          <p className="font-regular opacity-65 truncate max-w-[50%] text-sm md:text-base">{type}</p>
+          <p className="font-regular opacity-65 truncate max-[359px]:hidden max-w-[50%] text-sm md:text-base">{type}</p>
         </div>
         <h2 className="font-semibold text-lg tracking-[-0.015em] md:text-[1.2rem] md:leading-[1.5rem]">{title}</h2>
         <p className="font-regular opacity-65 text-sm md:text-base">{info}</p>
