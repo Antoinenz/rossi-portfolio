@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from "motion/react";
 import { type KeyboardEvent, useRef, useState } from "react";
 import { type Skill, skills } from "../content";
 import { Icon } from "./Icon";
@@ -26,7 +25,6 @@ function Side({ skill }: { skill: Skill }) {
 export function Skills() {
   const [at, setAt] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const skill = skills[at]!;
 
   const go = (event: KeyboardEvent) => {
     const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: skills.length - 1 }[event.key];
@@ -51,7 +49,7 @@ export function Skills() {
             role="tab"
             id={`skill-${one.id}`}
             aria-selected={i === at}
-            aria-controls="skill-panel"
+            aria-controls={`about-${one.id}`}
             tabIndex={i === at ? 0 : -1}
             onClick={() => setAt(i)}
           >
@@ -61,26 +59,31 @@ export function Skills() {
           </button>
         ))}
       </div>
-      <div className="skill-panel" role="tabpanel" id="skill-panel" aria-labelledby={`skill-${skill.id}`}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={skill.id}
-            className="skill-detail"
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, transition: { duration: 0.14, ease: "easeIn" } }}
-            transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
+      {/* All of them are on the page, in one pile: the next one covers the last, so nothing ever goes blank. */}
+      <div className="skill-pile">
+        {skills.map((one, i) => (
+          <div
+            key={one.id}
+            className={i === at ? "skill-detail on" : "skill-detail"}
+            role="tabpanel"
+            id={`about-${one.id}`}
+            aria-labelledby={`skill-${one.id}`}
           >
             <div className="skill-words">
-              <h3>{skill.name}</h3>
-              {skill.text.map((text) => (
+              <h3>{one.title ?? one.name}</h3>
+              {one.text.map((text) => (
                 <p key={text}>{text}</p>
               ))}
-              <p className="small">{skill.note}</p>
+              {one.link && (
+                <a className="button" href={one.link.href}>
+                  <Icon name="open_in_new" />
+                  {one.link.label}
+                </a>
+              )}
             </div>
-            <Side skill={skill} />
-          </motion.div>
-        </AnimatePresence>
+            <Side skill={one} />
+          </div>
+        ))}
       </div>
     </section>
   );
