@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The picture that shows up when somebody shares a link. brand/share.mjs turns it into public/share.jpg. -->
+<!-- The pictures that show up when somebody shares a link: one section for each, and brand/share.mjs makes the files. A project's comes from its cover instead. -->
 <meta charset="utf-8" />
 <style>
   @font-face {
@@ -15,7 +15,7 @@
     box-sizing: border-box;
     margin: 0;
   }
-  body {
+  section {
     width: 1200px;
     height: 630px;
     overflow: hidden;
@@ -98,8 +98,89 @@
     font-size: 32px;
     font-weight: 600;
   }
+  /* The other pages: words on the left, a pile of pictures on the right. */
+  .page h1 {
+    left: 128px;
+    top: 168px;
+    font-size: 76px;
+    line-height: 104px;
+  }
+  .page .small {
+    font-size: 34px;
+    line-height: 72px;
+    letter-spacing: -0.015em;
+  }
+  .page p {
+    left: 128px;
+  }
+  .page .print {
+    position: absolute;
+    padding: 12px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #26214d14,
+      0 18px 40px #26214d2e;
+  }
+  .page .print img {
+    display: block;
+    width: 400px;
+    height: 225px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  .page .big {
+    position: absolute;
+    left: 756px;
+    top: 158px;
+    width: 300px;
+  }
+  .page .colours {
+    position: absolute;
+    left: 756px;
+    top: 484px;
+    display: flex;
+    width: 300px;
+    justify-content: space-between;
+  }
+  .page .colours i {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px #26214d1f;
+  }
 </style>
+
+<section id="share">
 <div class="sheet"></div>
 <div class="portrait"><i></i><img src="../assets/pictures/portrait.webp" /></div>
 <h1>Yo, it’s<br /><b class="name">Antoine Rossi</b><br /><span class="small"><b class="light">photographer</b> &amp; full-stack dev</span></h1>
 <p><img src="../public/brand/icon.svg" width="52" height="52" />rossi.nz</p>
+</section>
+
+<section id="share-projects" class="page">
+  <div class="sheet"></div>
+  <h1>Things I’ve<br /><b>made</b><br /><span class="small">Apps, websites and tools</span></h1>
+  <div class="print" style="left: 690px; top: 30px; transform: rotate(4deg)"><img src="../projects/media/catalogr/cover-900.webp" /></div>
+  <div class="print" style="left: 600px; top: 196px; transform: rotate(-5deg)"><img src="../projects/media/podesentar/cover-900.webp" /></div>
+  <div class="print" style="left: 712px; top: 352px; transform: rotate(2deg)"><img src="../projects/media/kestrel/cover-900.webp" /></div>
+  <p><img src="../public/brand/icon.svg" width="52" height="52" />rossi.nz/projects</p>
+</section>
+
+<section id="share-archive" class="page">
+  <div class="sheet"></div>
+  <h1>rossi.nz since<br /><b>2020</b><br /><span class="small">Every old version, still open</span></h1>
+  <div class="print" style="left: 704px; top: 26px; transform: rotate(5deg)"><img src="../assets/archive/2026.webp" /></div>
+  <div class="print" style="left: 636px; top: 190px; transform: rotate(-3deg)"><img src="../assets/archive/2023.webp" /></div>
+  <div class="print" style="left: 716px; top: 350px; transform: rotate(3deg)"><img src="../assets/archive/2020.webp" /></div>
+  <p><img src="../public/brand/icon.svg" width="52" height="52" />rossi.nz/archive</p>
+</section>
+
+<section id="share-brand" class="page">
+  <div class="sheet"></div>
+  <h1>The <b>brand</b><br />of rossi.nz<br /><span class="small">Icon, name, colours and fonts</span></h1>
+  <img class="big" src="../public/brand/icon.svg" />
+  <div class="colours"><i style="background: #0054db"></i><i style="background: #5d9bff"></i><i style="background: #26214d"></i><i style="background: #e1e7f0"></i></div>
+  <p><img src="../public/brand/icon.svg" width="52" height="52" />rossi.nz/brand</p>
+</section>
