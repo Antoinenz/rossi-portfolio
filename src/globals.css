@@ -115,6 +115,11 @@ body {
     color: var(--primary-text);
   }
 
+  /* A window or phone that brings its own corners: the line and the shadow go around those. */
+  .vl-own-shape {
+    filter: drop-shadow(0 0 0.5px var(--line-strong)) drop-shadow(0 10px 12px rgb(0 0 0 / 0.16));
+  }
+
   .link {
     color: var(--primary-text) !important;
     font-weight: 600 !important;

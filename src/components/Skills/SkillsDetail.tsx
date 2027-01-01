@@ -8,12 +8,12 @@ import { links } from "../../content";
 import Image from "../Image";
 
 const Detail = ({ title, picture, alt, children }: { title: string; picture: string; alt: string; children: ReactNode }) => (
-  <div className="w-full h-full p-4 flex gap-4">
-    <div className="w-full h-full p-4 flex flex-col gap-4 justify-center">
+  <div className="w-full h-full p-[11px] flex gap-4">
+    <div className="w-full h-full p-5 flex flex-col gap-4 justify-center">
       <h3 className="text-lg font-semibold">{title}</h3>
       {children}
     </div>
-    <div className="w-full h-full relative rounded-xl overflow-hidden">
+    <div className="w-full h-full relative rounded-lg overflow-hidden">
       <Image src={picture} alt={alt} fill />
     </div>
   </div>

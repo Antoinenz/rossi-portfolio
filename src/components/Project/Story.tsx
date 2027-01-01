@@ -64,7 +64,7 @@ export default function Story({ project }: { project: Project }) {
                     height={picture.height}
                     alt={picture.alt}
                     loading="lazy"
-                    className={clsx("w-full min-w-0 my-0!", picture.cut ? "drop-shadow-lg/20" : "rounded-lg border border-line shadow-lg")}
+                    className={clsx("w-full min-w-0 my-0!", picture.cut ? "vl-own-shape" : "rounded-lg border border-line shadow-lg")}
                   />
                 </a>
               ))}

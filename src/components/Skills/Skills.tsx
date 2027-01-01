@@ -80,7 +80,7 @@ const Skills = () => {
               )}
             >
               {skill.icon}
-              <div className="lg:mt-3 gap-1 flex flex-col items-start lg:items-center">
+              <div className="lg:mt-3 lg:gap-1 flex flex-col items-start lg:items-center">
                 <p className="lg:text-center text-lg font-semibold leading-6 tracking-tight">{skill.title}</p>
                 <p className="font-sm lg:text-center opacity-65">{skill.type}</p>
               </div>
@@ -108,7 +108,7 @@ const Skills = () => {
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: 0.1, duration: 0.5, type: "spring" } }}
               exit={{ opacity: 0, y: -30, scale: 0.95, transition: { duration: 0.15, ease: "easeIn" } }}
-              className="h-112 w-full relative bg-card rounded-xl border border-line shadow-md"
+              className="h-112 w-full relative bg-card rounded-[20px] border border-line shadow-md"
             >
               <AnimatePresence>
                 <motion.div

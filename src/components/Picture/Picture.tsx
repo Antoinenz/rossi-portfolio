@@ -37,7 +37,7 @@ const Picture = ({
         translateX: x,
         opacity: opacityVal,
       }}
-      className="flex flex-col items-center justify-center gap-3 p-4 shadow-md rounded-2xl bg-card border border-line"
+      className="flex flex-col items-center justify-center gap-3 p-[15px] shadow-md rounded-[20px] bg-card border border-line"
     >
       <div className="relative w-full aspect-4/3 inset-shadow-sm rounded-sm overflow-hidden">
         <Image fill src={src} alt={alt} />

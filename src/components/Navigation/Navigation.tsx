@@ -34,14 +34,14 @@ const Navigation = () => {
       <nav
         aria-label="Main"
         className={clsx(
-          "fixed top-1 md:top-2 flex flex-row md:gap-1 bg-card rounded-full px-1 py-1.5 h-12 -mb-12 md:-mb-14 z-10 transition-all ease-(--bezier-jiggle) duration-270",
-          hasScrolled ? "shadow-xl/15 lg:top-3" : "shadow-lg lg:top-6 md:h-14 lg:px-1.5",
+          "fixed top-1 md:top-2 flex flex-row md:gap-1 bg-card rounded-full p-1.5 h-12 -mb-12 md:-mb-14 z-10 transition-all ease-(--bezier-jiggle) duration-270",
+          hasScrolled ? "shadow-xl/15 lg:top-3" : "shadow-lg lg:top-6 md:h-14",
         )}
       >
         <div
           className={clsx(
-            "transition-all ease-(--bezier-jiggle) duration-270 flex items-center gap-2 p-1",
-            hasScrolled ? "lg:w-42" : "w-fit lg:w-45",
+            "transition-all ease-(--bezier-jiggle) duration-270 flex items-center gap-2 pr-1",
+            hasScrolled ? "lg:w-42" : "w-fit md:pl-1 lg:w-45",
           )}
         >
           <a href="/" aria-label="Antoine Rossi, home" className="relative after:absolute after:-inset-1 flex items-center gap-3">
@@ -58,12 +58,12 @@ const Navigation = () => {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={clsx(
-                "relative after:absolute after:-inset-y-1 after:inset-x-0 font-medium text-md leading-tight px-3.5 max-[359px]:px-2 h-full flex items-center justify-center gap-1.5 rounded-full cursor-pointer transition-all active:scale-90 hover:scale-105",
+                "relative after:absolute after:-inset-y-1 after:inset-x-0 font-medium text-md leading-tight px-3.5 max-[359px]:px-1.5 h-full flex items-center justify-center gap-1.5 max-[359px]:gap-1 rounded-full cursor-pointer transition-all active:scale-90 hover:scale-105",
                 active ? "bg-foreground/7" : "hover:bg-foreground/7 opacity-65",
                 hasScrolled ? "" : "lg:px-5 lg:gap-2",
               )}
             >
-              <item.icon fill="var(--foreground)" className="w-6 h-6" />
+              <item.icon fill="var(--foreground)" className="w-6 h-6 max-[359px]:w-5 max-[359px]:h-5" />
               <p className="text-sm md:text-base"> {item.title}</p>
             </a>
           );

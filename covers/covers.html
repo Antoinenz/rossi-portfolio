@@ -44,7 +44,8 @@
     position: absolute;
   }
   .phone > .screen {
-    inset: 2.5% 5.333%;
+    /* A little bigger than the hole in the frame, or the cover shows through between them. */
+    inset: 2.35% 5%;
     border-radius: calc(var(--w) * 0.125);
     background-size: 100% auto;
     background-repeat: no-repeat;
@@ -61,7 +62,7 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: calc(var(--w) * 1.9422);
+    width: calc(var(--w) * 1.96);
     aspect-ratio: 2622 / 1206;
     translate: -50% -50%;
     rotate: 90deg;
@@ -144,11 +145,11 @@
 </style>
 
 <section id="fidget" aria-label="Fidget’s settings with three modes to pick from: Classic, Personified and Virtual">
-  <div class="crop window" style="left: 98px; top: 128px; width: 700px; height: 506px; background: url(src/fidget.webp) 0 0/700px auto"></div>
+  <div class="crop window" style="border-radius: 17px; left: 98px; top: 128px; width: 700px; height: 506px; background: url(src/fidget.webp) 0 0/700px auto"></div>
 </section>
 
 <section id="chit" aria-label="An invoice in Chit, with a preview of the finished PDF next to it">
-  <div class="crop window" style="left: 88px; top: 128px; width: 720px; height: 500px; background: url(src/chit.webp) -409px 0/1150px auto"></div>
+  <div class="crop window" style="border-radius: 16px; left: 77px; top: 128px; width: 742px; height: 500px; background: url(src/chit.webp) -408px 0/1150px auto"></div>
 </section>
 
 <section id="tag-apps" aria-label="The icons of Tagfill, Tagsort and Tagedit next to each other">
@@ -200,7 +201,9 @@
 </section>
 
 <section id="catalogr" aria-label="A case of memory cards, drawn as it is in Catalogr">
-  <div class="crop window" style="left: 124px; top: 128px; width: 648px; height: 500px; background: url(src/catalogr.webp) -212px -42px/1180px auto"></div>
+  <!-- 13 px around the case, the same as between its halves, and its corners are 15. -->
+  <div class="window" style="border-radius: 28px; left: 127px; top: 128px; width: 642px; height: 500px; background: #fdfdfd"></div>
+  <div class="crop" style="left: 140px; top: 141px; width: 616px; height: 487px; background: url(src/catalogr.webp) -227.3px -52.5px/1180px auto"></div>
 </section>
 
 <section id="vitrine" aria-label="Three stacks of photos: a cat at dusk, a full moon behind the Sky Tower, and sailing boats">
@@ -222,7 +225,7 @@
 </section>
 
 <section id="claudeometer" aria-label="Claudeometer’s window and its small panel, at 72% of the 5-hour limit and 41% of the 7-day one">
-  <div class="crop window" style="left: 128px; top: 130px; width: 404px; height: 258px; background: url(src/claudeometer.webp) -48px -53px/508px auto"></div>
+  <div class="crop window" style="border-radius: 26px; left: 129px; top: 131px; width: 401px; height: 255px; background: url(src/claudeometer.webp) -49.5px -53.8px/508px auto"></div>
   <div class="crop window" style="left: 556px; top: 176px; width: 228px; height: 153px; border-radius: 9px; background: url(src/claudeometer-tray.webp) -53.5px -54px/326.8px auto"></div>
 </section>
 
