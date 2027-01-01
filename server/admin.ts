@@ -83,7 +83,8 @@ export function adminServer({ store, edits, uploads, hosted, address, hosts }: P
     }
 
     // Nothing is kept between requests, so each one gets a server of its own.
-    const server = buildMcp({ store, edits, hosted, address, here: `http://${request.headers.host}` });
+    const scheme = request.headers["x-forwarded-proto"] === "https" ? "https" : "http";
+    const server = buildMcp({ store, edits, hosted, address, here: `${scheme}://${request.headers.host}` });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     response.on("close", () => {
       void transport.close();

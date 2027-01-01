@@ -346,6 +346,13 @@ test("puts up the whole site of a project, and takes it off", async () => {
   await done("update_project", { slug: "fidget", line: "Keeps your computer up" });
   expect((await visit("/sitemap.xml")).text.split(at)).toHaveLength(2);
   expect((await json("list_sites")).sites).toMatchObject([{ site: "https://rossi.nz/openair/", upload: 1, files: 1 }]);
+  // Behind tailscale serve the admin side is https, and the command it gives has to say so.
+  const asked = await fetch(`http://127.0.0.1:${site.adminPort}/mcp`, {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "x-forwarded-proto": "https" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_sites", arguments: {} } }),
+  });
+  expect(await asked.text()).toContain(`curl -T - https://127.0.0.1:${site.adminPort}/sites/<name>`);
 
   expect((await call("remove_site", { name: "openair" })).isError).toBe(false);
   expect(await visit("/openair/")).toMatchObject({ status: 404 });
