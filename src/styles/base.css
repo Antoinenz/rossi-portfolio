@@ -64,7 +64,7 @@
 /* A project's page brings its own sky: --sky-top is set on html, and the rest follows from it. */
 html {
   background: var(--sky-top);
-  transition: --sky-top 600ms;
+  transition: background-color 600ms;
   scroll-behavior: smooth;
   scroll-padding-block: 96px 24px;
   -webkit-text-size-adjust: 100%;
@@ -86,7 +86,9 @@ body {
 }
 
 /* The sky stays put while the sheet scrolls over it. It's taller than the window, so a phone's
-   sliding address bar never uncovers what's behind. */
+   sliding address bar never uncovers what's behind.
+   --sky-top fades here and not on html: there, everything on the page inherits it, and WebKit
+   crashed as soon as the top bar tucked in. */
 body::before {
   content: "";
   position: fixed;
@@ -98,6 +100,7 @@ body::before {
     color-mix(in oklab, var(--sky-top) 22%, var(--sky)) max(31vh, 218px),
     var(--sky) max(60vh, 420px)
   );
+  transition: --sky-top 600ms;
 }
 
 h1,
