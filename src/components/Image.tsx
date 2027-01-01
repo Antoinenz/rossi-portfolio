@@ -27,7 +27,7 @@ export default function Image({ fill, position, priority, onReady, style, alt, .
       loading={priority ? undefined : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       onLoad={onReady}
-      style={{ ...(fill && { ...filled, objectPosition: position }), ...style }}
+      style={{ color: "transparent", ...(fill && { ...filled, objectPosition: position }), ...style }}
       {...rest}
     />
   );

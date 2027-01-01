@@ -94,7 +94,6 @@ The script stops if the contact part of the CV has a different layout, instead o
 ## Worth knowing
 
 - **Colours** are variables with `light-dark()` in `src/globals.css`, and `color-scheme` picks the side. `index.html` sets `data-theme` before the first paint, so the wrong theme never flashes.
-- **The colour of the browser's own bar** (`theme-color`) is read from the sky that's really on the page, in `src/router.tsx`.
 - **`src/components/Image.tsx`** does what `next/image` does for him: sizes, a placeholder, and no jump when the picture arrives.
 - **Tap areas** are made bigger with `after:` on small links, so nothing looks different.
 - **The photo viewer** is lightGallery, in the page from the start. Without JavaScript a photo opens as a file.

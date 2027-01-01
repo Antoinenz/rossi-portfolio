@@ -22,7 +22,7 @@ export function Project({ slug }: { slug: string }) {
       style={{ "--accent": accent } as CSSProperties}
     >
       <div
-        className="project-sky w-full h-full fixed top-0 left-0 z-0 opacity-50"
+        className="w-full h-full fixed top-0 left-0 z-0 opacity-50"
         style={{
           background: "linear-gradient(180deg, var(--accent) 0%, var(--project-background) 40%)",
         }}

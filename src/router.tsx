@@ -98,13 +98,6 @@ export function Router({
     };
   }, []);
 
-  useEffect(() => {
-    paint();
-    const watch = new MutationObserver(paint);
-    watch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-    return () => watch.disconnect();
-  }, []);
-
   const first = useRef(true);
   useLayoutEffect(() => {
     if (first.current) {
@@ -112,7 +105,6 @@ export function Router({
       return;
     }
     document.title = route.title;
-    paint();
     const main = document.querySelector("main");
     main?.focus({ preventScroll: true });
     const to = spot.scroll;
@@ -126,9 +118,3 @@ export function Router({
     </Here>
   );
 }
-
-/** The browser's own bar gets the colour at the top of the page. */
-const paint = () => {
-  const sky = document.querySelector(".project-sky") ?? document.querySelector(".gradient-bg")!;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(sky).color);
-};

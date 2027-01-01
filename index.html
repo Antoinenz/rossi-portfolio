@@ -2,9 +2,8 @@
 <html lang="en-NZ">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--head-->
-    <meta name="theme-color" content="#91b3e9" />
     <link rel="icon" href="/icon-192.png" type="image/png" />
     <script>
       // Before the first paint. The switch in the footer is in src/theme.ts.
@@ -32,7 +31,7 @@
       </style>
     </noscript>
   </head>
-  <body>
+  <body class="antialiased text-foreground bg-background overflow-x-hidden">
     <div id="root"><!--app--></div>
     <!--data-->
     <script type="module" src="/src/main.tsx"></script>

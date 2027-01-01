@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { type Block, type Picture, pictureSet, pictureUrl, type Project } from "../../projects";
 import LightGalleryWrapper from "../Gallery/LightGalleryWrapper";
 
@@ -34,7 +35,7 @@ function grouped(blocks: Block[]) {
 
 export default function Story({ project }: { project: Project }) {
   return (
-    <LightGalleryWrapper className="prose prose-lg prose-blue dark:prose-invert max-w-none p-6 lg:p-12">
+    <div className="prose prose-lg prose-blue dark:prose-invert max-w-none p-6 lg:p-12">
       {grouped(project.story).map((group, i) => {
         if ("heading" in group) return <h2 key={i}>{group.heading}</h2>;
         if ("text" in group)
@@ -44,8 +45,8 @@ export default function Story({ project }: { project: Project }) {
             </p>
           );
         return (
-          <div key={i}>
-            <div className="flex flex-row gap-2">
+          <Fragment key={i}>
+            <LightGalleryWrapper className="flex flex-row gap-2 my-8">
               {group.pictures.map((picture) => (
                 <a
                   key={picture.file}
@@ -62,19 +63,15 @@ export default function Story({ project }: { project: Project }) {
                     height={picture.height}
                     alt={picture.alt}
                     loading="lazy"
-                    className="w-full min-w-0 rounded-xl border border-line-strong shadow-lg"
+                    className="w-full min-w-0 my-0! rounded-lg border border-line shadow-lg"
                   />
                 </a>
               ))}
-            </div>
-            {group.pictures[0]!.caption && (
-              <p>
-                <sup>{group.pictures[0]!.caption}</sup>
-              </p>
-            )}
-          </div>
+            </LightGalleryWrapper>
+            {group.pictures[0]!.caption && <sup>{group.pictures[0]!.caption}</sup>}
+          </Fragment>
         );
       })}
-    </LightGalleryWrapper>
+    </div>
   );
 }

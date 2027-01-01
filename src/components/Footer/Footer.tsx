@@ -27,7 +27,7 @@ export default function Footer({ backgroundColor = "var(--background)" }: Footer
         </a>
 
         <a href={links.cv} target="_blank" className={row}>
-          <NewspaperIcon width={32} height={32} fill="#A3C7FF" />
+          <NewspaperIcon width={32} height={32} viewBox="-1.5 -1.5 27 27" fill="#A3C7FF" />
           <p className="font-medium">See my CV</p>
         </a>
 

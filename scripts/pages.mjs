@@ -30,12 +30,10 @@ function html(shell, page, path, file) {
   const list = page.projects.length
     ? `<script type="application/json" id="projects-data">${JSON.stringify(page.projects).replace(/</g, "\\u003c")}</script>`
     : "";
-  const text = shell
+  return shell
     .replace("<!--head-->", () => head)
     .replace("<!--app-->", () => page.app)
     .replace("<!--data-->", () => list);
-  if (!page.sky) return text;
-  return text.replace('name="theme-color" content="#91b3e9"', `name="theme-color" content="${page.sky}"`);
 }
 
 /**

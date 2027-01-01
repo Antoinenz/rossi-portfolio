@@ -23,7 +23,7 @@ export default function Hero() {
         className="text-3xl md:text-[2.5rem] tracking-tight leading-[2.8rem] md:leading-[2.9rem] text-center mt-[-10px]"
       >
         Yo, it’s <Highlight delay={0.2}>Antoine Rossi</Highlight>
-        <span className="ml-0.5">,</span>
+        {"\u00a0,"}
         <br />
         <Highlight delay={0.5} className="vl-light">
           photographer
@@ -79,7 +79,7 @@ export default function Hero() {
             href={links.github}
             target="_blank"
             variant="outlined"
-            leading={<GitHubIcon width={24} height={24} />}
+            leading={<GitHubIcon width={24} height={24} viewBox="1.25 1.25 29.5 29.5" />}
           >
             GitHub
           </Button>

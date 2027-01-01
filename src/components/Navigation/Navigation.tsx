@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
+import { type SVGProps, useEffect, useState } from "react";
 import avatar from "../../../assets/pictures/avatar.webp";
 import { links } from "../../content";
 import { useHere } from "../../router";
@@ -8,7 +8,10 @@ import GitHubIcon from "../Icons/GitHub";
 import GridIcon from "../Icons/Grid";
 import HomeIcon from "../Icons/Home";
 import LinkedInIcon from "../Icons/LinkedIn";
-import { Archive as ArchiveIcon } from "../Icons/papicons";
+import { Archive } from "../Icons/papicons";
+
+/** As big as the icons beside it. */
+const ArchiveIcon = (props: SVGProps<SVGSVGElement>) => <Archive viewBox="1.33 1.33 21.34 21.34" {...props} />;
 
 const nav = [
   { title: "Home", href: "/", icon: HomeIcon },

@@ -5,15 +5,12 @@ let lenis: Lenis | null = null;
 
 /** Jumps there at once, also when a wheel scroll is still gliding. */
 export const jump = (to: number | HTMLElement) => {
-  if (lenis) lenis.scrollTo(to, { immediate: true, force: true });
-  else if (typeof to === "number") scrollTo({ top: to, behavior: "instant" });
+  if (typeof to === "number") scrollTo({ top: to, behavior: "instant" });
   else to.scrollIntoView({ behavior: "instant" });
+  lenis?.scrollTo(scrollY, { immediate: true, force: true });
 };
 
-export const glideToTop = () => {
-  if (lenis) lenis.scrollTo(0);
-  else scrollTo({ top: 0, behavior: "instant" });
-};
+export const glideToTop = () => scrollTo({ top: 0, behavior: lenis ? "smooth" : "instant" });
 
 export default function SmoothScroll() {
   useEffect(() => {
