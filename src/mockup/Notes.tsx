@@ -16,6 +16,10 @@ type Note = {
   y: number;
   sky: string;
   screen: string;
+  /** Notes from before this was kept don't have it. */
+  page?: string;
+  /** Set by hand in notes.json once it's dealt with. */
+  done?: boolean;
 };
 
 type Spot = { where: string; about: string; x: number; y: number; left: number; top: number };
@@ -52,12 +56,24 @@ const find = (where: string) => {
   }
 };
 
-function usePins(notes: Note[]) {
+/** The path, also after moving to another page without loading it anew. */
+function usePage() {
+  const [page, setPage] = useState(location.pathname);
+  useEffect(() => {
+    const watcher = new MutationObserver(() => setPage(location.pathname));
+    watcher.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watcher.disconnect();
+  }, []);
+  return page;
+}
+
+function usePins(notes: Note[], page: string) {
   const [pins, setPins] = useState<{ id: string; left: number; top: number }[]>([]);
   useEffect(() => {
     const place = () =>
       setPins(
         notes.flatMap((note) => {
+          if (note.done || (note.page && note.page !== page)) return [];
           const rect = find(note.where)?.getBoundingClientRect();
           if (!rect?.width) return [];
           return [
@@ -69,7 +85,7 @@ function usePins(notes: Note[]) {
     const watcher = new ResizeObserver(place);
     watcher.observe(document.body);
     return () => watcher.disconnect();
-  }, [notes]);
+  }, [notes, page]);
   return pins;
 }
 
@@ -81,7 +97,9 @@ function Notes() {
   const [problem, setProblem] = useState("");
   const [hover, setHover] = useState<DOMRect | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const pins = usePins(notes);
+  const page = usePage();
+  const pins = usePins(notes, page);
+  const open = notes.filter((note) => !note.done).length;
 
   const load = useCallback(async () => {
     try {
@@ -156,6 +174,7 @@ function Notes() {
           y: spot.y,
           sky: document.documentElement.dataset.sky,
           screen: `${innerWidth}x${innerHeight}`,
+          page: location.pathname,
         }),
       });
       if (!answer.ok) throw new Error();
@@ -231,11 +250,12 @@ function Notes() {
           <ol>
             {notes.map((note) => (
               <li key={note.id}>
-                <p>{note.text}</p>
+                <p>{note.done && <b>done: </b>}{note.text}</p>
                 <p className="notes-about">
                   on “{note.about}”{note.sky && `, ${note.sky}`}, {note.screen}
+                  {note.page && `, ${note.page}`}
                 </p>
-                {find(note.where) && (
+                {(!note.page || note.page === page) && find(note.where) && (
                   <button
                     type="button"
                     className="plain"
@@ -261,7 +281,7 @@ function Notes() {
           {picking ? "click anything (esc to stop)" : "leave a note"}
         </button>
         <button type="button" className="plain" aria-expanded={listed} onClick={() => setListed(!listed)}>
-          {notes.length === 1 ? "1 note" : `${notes.length} notes`}
+          {open === 1 ? "1 open note" : `${open} open notes`}
         </button>
       </div>
     </div>

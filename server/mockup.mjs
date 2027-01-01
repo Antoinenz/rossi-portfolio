@@ -94,6 +94,7 @@ const api = async (request, response, path) => {
       y: fraction(sent.y),
       sky: ["day", "night"].includes(sent.sky) ? sent.sky : "",
       screen: words(sent.screen, 20),
+      page: words(sent.page, 200),
     };
     return json(response, 201, (await changeNotes((notes) => [...notes, note])).at(-1));
   }
