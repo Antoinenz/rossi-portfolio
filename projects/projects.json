@@ -175,15 +175,16 @@
       "alt": "Tagsort, Tagfill and Tagedit’s icon"
     },
     "banner": {
-      "file": "tagsort",
+      "file": "rules",
       "widths": [
         480,
         900,
-        1400
+        1240
       ],
-      "width": 1400,
-      "height": 787,
-      "alt": "Tagsort with its sorting rules on the left and, on the right, the artists it found and what will happen to each"
+      "width": 1240,
+      "height": 698,
+      "alt": "Tagsort’s rules for sorting, next to the artists it found",
+      "show": "0% 0%"
     },
     "links": [
       {
@@ -565,7 +566,7 @@
     "line": "A remote for Denon and Marantz amps",
     "date": "2026-10",
     "status": "in progress",
-    "kind": "Mac and iPhone app",
+    "kind": "Mac and iPhone",
     "made": [
       "Swift",
       "SwiftUI"
@@ -630,7 +631,7 @@
       "width": 1400,
       "height": 788,
       "alt": "The panel of battery-tray: 98.49%, 7.8 watts going out, 3 hours 22 minutes left, and a graph",
-      "show": "50% 30%"
+      "show": "50% 35%"
     },
     "links": [
       {
@@ -830,7 +831,7 @@
         1400
       ],
       "width": 1400,
-      "height": 788,
+      "height": 787,
       "alt": "Autotype’s first page, which says: Your document, typed out like a person would"
     },
     "links": [
@@ -963,7 +964,7 @@
       "width": 1400,
       "height": 788,
       "alt": "Claudeometer’s window and its small panel, at 72% of the 5-hour limit and 41% of the 7-day one",
-      "show": "50% 30%"
+      "show": "50% 35%"
     },
     "links": [
       {
@@ -983,9 +984,9 @@
         "picture": {
           "file": "tray",
           "widths": [
-            384
+            374
           ],
-          "width": 384,
+          "width": 374,
           "height": 318,
           "alt": "Claudeometer’s panel above its icon in the Windows taskbar",
           "caption": "It lives next to the clock."
