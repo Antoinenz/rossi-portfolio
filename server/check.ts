@@ -2,6 +2,7 @@
 // same things on the projects in the repo. Every message says how to fix it, because an agent reads it.
 import { isIP } from "node:net";
 import type { Picture, Project } from "../src/projects.ts";
+import { usual } from "../src/usual.ts";
 
 /** Something is wrong with what was asked. Nothing was changed, and the message goes to whoever asked. */
 export class Refused extends Error {}
@@ -116,6 +117,32 @@ export const linksOf = ({ links, story }: Project) => [
   ]),
 ];
 
+/** Everything on a project's page that French has other words for, and how long each may be in English. */
+export function textsOf({ line, kind, links, banner, story }: Project): Map<string, number> {
+  const all: [string | undefined, number][] = [
+    [line, limits.line],
+    [kind, limits.kind],
+    ...links.map(({ label }): [string, number] => [label, limits.label]),
+    [banner?.alt, limits.alt],
+    ...story.flatMap((block): [string | undefined, number][] =>
+      "text" in block
+        ? [[block.text, limits.text]]
+        : "heading" in block
+          ? [[block.heading, limits.heading]]
+          : [
+              [block.picture.alt, limits.alt],
+              [block.picture.caption, limits.caption],
+            ],
+    ),
+  ];
+  return new Map(all.filter((one): one is [string, number] => !!one[0]));
+}
+
+/** What a French visitor still gets in English. */
+export const withoutFrench = (project: Project) => [...textsOf(project).keys()].filter((text) => !project.fr?.[text] && !usual(text));
+
+const short = (text: string) => (text.length > 40 ? `${text.slice(0, 40)}…` : text);
+
 const thisMonth = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Pacific/Auckland" });
 
 /** Everything that's wrong with a project, in words. Empty when it can go on the site. */
@@ -157,6 +184,20 @@ export function problems(project: Project): string[] {
   if (new Set(shown).size < shown.length) wrong.push("story: has the same picture twice, leave one of them out");
   if (project.phone && !project.banner) wrong.push("phone: is only for phones, so the project needs a banner as well");
   for (const picture of picturesOf(project)) wrong.push(...pictureProblems(picture));
+
+  const texts = textsOf(project);
+  for (const [text, french] of Object.entries(project.fr ?? {})) {
+    const where = `fr, "${short(text)}"`;
+    if (!texts.has(text)) {
+      wrong.push(`${where}: that isn't a text of this project. The left side has to be the English exactly as get_project gives it`);
+      continue;
+    }
+    // French takes more room, and the pages have some left.
+    wrong.push(...words(where, french, Math.ceil(texts.get(text)! * 1.35)));
+    if (/[[\]]/.test(french.replace(wordLink, ""))) wrong.push(`${where}: square brackets only work as a link, [words](https://…)`);
+    const places = (one: string) => [...one.matchAll(wordLink)].map(([, , href]) => href).sort().join(" ");
+    if (places(french) !== places(text)) wrong.push(`${where}: has to have the same links as the English`);
+  }
 
   const hex = /^#[0-9a-f]{6}$/;
   if (!hex.test(accent)) wrong.push(`accent: "${accent}" has to be a colour like #0c7460`);

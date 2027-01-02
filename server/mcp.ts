@@ -6,6 +6,7 @@ import type { Done, Edits } from "./edits.ts";
 import { type HostedSites, most } from "./hosted.ts";
 import { mostBytes } from "./pictures.ts";
 import type { Store } from "./store.ts";
+import { total, type Visits } from "./visits.ts";
 
 const about =
   "The projects on rossi.nz, the personal site of Antoine Rossi. Each project is in the list at /projects, newest first, " +
@@ -15,6 +16,7 @@ const about =
   "and ask Antoine if you aren't sure that he wants it on there. " +
   "For a new project: list_projects to see if it's there already, get_project on one that looks like it to see how they are written, " +
   "add_project, then add_picture for the icon, the banner and one or two screenshots. " +
+  "The site is also in French, at /fr: send the French of what you write along in fr. " +
   "Every change has a number, and undo takes it back. " +
   "A project that needs a website of its own, without a server behind it, can have one here at /<name>/ instead of on a subdomain: list_sites says how.";
 
@@ -73,6 +75,15 @@ const fields = {
     .describe("Its own colour, for the page's background, links and buttons, like #0c7460. Take it from the icon, or choose one that suits the project if there is no icon yet. White text sits on it, so it has to be a dark one, at least 4.5 to 1."),
 };
 
+const french = z
+  .record(z.string(), z.string())
+  .describe(
+    "French for this project's texts, for its page at /fr/projects/<slug>: the English exactly as it is on the left, the French on the right, like " +
+      '{"Keeps your computer awake": "Garde ton ordinateur éveillé"}. That goes for line, kind, paragraphs, headings, captions, alts and labels of links. ' +
+      "Write it the way Antoine talks to a friend: tu, short sentences, no English word order, « » for quotes and a space before : ; ! ?. Links stay the same. " +
+      'What you leave out stays as it is, and "" takes one off. Usual words like "Desktop app" and "Code on GitHub" are known already.',
+  );
+
 const reply = (text: string) => ({ content: [{ type: "text" as const, text }] });
 const json = (value: unknown) => reply(JSON.stringify(value, null, 2));
 
@@ -87,9 +98,9 @@ const guarded = <A>(tool: (input: A) => unknown) => async (input: A) => {
   }
 };
 
-type Parts = { store: Store; edits: Edits; hosted: HostedSites; address: string; here: string };
+type Parts = { store: Store; edits: Edits; hosted: HostedSites; visits: Visits; address: string; here: string };
 
-export function buildMcp({ store, edits, hosted, address, here }: Parts) {
+export function buildMcp({ store, edits, hosted, visits, address, here }: Parts) {
   const uploadTo = `${here}/upload`;
   const server = new McpServer({ name: "rossi-nz", version: "0.1.0" }, { instructions: `${about}\n\n${writing}` });
   const pageOf = (name: string) => `${address}/projects/${name}`;
@@ -147,7 +158,7 @@ export function buildMcp({ store, edits, hosted, address, here }: Parts) {
         "Puts a new project on the public site, straight away. Check list_projects first, a project can be there under another name. " +
         "Pictures come after this, one by one, with add_picture, so start with only text in the story. " +
         `The answer warns about links that strangers can't open.\n\n${writing}`,
-      inputSchema: z.strictObject({ slug: newSlug, ...fields }),
+      inputSchema: z.strictObject({ slug: newSlug, ...fields, fr: french.optional() }),
       annotations: writes,
     },
     guarded(async (input) => report(await edits.add(input))),
@@ -164,6 +175,7 @@ export function buildMcp({ store, edits, hosted, address, here }: Parts) {
       inputSchema: z.strictObject({
         slug,
         ...z.strictObject(fields).partial().shape,
+        fr: french.optional(),
         icon: pictureRef.nullable().optional().describe("Only to change its alt, or null to take the icon off. A new one comes in with add_picture."),
         banner: pictureRef.nullable().optional().describe("Use a picture the project already has as the wide one on top of the page, or null to take the banner off."),
         phone: pictureRef.nullable().optional().describe("The same for the banner on phones. null shows the middle of the wide one there."),
@@ -327,6 +339,21 @@ export function buildMcp({ store, edits, hosted, address, here }: Parts) {
     guarded(async ({ name }) => {
       await hosted.remove(name);
       return `${address}/${name}/ answers 404 now. undo_site brings it back.`;
+    }),
+  );
+
+  server.registerTool(
+    "visits",
+    {
+      description:
+        "How many people came by rossi.nz, and what they looked at: totals for the last days, and each day by itself. There is nothing about single visitors in it. " +
+        `Somebody who comes back on another day counts again. Antoine can see the same at ${here}/visits.`,
+      inputSchema: z.strictObject({ days: z.number().int().min(1).max(365).optional().describe("How many days back, 30 without it.") }),
+      annotations: reads,
+    },
+    guarded(async (input) => {
+      const days = await visits.days(input.days ?? 30);
+      return { since: days[0]!.day, ...total(days), days: days.map(({ day, visitors, views }) => ({ day, visitors, views })) };
     }),
   );
 

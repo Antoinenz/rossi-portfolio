@@ -2,7 +2,7 @@
 import { mkdir, readdir, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { Block, Picture, Project } from "../src/projects.ts";
-import { linksOf, pictureProblems, picturesOf, Refused } from "./check.ts";
+import { linksOf, pictureProblems, picturesOf, Refused, textsOf, withoutFrench } from "./check.ts";
 import type { Outside } from "./outside.ts";
 import { bytesOf, prepare, type Source } from "./pictures.ts";
 import { type Change, type Edit, linkFolder, type Store } from "./store.ts";
@@ -17,7 +17,7 @@ export type Fields = Partial<Omit<Project, "slug" | "icon" | "banner" | "phone" 
   banner?: PictureRef | null;
   phone?: PictureRef | null;
 };
-export type NewProject = Required<Omit<Project, "icon" | "banner" | "phone" | "story">> & { story: BlockIn[] };
+export type NewProject = Required<Omit<Project, "icon" | "banner" | "phone" | "story" | "fr">> & { story: BlockIn[]; fr?: Record<string, string> };
 export type NewPicture = Source & {
   slug: string;
   place: "icon" | "banner" | "phone" | "story";
@@ -29,9 +29,9 @@ export type NewPicture = Source & {
 };
 export type Done = { change: Change; project?: Project; warnings: string[] };
 
-const order = ["slug", "name", "line", "date", "status", "kind", "made", "icon", "banner", "phone", "links", "story", "accent"] as const;
+const order = ["slug", "name", "line", "date", "status", "kind", "made", "icon", "banner", "phone", "links", "story", "accent", "fr"] as const;
 const inOrder = (project: Project) =>
-  Object.fromEntries(order.flatMap((key) => (project[key] === undefined ? [] : [[key, project[key]]]))) as Project;
+  Object.fromEntries(order.flatMap((key) => (project[key] === undefined ? [] : [[key, project[key]]]))) as unknown as Project;
 
 const colour = (value: string) => value.trim().toLowerCase();
 const listed = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
@@ -42,8 +42,16 @@ function find(projects: Project[], slug: string): Project {
   throw new Refused(`there is no project "${slug}". These are there: ${projects.map((one) => one.slug).join(", ")}. A new one starts with add_project`);
 }
 
+/** French for texts that aren't there any more goes with them. */
+function tidied(project: Project): Project {
+  const texts = textsOf(project);
+  const left = Object.entries(project.fr ?? {}).filter(([text, french]) => texts.has(text) && french);
+  const { fr: _, ...rest } = project;
+  return left.length ? { ...rest, fr: Object.fromEntries(left) } : rest;
+}
+
 function put(projects: Project[], project: Project) {
-  projects[projects.findIndex(({ slug }) => slug === project.slug)] = inOrder(project);
+  projects[projects.findIndex(({ slug }) => slug === project.slug)] = inOrder(tidied(project));
 }
 
 function withWords(picture: Picture, { alt, caption, show }: Omit<PictureRef, "file">): Picture {
@@ -83,6 +91,9 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
       return result;
     });
     const project = store.projects().find(({ slug }) => slug === done.project);
+    const english = project ? withoutFrench(project) : [];
+    if (english.length)
+      warnings.push(`The French page still has these in English, send them with update_project in fr: ${JSON.stringify(english)}`);
     return { change: done, project, warnings: [...warnings, ...(project ? await linkWarnings(project, before) : [])] };
   }
 
@@ -97,7 +108,7 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
         return { project: project.slug, what: `Added ${project.name}` };
       }),
 
-    update: (slug: string, { story, icon, banner, phone, ...fields }: Fields) => {
+    update: (slug: string, { story, icon, banner, phone, fr, ...fields }: Fields) => {
       const warnings: string[] = [];
       return change(async ({ projects }) => {
         const old = find(projects, slug);
@@ -113,6 +124,15 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
         if (project.icon && project.icon.file !== "icon")
           throw new Refused("icon: can only be the picture called icon. Send a new one with add_picture and place icon");
 
+        if (fr) {
+          const texts = textsOf(project);
+          const odd = Object.keys(fr).filter((text) => !texts.has(text));
+          if (odd.length)
+            throw new Refused(`fr: these aren't texts of ${old.name}: ${JSON.stringify(odd)}. The left side has to be the English exactly as get_project gives it`);
+          project.fr = { ...old.fr, ...fr };
+        }
+        Object.assign(project, { fr: tidied(project).fr });
+
         const changed = order.filter((key) => JSON.stringify(project[key]) !== JSON.stringify(old[key]));
         if (!changed.length) throw new Refused(`nothing to change, ${old.name} already looks like that`);
         put(projects, project);
@@ -121,7 +141,9 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
         const gone = [...new Set(picturesOf(old).map(({ file }) => file))].filter((file) => !left.has(file));
         if (gone.length)
           warnings.push(`Nothing uses ${listed(gone.map((file) => `"${file}"`))} any more, so ${gone.length > 1 ? "those pictures are" : "that picture is"} gone from the site. Undo brings it back.`);
-        return { project: slug, what: `Changed ${listed(changed)} of ${project.name}` };
+        // French that only went because its English did isn't worth a mention.
+        const told = changed.filter((key) => key !== "fr" || fr).map((key) => (key === "fr" ? "the French" : key));
+        return { project: slug, what: `Changed ${listed(told)} of ${project.name}` };
       }, warnings);
     },
 

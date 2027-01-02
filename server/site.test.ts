@@ -69,7 +69,7 @@ beforeAll(async () => {
     if (asked.url === "/repos/Antoinenz/fidget/releases/latest") {
       const name = "Fidget-macos-universal.dmg";
       const browser_download_url = `https://github.com/Antoinenz/fidget/releases/download/v9/${name}`;
-      return answer.end(JSON.stringify({ tag_name: "v9", assets: [{ name, size: 5, browser_download_url }] }));
+      return answer.end(JSON.stringify({ tag_name: "v9", body: "- It **rings** now. And more.", published_at: "2026-12-15T10:00:00Z", assets: [{ name, size: 5, browser_download_url }] }));
     }
     if (asked.url!.includes("private")) return answer.writeHead(404).end();
     answer.end(asked.url!.endsWith(".png") ? blue : "hello");
@@ -116,12 +116,17 @@ const kettle = {
   links: [{ label: "Code on GitHub", href: "https://github.com/Antoinenz/kettle-timer" }],
   story: [{ text: "I kept forgetting the kettle, so I made this." }, { text: "Now it rings." }],
   accent: "#0C7460",
+  fr: {
+    "Tells you when the water is hot": "Te dit quand l’eau est chaude",
+    "I kept forgetting the kettle, so I made this.": "J’oubliais tout le temps la bouilloire, alors j’ai fait ça.",
+    "Now it rings.": "Maintenant, elle sonne.",
+  },
 };
 
 test("starts with the projects from the repo", async () => {
   const { tools } = await client.listTools();
   expect(tools.map(({ name }) => name).sort()).toEqual(
-    "add_picture add_project get_project history list_projects list_sites remove_picture remove_project remove_site undo undo_site update_project".split(" "),
+    "add_picture add_project get_project history list_projects list_sites remove_picture remove_project remove_site undo undo_site update_project visits".split(" "),
   );
   expect(client.getInstructions()).toContain("first person");
   const projects: Project[] = JSON.parse(await readFile(join(repo, "projects/projects.json"), "utf8"));
@@ -403,6 +408,64 @@ test("the page for when something breaks is ready, and comes without scripts", a
   expect(page).not.toMatch(/<script type="module"|modulepreload/);
   expect(page).toContain('name="robots" content="noindex"');
   expect(await visit("/500")).toMatchObject({ status: 404 });
+  const french = await readFile(join(data, "site", now!, "fr/500.html"), "utf8");
+  expect(french).toContain("Quelque chose a");
+  expect(await visit("/fr/500")).toMatchObject({ status: 404 });
+});
+
+test("every page is there in both languages, and each says where the other one is", async () => {
+  const pages = [...(await visit("/sitemap.xml")).text.matchAll(/<loc>https:\/\/rossi\.nz([^<]+)<\/loc>/g)].map(([, path]) => path!).filter((path) => path !== "/openair/");
+  const english = pages.filter((path) => !/^\/fr(\/|$)/.test(path));
+  expect(pages.length).toBe(english.length * 2);
+  for (const page of english) {
+    const french = page === "/" ? "/fr" : `/fr${page}`;
+    for (const [path, language] of [[page, "en-NZ"], [french, "fr"]] as const) {
+      const { status, text } = await visit(path);
+      expect([path, status, text.match(/<html lang="([^"]+)"/)?.[1]]).toEqual([path, 200, language]);
+      expect(text).toContain(`<link rel="alternate" hreflang="en" href="https://rossi.nz${page}" />`);
+      expect(text).toContain(`<link rel="alternate" hreflang="fr" href="https://rossi.nz${french}" />`);
+      // A link that leaves the language by accident. The footer's own link to the other one is meant to.
+      const body = text.slice(text.indexOf("<body"));
+      const own = [...body.matchAll(/<a ([^>]*)href="(\/[^"]*)"([^>]*)>/g)].filter(([tag]) => !tag.includes("hrefLang") && !tag.includes("hreflang"));
+      for (const [, , href] of own)
+        if (!/^\/(archive\/|brand\/|download\/|media\/|assets\/|antoine|cv)/.test(href!)) expect(/^\/fr(\/|$)/.test(href!), `${href} on ${path}`).toBe(language === "fr");
+    }
+  }
+  const lost = await visit("/fr/nope");
+  expect(lost.status).toBe(404);
+  expect(lost.text).toContain("Il n’y a");
+  expect((await visit("/fr/projects/catalogr")).text).toContain("<title>Catalogr - L’inventaire de tes disques durs et cartes mémoire</title>");
+});
+
+test("keeps French next to the English it's for", async () => {
+  expect((await call("update_project", { slug: "catalogr", fr: { "Not in there": "Pas dedans" } })).text).toContain("aren't texts of Catalogr");
+  const { text, number } = await done("update_project", { slug: "catalogr", line: "A library of your drives" });
+  // The French of the old line went with it.
+  expect(text).toMatch(/still has these in English.*\["A library of your drives"\]/);
+  const { fr } = await json("get_project", { slug: "catalogr" });
+  expect(fr).not.toHaveProperty("A library of your hard drives and memory cards");
+  expect(Object.keys(fr).length).toBeGreaterThan(3);
+  const again = await done("update_project", { slug: "catalogr", fr: { "A library of your drives": "L’inventaire de tes disques" } });
+  expect(again.text).not.toContain("still has these in English");
+  expect((await visit("/fr/projects/catalogr")).text).toContain("L’inventaire de tes disques");
+  await done("undo", { change: number });
+});
+
+test("counts a visit, and shows it only on the side of the agents", async () => {
+  const browser = { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) Mobile/15E148 Safari/604.1", "cf-connecting-ip": "203.0.113.7", "cf-ipcountry": "FR" };
+  const say = (body: string, headers = {}) => fetch(`http://127.0.0.1:${site.port}/visit`, { method: "POST", body, headers: { ...browser, ...headers } });
+  const before = await json("visits");
+  expect((await say(JSON.stringify({ path: "/fr/projects", from: "https://www.example.com/some/post?id=3" }))).status).toBe(204);
+  for (const [body, headers] of [["not json"], ['{"path":"/nope"}'], ['{"path":"/404"}'], ["null"], ["x".repeat(5000)], ['{"path":"/"}', { dnt: "1" }], ['{"path":"/"}', { "sec-fetch-site": "cross-site" }]] as [string, object?][])
+    expect((await say(body, headers)).status).toBe(204);
+  const after = await json("visits");
+  expect(after.views - before.views).toBe(1);
+  expect(after).toMatchObject({ from: { "example.com": 1 }, pages: { "/projects": 1 }, countries: { FR: 1 }, on: { phone: 1 } });
+  const page = await (await fetch(`http://127.0.0.1:${site.adminPort}/visits?days=7`)).text();
+  expect(page).toContain("France");
+  expect(page).not.toContain("203.0.113.7");
+  expect((await visit("/visits")).status).toBe(404);
+  expect((await fetch(`http://127.0.0.1:${site.port}/visit`)).status).toBe(404);
 });
 
 test("every page and every old site shows its own title and picture when it's shared", async () => {
@@ -419,7 +482,8 @@ test("every page and every old site shows its own title and picture when it's sh
     if (!seen.has(picture)) expect(await sharp(await bytes(picture)).metadata(), picture).toMatchObject({ width: 1200, height: 630, format: "jpeg" });
     seen.add(picture);
   }
-  expect(seen.size).toBeGreaterThan(pages.length + old.length - 3);
+  // A project has one picture for both languages, and the page about privacy uses the one of the home page.
+  expect(seen.size).toBeGreaterThan(pages.length / 2 + old.length);
 });
 
 test("keeps the two sides apart", async () => {
