@@ -1,11 +1,11 @@
 // The download buttons. /download/<slug> goes straight to the file for the computer that asks, and
 // /download/<slug>.json says what there is. Files and versions come from the project's releases on GitHub.
-import { type Downloads, releases, type System, systems } from "../src/downloads.ts";
+import { type Downloads, type News, releases, type System, systems } from "../src/downloads.ts";
 import type { Project } from "../src/projects.ts";
 import type { Outside } from "./outside.ts";
 
 type File = { name: string; size: number; href: string };
-type Release = { version: string; files: File[] };
+type Release = { version: string; files: File[]; news?: News };
 
 const releasesOf = ({ links }: Pick<Project, "links">) => links.find(({ href }) => releases.test(href))?.href;
 
@@ -41,6 +41,38 @@ export function pick(files: File[], system: System, { agent = "", only = "" } = 
   if (system === "mac" && /^mac app$/i.test(only)) return apps.find(({ name }) => /\.zip$/i.test(name));
 }
 
+/** The first sentence of what each bullet in the notes of a release says, without its markup. */
+export function newsFrom(notes: string, date: string): News | undefined {
+  const bullets: string[] = [];
+  let skip = false;
+  let open = false;
+  for (const line of notes.split(/\r?\n/)) {
+    if (/^#/.test(line)) skip = /install|download|checksum|contributor/i.test(line);
+    const [, bullet] = line.match(/^[-*] +(.+)/) ?? [];
+    if (bullet && !skip) bullets.push(bullet);
+    // Long bullets go on on the next line.
+    else if (open && /^ +\S/.test(line)) bullets[bullets.length - 1] += ` ${line.trim()}`;
+    open = !skip && (!!bullet || (open && /^ +\S/.test(line)));
+  }
+  const all = bullets
+    .map((bullet) =>
+      bullet
+        // GitHub writes these itself.
+        .replace(/ by @\S+ in https:\S+$/, "")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/\*\*|`/g, "")
+        .replace(/ +[—–] +/g, ", ")
+        .replace(/(?<=\w)'(?=\w)/g, "’")
+        .replace(/(?<=[.!?])\s+(?=[A-Z]).*$/s, "")
+        .replace(/\.$/, "")
+        .trim(),
+    )
+    .filter((line) => line && line.length <= 240);
+  if (!all.length) return;
+  const lines = [...new Set(all)].slice(0, 5);
+  return { date, lines, more: lines.length < bullets.length };
+}
+
 const fresh = 30 * 60_000;
 const again = 2 * 60_000;
 
@@ -53,7 +85,7 @@ export function openDownloads(projects: () => Project[], outside: Pick<Outside, 
     const files = (answer.assets as { name: string; size: number; browser_download_url: string }[])
       .map(({ name, size, browser_download_url: href }) => ({ name, size, href }))
       .filter(({ href }) => href.startsWith(`https://github.com/`));
-    return { version: String(answer.tag_name).replace(/^v(?=\d)/, ""), files };
+    return { version: String(answer.tag_name).replace(/^v(?=\d)/, ""), files, news: newsFrom(String(answer.body ?? ""), String(answer.published_at)) };
   }
 
   /** GitHub answers 60 questions an hour, so an answer is kept for half an hour. An old one is better than none. */
@@ -93,7 +125,7 @@ export function openDownloads(projects: () => Project[], outside: Pick<Outside, 
         const file = pick(release?.files ?? [], system, { agent, only: kind });
         if (file) files[system] = { name: file.name, size: file.size };
       }
-      return { version: release?.version ?? "", page, files };
+      return { version: release?.version ?? "", page, files, ...(release?.news && { news: release.news }) };
     },
 
     /** Where the button goes: the file, or the page with all of them when none fits. */

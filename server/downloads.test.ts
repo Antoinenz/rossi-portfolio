@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import type { System } from "../src/downloads.ts";
 import type { Project } from "../src/projects.ts";
-import { openDownloads, pick, systemOf } from "./downloads.ts";
+import { newsFrom, openDownloads, pick, systemOf } from "./downloads.ts";
 
 const agents = {
   mac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15",
@@ -134,4 +134,18 @@ test("goes to the page with all files when nothing fits or GitHub doesn't answer
   expect(await bad.address("catalogr", agents.mac)).toBe(page);
   expect(await bad.list("catalogr")).toEqual({ version: "", page, files: {} });
   quiet.mockRestore();
+});
+
+test("takes the news out of the notes of a release", () => {
+  const notes = (text: string) => newsFrom(text, "2026-12-15T10:04:57Z");
+  expect(notes("First release.\r\n\r\n- **The graph runs out to the edge.** History is written\n  every half minute.\n- `{month}` in [notes](https://example.com) — it didn't before.\n")).toEqual({
+    date: "2026-12-15T10:04:57Z",
+    lines: ["The graph runs out to the edge", "{month} in notes, it didn’t before"],
+    more: false,
+  });
+  // What GitHub adds by itself, and how to install it, isn't news.
+  expect(notes("## What's Changed\n* Add a service by @Antoinenz in https://github.com/a/b/pull/2\n\n**Full Changelog**: https://github.com/a/b")?.lines).toEqual(["Add a service"]);
+  expect(notes("### Installation\n- **Windows** — the `.msi`\n- **macOS** — the `.dmg`")).toBeUndefined();
+  expect(notes("**Full Changelog**: https://github.com/a/b")).toBeUndefined();
+  expect(notes(Array.from({ length: 8 }, (_, i) => `- Thing ${i}`).join("\n"))).toMatchObject({ lines: { length: 5 }, more: true });
 });
