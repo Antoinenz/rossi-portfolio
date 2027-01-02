@@ -58,7 +58,7 @@ const Navigation = () => {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={clsx(
-                "relative after:absolute after:-inset-y-1 after:inset-x-0 font-medium text-md leading-tight px-3.5 max-[359px]:px-1.5 h-full flex items-center justify-center gap-1.5 max-[359px]:gap-1 rounded-full cursor-pointer transition-all active:scale-90 hover:scale-105",
+                "relative after:absolute after:-inset-y-1 after:inset-x-0 font-medium text-md leading-tight px-3.5 max-[379px]:px-2.5 max-[359px]:px-1.5 h-full flex items-center justify-center gap-1.5 max-[359px]:gap-1 rounded-full cursor-pointer transition-all active:scale-90 hover:scale-105",
                 active ? "bg-foreground/7" : "hover:bg-foreground/7 opacity-65",
                 hasScrolled ? "" : "lg:px-5 lg:gap-2",
               )}
