@@ -75,10 +75,13 @@ type Parts = pages.Parts & {
   /** The machines that may pass this on, because what those say about who it is gets believed. Empty means everybody. */
   proxies: string[];
   font?: string;
+  /** The <link>s to the icons of the site. */
+  icons?: string;
 };
 
 /** Answers everything under /admin, or says false when it isn't there for whoever asks. */
-export function openOwner({ address, proxies, font, ...parts }: Parts) {
+export function openOwner({ proxies, font, icons, ...parts }: Parts) {
+  const { address } = parts;
   const { auth, visits } = parts;
   const secure = address.startsWith("https:");
   const cookie = secure ? "__Secure-admin" : "admin";
@@ -272,7 +275,7 @@ export function openOwner({ address, proxies, font, ...parts }: Parts) {
     const section = slug ? "/admin/projects" : path;
     if (!(section in titles)) return false;
 
-    const page = (title: string, body: string) => send(200, "text/html", shell({ title, body, font, script: "/admin/page.js" }));
+    const page = (title: string, body: string) => send(200, "text/html", shell({ title, body, font, icons, script: "/admin/page.js" }));
     const session = isOpened(request) && sessionOf(request);
     if (!session) {
       if (path !== "/admin") send(303, "text/plain", "sign in first", { location: "/admin" });

@@ -40,7 +40,7 @@ In [`public/brand`](../../public/brand), all with an SVG and a PNG:
 
 `share.jpg`, for links that get shared, is drawn from `brand/share.html` with `node brand/share.mjs`.
 
-`favicon.svg`, `favicon.ico` (16, 32 and 48) and `apple-touch-icon.png` are one folder up, where browsers look for them.
+`favicon.svg`, `favicon.ico` (16, 32 and 48) and `apple-touch-icon.png` are one folder up, where browsers look for them. Browsers hold on to an icon for weeks, so the build puts a piece of its contents in its address (`/favicon.svg?v=…`): a new icon has a new address, and gets fetched.
 
 All of them are drawn by one script. Change the shape there, never in a file:
 

@@ -202,13 +202,14 @@ dialog form{margin-top:16px}
 `;
 
 /** A whole page around what's in it. `font` is where the site has its own one. */
-export const shell = ({ title, body, font, script }: { title: string; body: string; font?: string; script?: string }) => `<!doctype html>
+export const shell = ({ title, body, font, icons = "", script }: { title: string; body: string; font?: string; icons?: string; script?: string }) => `<!doctype html>
 <html lang="en-NZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${title}</title>
+${icons}
 <style>${font ? `@font-face{font-family:"IBM Plex Sans";font-weight:100 700;font-display:swap;src:url("${font}") format("woff2")}` : ""}${style}</style>${script ? `\n<script src="${script}" defer></script>` : ""}
 </head>
 <body>

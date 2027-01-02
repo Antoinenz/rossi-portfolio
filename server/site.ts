@@ -113,6 +113,7 @@ export async function start({
   const edits = openEdits(store, outside, uploads);
   const visits = await openVisits({ data, address, isPage: (path) => isPageOf(site, path) });
   const font = (await readdir(join(build, "dist/assets")).catch(() => [])).find((name) => /^plex-sans-(?!ext)[\w-]+\.woff2$/.test(name));
+  const icons = ((await readFile(join(build, "dist/index.html"), "utf8").catch(() => "")).match(/<link rel="(?:apple-touch-)?icon"[^>]*>/g) ?? []).join("\n");
   const downloads = openDownloads(store.projects, outside);
 
   const started = Date.now();
@@ -129,7 +130,7 @@ export async function start({
   };
 
   const auth = openAuth(data, address);
-  const owner = openOwner({ auth, visits, store, hosted, downloads, state, address, proxies, font: font && `/assets/${font}` });
+  const owner = openOwner({ auth, visits, store, hosted, downloads, state, address, proxies, font: font && `/assets/${font}`, icons });
   const visitors = publicServer(() => site, hosted.find, downloads, visits, owner, broke);
   const agents = adminServer({ store, edits, uploads, hosted, visits, address, hosts: adminHosts, broke });
 
