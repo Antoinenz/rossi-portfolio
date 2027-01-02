@@ -1555,8 +1555,8 @@
     },
     "links": [
       {
-        "label": "Open usb002.rossi.nz",
-        "href": "https://usb002.rossi.nz"
+        "label": "Open rossi.nz/usb002",
+        "href": "https://rossi.nz/usb002/"
       },
       {
         "label": "Code on GitHub",
@@ -1594,7 +1594,8 @@
       "All 34 tracks are in a queue next to the video, and you can jump to any of them with one click. The picture gets sharper or softer with your connection, or you turn it off and only listen.": "Les 34 morceaux sont dans une liste à côté de la vidéo, et tu passes de l’un à l’autre en un clic. L’image devient plus nette ou plus floue selon ta connexion, ou tu la coupes et tu écoutes seulement.",
       "The page is black with one typewriter font, and that’s about it.": "La page est noire avec une seule police de machine à écrire, et c’est à peu près tout.",
       "The title of the page: USB002, Fred again.. and Thomas Bangalter, Alexandra Palace, London, 27 February 2026": "Le titre de la page : USB002, Fred again.. et Thomas Bangalter, Alexandra Palace, Londres, 27 février 2026",
-      "USB002 with the video, the track that’s playing and the queue of 34 tracks": "USB002 avec la vidéo, le morceau en cours et la liste des 34 morceaux"
+      "USB002 with the video, the track that’s playing and the queue of 34 tracks": "USB002 avec la vidéo, le morceau en cours et la liste des 34 morceaux",
+      "Open rossi.nz/usb002": "Ouvrir rossi.nz/usb002"
     }
   },
   {

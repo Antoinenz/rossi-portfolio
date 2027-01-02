@@ -68,7 +68,7 @@ const fields = {
     .describe(`The 1 to 3 main things it's made with, at most ${limits.made}, like ["Rust", "egui"]. Names that get a logo or a link: Rust, Swift, SwiftUI, TypeScript, JavaScript, React, React Native, Expo, SvelteKit, Next.js, Node.js, SQLite, Tauri, Chrome, FFmpeg, WebKit, GPUI, egui, FreeRDP, Ratatui.`),
   links: z
     .array(z.strictObject({ label: z.string(), href: z.string() }))
-    .describe(`At most ${limits.links} buttons. An empty list is right for something only Antoine can open. The first is the big one and goes to the thing itself ("Open usb002.rossi.nz", "Download"), then "Code on GitHub" if the repo is public. For an app with its files in GitHub releases, link the first one to https://github.com/owner/repo/releases: the page then downloads the right file for the visitor’s computer by itself. https only, and they have to open for a stranger.`),
+    .describe(`At most ${limits.links} buttons. An empty list is right for something only Antoine can open. The first is the big one and goes to the thing itself ("Open podesentar.com", "Download"), then "Code on GitHub" if the repo is public. For an app with its files in GitHub releases, link the first one to https://github.com/owner/repo/releases: the page then downloads the right file for the visitor’s computer by itself. https only, and they have to open for a stranger.`),
   not_yet: z
     .boolean()
     .optional()
