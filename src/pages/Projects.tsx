@@ -3,8 +3,11 @@ import Footer from "../components/Footer/Footer";
 import GridIcon from "../components/Icons/Grid";
 import Image from "../components/Image";
 import Cover from "../components/Project/Cover";
+import Filters from "../components/Projects/Filters";
 import Row from "../components/Row";
-import { listed, newestFirst, pictureUrl, type Project, useProjects, when } from "../projects";
+import { filtered, useFilter } from "../filters";
+import { inWords, listed, newestFirst, pictureUrl, type Project, useProjects, when } from "../projects";
+import { useLanguage } from "../router";
 
 const Letter = ({ project, className }: { project: Project; className: string }) => (
   <span
@@ -52,7 +55,9 @@ const Banner = ({ project, early }: { project: Project; early: boolean }) => {
 };
 
 export function Projects() {
-  const projects = newestFirst(useProjects());
+  const all = useProjects();
+  const projects = newestFirst(filtered(all, useFilter()));
+  const { language, t, to } = useLanguage();
 
   return (
     <div className="flex flex-col min-h-screen items-center justify-center pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0">
@@ -63,30 +68,38 @@ export function Projects() {
         <div className="flex flex-col gap-6 w-full mt-4 lg:mt-0">
           <div className="flex flex-row items-center gap-3 opacity-100">
             <GridIcon fill="var(--foreground)" className="w-8 h-8 md:w-10 md:h-10" />
-            <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">Projects</h1>
+            <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">{t("Projects", "Projets")}</h1>
           </div>
 
           <p>
-            Apps, websites and tools I’ve made, newest first. Most of them are free and open source, so you can read the
-            code or run them yourself.
+            {t(
+              "Apps, websites and tools I’ve made, newest first. Most of them are free and open source, so you can read the code or run them yourself.",
+              "Des applis, des sites et des outils que j’ai faits, du plus récent au plus ancien. La plupart sont gratuits et open source, donc tu peux lire le code ou les faire tourner chez toi.",
+            )}
           </p>
+
+          <Filters projects={all} />
         </div>
 
         <div className="flex flex-col gap-9 md:gap-6 w-full">
-          {projects.length === 0 && <p>Nothing in here yet. Come back in a bit.</p>}
-          {projects.map((project, index) => (
+          {projects.length === 0 && <p>{t("Nothing in here yet. Come back in a bit.", "Il n’y a encore rien ici. Reviens un peu plus tard.")}</p>}
+          {projects.map((project, index) => {
+            const words = inWords(project, language);
+            return (
             <Row
               key={project.slug}
-              href={`/projects/${project.slug}`}
+              href={to(`/projects/${project.slug}`)}
+              cover={project.slug}
               style={{ "--accent": project.accent } as CSSProperties}
               picture={<Banner project={project} early={index < 3} />}
               icon={<Icon project={project} />}
               name={project.name}
-              date={when(project.date)}
-              title={project.line}
-              description={`${project.kind}, made with ${listed(project.made)}`}
+              date={when(project.date, language)}
+              title={words(project.line)}
+              description={`${words(project.kind)}${t(", made with", ", avec")} ${listed(project.made, language)}`}
             />
-          ))}
+            );
+          })}
         </div>
       </main>
 
