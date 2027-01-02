@@ -51,11 +51,17 @@ const heights = {
 const projectOf = (path: string) => split(path).page.match(/^\/projects\/(.+)$/)?.[1];
 const thisEntry = (): string => history.state?.entry ?? location.href;
 
-const load = async (): Promise<Project[]> => {
-  const answer = await fetch("/projects.json");
-  if (!answer.ok) throw new Error(`projects.json: ${answer.status}`);
-  return answer.json();
-};
+let loading: Promise<Project[]> | undefined;
+const load = () =>
+  (loading ??= fetch("/projects.json")
+    .then((answer) => {
+      if (!answer.ok) throw new Error(`projects.json: ${answer.status}`);
+      return answer.json();
+    })
+    .catch((error) => {
+      loading = undefined;
+      throw error;
+    }));
 
 /**
  * Plain links do the work: a click on one of our own pages swaps the page without a reload, so the
@@ -141,6 +147,13 @@ export function Router({
       history.scrollRestoration = "auto";
     };
 
+    // From the moment a finger or a mouse is on a link, so it's there at the click.
+    const near = (event: PointerEvent) => {
+      const href = (event.target as Element).closest?.("a")?.getAttribute("href");
+      if (href && !latest.current.projects.length && split(href).page.startsWith("/projects")) load().catch(() => {});
+    };
+
+    document.addEventListener("pointerover", near);
     document.addEventListener("click", click);
     addEventListener("popstate", back);
     addEventListener("pagehide", leave);
@@ -148,6 +161,7 @@ export function Router({
     const hidden = () => document.hidden && heights.keep(entry);
     document.addEventListener("visibilitychange", hidden);
     return () => {
+      document.removeEventListener("pointerover", near);
       document.removeEventListener("click", click);
       removeEventListener("popstate", back);
       removeEventListener("pagehide", leave);

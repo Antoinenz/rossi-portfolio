@@ -250,47 +250,9 @@ html.lenis body {
   }
 }
 
-/* A cover growing into its project's page, and back. See src/grow.ts. */
-::view-transition-group(cover) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
-  overflow: clip;
-  border-radius: 1rem;
-}
-
-::view-transition-image-pair(cover) {
-  isolation: auto;
-}
-
-::view-transition-old(cover),
-::view-transition-new(cover) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* They're nearly the same picture, so the old one stays under the new one instead of both going see-through. */
-::view-transition-old(cover) {
-  animation: none;
-}
-
-::view-transition-new(cover) {
-  animation: 0.3s both cover-comes;
-}
-
+/* The picture of a list's line that came in late. */
 @keyframes cover-comes {
   from {
     opacity: 0;
   }
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.25s;
-}
-
-/* The top bar stays over it. */
-::view-transition-group(top-bar) {
-  z-index: 1;
-  animation-duration: 0.25s;
 }

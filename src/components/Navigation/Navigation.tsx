@@ -33,7 +33,6 @@ const Navigation = () => {
     <div className="w-full flex items-center justify-center">
       <nav
         aria-label={t("Main", "Principale")}
-        style={{ viewTransitionName: "top-bar" }}
         className={clsx(
           "fixed top-1 md:top-2 flex flex-row md:gap-1 bg-card rounded-full p-1.5 h-12 -mb-12 md:-mb-14 z-10 transition-all ease-(--bezier-jiggle) duration-270",
           hasScrolled ? "shadow-xl/15 lg:top-3" : "shadow-lg lg:top-6 md:h-14",

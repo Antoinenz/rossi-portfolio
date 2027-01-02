@@ -27,12 +27,12 @@ const ProjectHeader = ({ project }: { project: Project }) => {
         )}
       </div>
 
-      <div className="relative w-full flex justify-center h-24 md:h-36 -mt-16 drop-shadow-xl/25 transition-all ease-(--bezier-jiggle) duration-200 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-xl/30">
+      <div data-icon className="relative w-fit mx-auto flex justify-center h-24 md:h-36 -mt-16 drop-shadow-xl/25 transition-all ease-(--bezier-jiggle) duration-200 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-xl/30">
         <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          whileInView={logoLoaded ? { scale: 1, opacity: 1 } : undefined}
+          initial={grown ? false : { scale: 0.8, opacity: 0 }}
+          animate={logoLoaded || grown ? { scale: 1, opacity: 1 } : undefined}
           transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
-          className="relative w-full max-w-160 h-24 md:h-36 flex justify-center"
+          className="relative h-24 md:h-36 flex justify-center"
         >
           {icon ? (
             <Image
@@ -41,6 +41,8 @@ const ProjectHeader = ({ project }: { project: Project }) => {
               width={icon.width}
               height={icon.height}
               priority
+              // The one from the list, until the big one is there.
+              style={grown && !logoLoaded ? { background: `url("${pictureUrl(project, icon, icon.widths[0])}") center / 100% 100%` } : undefined}
               className="h-full w-auto rounded-[22%]"
               onReady={() => setLogoLoaded(true)}
             />
