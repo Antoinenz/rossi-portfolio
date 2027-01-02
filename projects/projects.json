@@ -58,7 +58,13 @@
         "text": "I made the first version in March 2025. In June 2026 I rewrote it, so that there’s no server to look after any more: it’s a few plain pages, and the links are in a database at Supabase."
       }
     ],
-    "accent": "#0062cc"
+    "accent": "#0062cc",
+    "fr": {
+      "Makes long links short": "Raccourcit les liens trop longs",
+      "You paste a long link and get a short one at shortlink.nz, which is easier to type or to read out loud. You don’t need an account, and it counts how often each link gets opened.": "Tu colles un long lien et tu en reçois un court sur shortlink.nz, plus facile à taper ou à lire à voix haute. Pas besoin de compte, et il compte combien de fois chaque lien est ouvert.",
+      "I made the first version in March 2025. In June 2026 I rewrote it, so that there’s no server to look after any more: it’s a few plain pages, and the links are in a database at Supabase.": "J’ai fait la première version en mars 2025. En juin 2026, je l’ai réécrite pour qu’il n’y ait plus de serveur à surveiller : c’est quelques pages toutes simples, et les liens sont dans une base de données chez Supabase.",
+      "ShortLink with a long address pasted in, ready to be made short": "ShortLink avec une longue adresse collée, prête à être raccourcie"
+    }
   },
   {
     "slug": "monster-prod",
@@ -120,7 +126,13 @@
         "text": "I made it together with others, by hand and without a framework: only HTML, CSS and JavaScript."
       }
     ],
-    "accent": "#1e40af"
+    "accent": "#1e40af",
+    "fr": {
+      "Website of a group that does sound, video and lights": "Le site d’un groupe qui fait le son, la vidéo et la lumière",
+      "Monster Prod is a group in Les Sables d’Olonne, in France, that does the sound, the video and the lights at events. Their website shows what they do and how to reach them, in French.": "Monster Prod est un groupe des Sables d’Olonne qui s’occupe du son, de la vidéo et de la lumière pendant des événements. Leur site montre ce qu’ils font et comment les joindre.",
+      "I made it together with others, by hand and without a framework: only HTML, CSS and JavaScript.": "Je l’ai fait avec d’autres, à la main et sans framework : juste du HTML, du CSS et du JavaScript.",
+      "The first screen of monsterprod.fr, with a dance hall in purple light behind the title": "Le premier écran de monsterprod.fr, avec une salle de danse en lumière violette derrière le titre"
+    }
   },
   {
     "slug": "downloadanything",
@@ -195,7 +207,14 @@
         }
       }
     ],
-    "accent": "#1a1a1a"
+    "accent": "#1a1a1a",
+    "fr": {
+      "Saves the video or music behind a link": "Enregistre la vidéo ou la musique derrière un lien",
+      "You paste a link, it finds the video behind it, and you save the file in the quality you want, or only the sound. It also takes a whole playlist, or a pile of links at once.": "Tu colles un lien, il trouve la vidéo derrière, et tu enregistres le fichier dans la qualité que tu veux, ou juste le son. Il accepte aussi une playlist entière, ou un tas de liens d’un coup.",
+      "[yt-dlp](https://github.com/yt-dlp/yt-dlp) does the downloading, and I made everything around it. You need an invite to get in, because it all runs on one small server of mine. Your history is locked with your password, so I can’t read it either.": "C’est [yt-dlp](https://github.com/yt-dlp/yt-dlp) qui télécharge, et j’ai fait tout ce qu’il y a autour. Il faut une invitation pour entrer, parce que tout tourne sur un seul petit serveur à moi. Ton historique est verrouillé avec ton mot de passe, donc je ne peux pas le lire non plus.",
+      "downloadanything with two downloads running and a third that’s ready to save": "downloadanything avec deux téléchargements en cours et un troisième prêt à enregistrer",
+      "The whole page, with a field for a link and three downloads under it": "La page entière, avec un champ pour un lien et trois téléchargements en dessous"
+    }
   },
   {
     "slug": "fidget",
@@ -292,7 +311,16 @@
         "text": "If you put the computer to sleep yourself, by closing the lid for example, Fidget takes the hint and turns off. So far I’ve only tried it on a Mac. There are versions for Windows and Linux too."
       }
     ],
-    "accent": "#0c7460"
+    "accent": "#0c7460",
+    "fr": {
+      "Keeps your computer awake": "Garde ton ordinateur éveillé",
+      "Fidget sits in the menu bar and keeps the computer awake and your status active. You tell it for how long: fifteen minutes, until half past five, or until you turn it off.": "Fidget vit dans la barre des menus. Il garde l’ordinateur éveillé et ton statut actif. Tu lui dis pour combien de temps : un quart d’heure, jusqu’à cinq heures et demie, ou jusqu’à ce que tu l’éteignes.",
+      "It has three modes. Classic nudges the mouse a few pixels and back. Personified moves it in curves, with pauses, like a hand would. Virtual leaves the mouse alone and asks the system to stay awake.": "Il a trois modes. Classic pousse la souris de quelques pixels et la ramène. Personified la fait bouger en courbes, avec des pauses, comme une main. Virtual laisse la souris tranquille et demande au système de rester éveillé.",
+      "If you put the computer to sleep yourself, by closing the lid for example, Fidget takes the hint and turns off. So far I’ve only tried it on a Mac. There are versions for Windows and Linux too.": "Si tu mets toi-même l’ordinateur en veille, en fermant l’écran par exemple, Fidget comprend et s’éteint. Pour l’instant je ne l’ai essayé que sur un Mac. Il y a aussi des versions pour Windows et Linux.",
+      "Fidget’s settings with three modes to pick from: Classic, Personified and Virtual": "Les réglages de Fidget, avec trois modes au choix : Classic, Personified et Virtual",
+      "Fidget’s general settings": "Les réglages généraux de Fidget",
+      "The three ways to fidget.": "Trois façons de gigoter."
+    }
   },
   {
     "slug": "chit",
@@ -389,7 +417,17 @@
         "text": "It keeps everything in one file, which you can put wherever you like. The invoices are set in [IBM Plex Sans](https://github.com/IBM/plex), the same font as this site."
       }
     ],
-    "accent": "#2a6f45"
+    "accent": "#2a6f45",
+    "fr": {
+      "Simple invoices that stay on your computer": "Des factures simples qui restent sur ton ordinateur",
+      "Fill in your details once, set up a job with what it costs, and Chit makes the PDF whenever it’s due. It adds everything up, does the GST and counts the invoice numbers.": "Tu remplis tes infos une fois, tu crées un travail avec son prix, et Chit fait le PDF à chaque fois qu’il faut. Il fait les additions, ajoute la TVA et tient les numéros de facture.",
+      "Jobs can repeat, and Chit tells you when one is ready to send. Write {month} in a description and it turns into the right month by itself.": "Les travaux peuvent se répéter, et Chit te dit quand il y en a un à envoyer. Écris {month} dans une description et il met le bon mois tout seul.",
+      "It keeps everything in one file, which you can put wherever you like. The invoices are set in [IBM Plex Sans](https://github.com/IBM/plex), the same font as this site.": "Il garde tout dans un seul fichier, que tu mets où tu veux. Les factures sont en [IBM Plex Sans](https://github.com/IBM/plex), la même police que ce site.",
+      "An invoice in Chit, with a preview of the finished PDF next to it": "Une facture dans Chit, avec l’aperçu du PDF à côté",
+      "Chit with a list of invoices, the details of one of them, and a preview of its PDF": "Chit avec une liste de factures, les détails de l’une d’elles et l’aperçu de son PDF",
+      "A monthly cleaning job in Chit, ready to be invoiced, with a preview of the invoice": "Un ménage mensuel dans Chit, prêt à être facturé, avec l’aperçu de la facture",
+      "A job that repeats every month. The people in it are made up.": "Un travail qui revient chaque mois. Les gens dedans sont inventés."
+    }
   },
   {
     "slug": "tag-apps",
@@ -479,7 +517,17 @@
         }
       }
     ],
-    "accent": "#b0431c"
+    "accent": "#b0431c",
+    "fr": {
+      "Three small apps that tidy up media files": "Trois petites applis qui rangent tes fichiers audio et vidéo",
+      "Music and video files have tags inside them, like the artist, the date and the cover. Downloaded files often come without. I made three apps that each do one part of fixing that.": "Les fichiers de musique et de vidéo ont des tags à l’intérieur, comme l’artiste, la date et la pochette. Les fichiers téléchargés n’en ont souvent pas. J’ai fait trois applis qui règlent chacune une partie du problème.",
+      "[Tagfill](https://github.com/Antoinenz/tagfill) works out which online video a file came from and fills in what’s missing. Often the id in the file’s name is enough, and it knows what those look like on about 50 sites.": "[Tagfill](https://github.com/Antoinenz/tagfill) trouve de quelle vidéo en ligne vient un fichier et remplit ce qui manque. Souvent, l’identifiant dans le nom du fichier suffit, et il sait à quoi ça ressemble sur une cinquantaine de sites.",
+      "[Tagedit](https://github.com/Antoinenz/tagedit) shows the tags of a whole folder in one list, where you can change one file or a few hundred.": "[Tagedit](https://github.com/Antoinenz/tagedit) montre les tags de tout un dossier dans une seule liste, où tu peux changer un fichier ou quelques centaines.",
+      "[Tagsort](https://github.com/Antoinenz/tagsort) then moves everything into folders, by artist, album, year or whatever else you pick. It shows you where each file will go first.": "[Tagsort](https://github.com/Antoinenz/tagsort) range ensuite le tout dans des dossiers, par artiste, album, année ou ce que tu veux d’autre. Il te montre d’abord où ira chaque fichier.",
+      "The icons of Tagfill, Tagsort and Tagedit next to each other": "Les icônes de Tagfill, Tagsort et Tagedit côte à côte",
+      "Tagsort with its sorting rules on the left and, on the right, the artists it found and what will happen to each": "Tagsort avec ses règles de tri à gauche et, à droite, les artistes trouvés et ce qui va arriver à chacun",
+      "Tagsort, just before it moves eight files into three folders.": "Tagsort, juste avant de ranger huit fichiers dans trois dossiers."
+    }
   },
   {
     "slug": "remoteapps",
@@ -547,7 +595,14 @@
         "text": "What I added: video that the Mac’s own hardware decodes, windows that redraw while you resize them, a start screen that remembers your PCs, and everything in English."
       }
     ],
-    "accent": "#0a5bb8"
+    "accent": "#0a5bb8",
+    "fr": {
+      "Windows programs in their own Mac windows": "Tes programmes Windows dans leurs propres fenêtres Mac",
+      "remoteapps connects to a Windows PC you already have and opens its programs as separate windows on the Mac. Each one gets its own icon in the Dock, and you can copy and paste between the two.": "remoteapps se connecte à un PC Windows que tu as déjà et ouvre ses programmes dans des fenêtres séparées sur le Mac. Chacun a sa propre icône dans le Dock, et le copier-coller marche entre les deux.",
+      "This one is a fork. It started from kkguai, which is now called [WindowBridge, by MadeBy19](https://github.com/MadeBy19/WindowBridge), and that grew out of [pstsc, by D-opamin-e](https://github.com/D-opamin-e/pstsc).": "Celui-ci est un fork. Il est parti de kkguai, qui s’appelle maintenant [WindowBridge, par MadeBy19](https://github.com/MadeBy19/WindowBridge), lui-même issu de [pstsc, par D-opamin-e](https://github.com/D-opamin-e/pstsc).",
+      "What I added: video that the Mac’s own hardware decodes, windows that redraw while you resize them, a start screen that remembers your PCs, and everything in English.": "Ce que j’ai ajouté : la vidéo décodée par le matériel du Mac, des fenêtres qui se redessinent pendant que tu les redimensionnes, un écran de départ qui se souvient de tes PC, et tout en anglais.",
+      "A Windows window in front of a Mac one, as on the icon of remoteapps": "Une fenêtre Windows devant une fenêtre Mac, comme sur l’icône de remoteapps"
+    }
   },
   {
     "slug": "kestrel",
@@ -631,7 +686,15 @@
         "text": "Extensions made for Safari work, and so do many from the Chrome Web Store. Bookmarks and history can sync between your Macs, and they’re encrypted before they leave. It’s new and still changes quickly."
       }
     ],
-    "accent": "#1f4fd8"
+    "accent": "#1f4fd8",
+    "fr": {
+      "A browser for the Mac that goes easy on memory": "Un navigateur pour Mac qui ménage ta mémoire",
+      "Kestrel uses WebKit, the engine inside Safari, and takes its looks from [Helium](https://helium.computer). The logic is written in Rust, with a thin layer of Swift on top.": "Kestrel utilise WebKit, le moteur de Safari, et s’inspire de [Helium](https://helium.computer) pour son look. La logique est écrite en Rust, avec une fine couche de Swift par-dessus.",
+      "It’s meant to run as light as possible. When memory gets short, tabs you haven’t used for a while go to sleep. Go back to one and you see a picture of the page until the real one is there, at the place you left it.": "Il est fait pour être le plus léger possible. Quand la mémoire manque, les onglets que tu n’as pas utilisés depuis un moment s’endorment. Si tu y reviens, tu vois une image de la page jusqu’à ce que la vraie soit là, à l’endroit où tu l’avais laissée.",
+      "Extensions made for Safari work, and so do many from the Chrome Web Store. Bookmarks and history can sync between your Macs, and they’re encrypted before they leave. It’s new and still changes quickly.": "Les extensions faites pour Safari marchent, et beaucoup de celles du Chrome Web Store aussi. Les favoris et l’historique peuvent se synchroniser entre tes Mac, et ils sont chiffrés avant de partir. C’est tout nouveau et ça change encore vite.",
+      "The Kestrel browser with four tabs, open on the Wikipedia page about the common kestrel": "Le navigateur Kestrel avec quatre onglets, ouvert sur la page Wikipédia du faucon crécerelle",
+      "Kestrel, reading about kestrels. Photo of the bird: Andreas Trepte, CC BY-SA 2.5.": "Kestrel, en pleine lecture sur les crécerelles. Photo de l’oiseau : Andreas Trepte, CC BY-SA 2.5."
+    }
   },
   {
     "slug": "picobot",
@@ -738,7 +801,17 @@
         "text": "It isn’t out yet. Leave your email on [picobot.app](https://picobot.app) if you’d like to hear when it is."
       }
     ],
-    "accent": "#1b1c22"
+    "accent": "#1b1c22",
+    "fr": {
+      "One chat app for all your AI agents": "Une seule appli pour parler à tous tes agents IA",
+      "Picobot is for AI agents that you run yourself, like [Hermes](https://hermesagent.com) and [OpenClaw](https://openclaw.ai). Each one gets its own chat, and a little face with a shape and a colour you pick.": "Picobot est fait pour les agents IA que tu fais tourner toi-même, comme [Hermes](https://hermesagent.com) et [OpenClaw](https://openclaw.ai). Chacun a sa propre discussion, et un petit visage dont tu choisis la forme et la couleur.",
+      "When an agent wants to run a command, it can ask you first, and you answer with a tap. On the welcome screen their eyes follow your finger, for no reason other than that it’s nice.": "Quand un agent veut lancer une commande, il peut te demander d’abord, et tu réponds d’un doigt. Sur l’écran d’accueil, leurs yeux suivent ton doigt, sans autre raison que c’est mignon.",
+      "It isn’t out yet. Leave your email on [picobot.app](https://picobot.app) if you’d like to hear when it is.": "Il n’est pas encore sorti. Laisse ton e-mail sur [picobot.app](https://picobot.app) si tu veux savoir quand il le sera.",
+      "Three iPhones with Picobot: the list of chats, a chat where a bot asks before it runs a command, and a new bot": "Trois iPhones avec Picobot : la liste des discussions, une discussion où un bot demande avant de lancer une commande, et un nouveau bot",
+      "Picobot’s first screen, a list of bots and chats": "Le premier écran de Picobot, une liste de bots et de discussions",
+      "A chat in Picobot, where a bot asks before it runs a command": "Une discussion dans Picobot, où un bot demande avant de lancer une commande",
+      "Making a new bot in Picobot by picking a shape and a colour for it": "Un nouveau bot dans Picobot, avec une forme et une couleur à choisir"
+    }
   },
   {
     "slug": "cv-studio",
@@ -830,7 +903,18 @@
         "text": "It grew out of the script that made my own CV. The navy template is still that one."
       }
     ],
-    "accent": "#b91a53"
+    "accent": "#b91a53",
+    "fr": {
+      "Design your CV right on the page": "Fais ton CV directement sur la page",
+      "In CV Studio you type straight on the CV. You can drag sections around and switch between five templates, and a bar at the top shows how much room is left on the page.": "Dans CV Studio, tu écris directement sur le CV. Tu peux déplacer les parties et changer entre cinq modèles, et une barre en haut montre combien de place il reste sur la page.",
+      "It makes a cover letter in the same style, and it can cut you out of the background of your photo, which happens in your browser. When you’re done you get a PDF or a picture. You can use all of this without an account.": "Il fait une lettre de motivation dans le même style, et il peut te détourer sur ta photo, ce qui se passe dans ton navigateur. À la fin tu as un PDF ou une image. Tu peux faire tout ça sans compte.",
+      "It grew out of the script that made my own CV. The navy template is still that one.": "Il est parti du script qui faisait mon propre CV. Le modèle bleu marine, c’est encore celui-là.",
+      "Two CVs made with CV Studio, in two of its looks": "Deux CV faits avec CV Studio, dans deux de ses styles",
+      "CV Studio with its example CV open, an outline on the left and settings on the right": "CV Studio avec son CV d’exemple ouvert, un plan à gauche et les réglages à droite",
+      "Two of CV Studio’s templates with the same example CV in them: navy and editorial": "Deux modèles de CV Studio avec le même CV d’exemple : bleu marine et éditorial",
+      "You type straight on the page. The bar at the top says how much room is left.": "Tu écris directement sur la page. La barre en haut dit combien de place il reste.",
+      "Two of the templates.": "Deux des modèles."
+    }
   },
   {
     "slug": "still-here",
@@ -894,7 +978,14 @@
         "text": "There’s a test page with it that puts what a website sees next to what’s really going on."
       }
     ],
-    "accent": "#1d4fc4"
+    "accent": "#1d4fc4",
+    "fr": {
+      "Makes websites think you never left": "Fait croire aux sites que tu n’es jamais parti",
+      "A website can tell when you switch to another tab, resize the window or go full screen. Some watch your mouse leave the page, and throw a pop-up at you just as you’re going.": "Un site peut savoir quand tu changes d’onglet, que tu redimensionnes la fenêtre ou que tu passes en plein écran. Certains regardent ta souris quitter la page, et te lancent un pop-up juste quand tu t’en vas.",
+      "With Still Here, they always see someone who’s sitting there looking at the page. It also gives you back copy, paste and right-click on sites that block them. You choose what to hide for each site, and a number on the icon shows how many times it stepped in.": "Avec Still Here, ils voient toujours quelqu’un assis là, à regarder la page. Il te rend aussi le copier, le coller et le clic droit sur les sites qui les bloquent. Tu choisis ce que tu caches pour chaque site, et un chiffre sur l’icône montre combien de fois il est intervenu.",
+      "There’s a test page with it that puts what a website sees next to what’s really going on.": "Il vient avec une page de test qui met côte à côte ce qu’un site voit et ce qui se passe vraiment.",
+      "Still Here’s switches for one website, like tab focus and the mouse leaving the page": "Les interrupteurs de Still Here pour un site, comme l’onglet actif et la souris qui quitte la page"
+    }
   },
   {
     "slug": "swiftdenon",
@@ -958,7 +1049,14 @@
         "text": "There’s no download yet, so for now you’d have to build it yourself. It has a demo mode in case you don’t own an amp."
       }
     ],
-    "accent": "#2b3fc9"
+    "accent": "#2b3fc9",
+    "fr": {
+      "A remote for Denon and Marantz amps": "Une télécommande pour amplis Denon et Marantz",
+      "SwiftDenon finds the amp on your network and keeps a live connection to it. If someone turns the knob on the front, the number in the app changes along with it.": "SwiftDenon trouve l’ampli sur ton réseau et reste connecté en direct. Si quelqu’un tourne le bouton à l’avant, le chiffre dans l’appli change avec.",
+      "It does the volume, inputs and sound settings, for up to three zones. In the Mac’s menu bar, the icon is a tiny dial that shows the volume. On an iPhone, the volume buttons turn the amp up and down while the app is open.": "Il gère le volume, les entrées et les réglages du son, pour trois zones au plus. Dans la barre des menus du Mac, l’icône est un tout petit cadran qui montre le volume. Sur un iPhone, les boutons de volume montent et baissent l’ampli tant que l’appli est ouverte.",
+      "There’s no download yet, so for now you’d have to build it yourself. It has a demo mode in case you don’t own an amp.": "Il n’y a pas encore de téléchargement, donc pour l’instant il faut le compiler soi-même. Il a un mode démo si tu n’as pas d’ampli.",
+      "A volume knob with a scale of dots around it, as on the icon of SwiftDenon": "Un bouton de volume entouré d’une échelle de points, comme sur l’icône de SwiftDenon"
+    }
   },
   {
     "slug": "battery-tray",
@@ -1038,7 +1136,16 @@
         "text": "The whole thing is one file of about half a megabyte, and there’s nothing to install. It can also show you the health of the battery: how much it still holds compared to when it was new."
       }
     ],
-    "accent": "#14713a"
+    "accent": "#14713a",
+    "fr": {
+      "Works out how long your battery will really last": "Calcule combien de temps ta batterie va vraiment tenir",
+      "battery-tray sits in the Windows taskbar and says how long your laptop has left. It reads the watts going in and out of the battery, and over time it learns how yours charges.": "battery-tray vit dans la barre des tâches de Windows et dit combien de temps il reste à ton portable. Il lit les watts qui entrent et sortent de la batterie, et avec le temps il apprend comment la tienne se charge.",
+      "Every guess comes with a range. The app checks how its earlier guesses turned out, and that decides how sure it claims to be.": "Chaque estimation vient avec une marge. L’appli vérifie ce que ses anciennes estimations ont donné, et c’est ce qui décide à quel point elle se dit sûre d’elle.",
+      "The whole thing is one file of about half a megabyte, and there’s nothing to install. It can also show you the health of the battery: how much it still holds compared to when it was new.": "Le tout tient dans un fichier d’environ un demi-mégaoctet, et il n’y a rien à installer. Il peut aussi te montrer la santé de la batterie : ce qu’elle garde encore par rapport à quand elle était neuve.",
+      "Three panels of battery-tray, the one in front at 98.49% with 3 hours and 22 minutes left": "Trois panneaux de battery-tray, celui de devant à 98,49 % avec 3 heures et 22 minutes restantes",
+      "The time left, 4 hours 21 minutes, with a note that says between 2:10 and 6:32, still learning": "Le temps restant, 4 heures 21, avec une note qui dit entre 2:10 et 6:32, encore en apprentissage",
+      "Point at the time left and it admits how sure it is.": "Pointe le temps restant et il avoue à quel point il est sûr."
+    }
   },
   {
     "slug": "catalogr",
@@ -1120,7 +1227,16 @@
         "text": "It can draw your card case too, both layers of it, and you drag a card to move it. If you have more than one computer, they can share a library through a small server of your own."
       }
     ],
-    "accent": "#3f4c69"
+    "accent": "#3f4c69",
+    "fr": {
+      "A library of your hard drives and memory cards": "L’inventaire de tes disques durs et cartes mémoire",
+      "Catalogr keeps track of hard drives, USB sticks and memory cards, and remembers what’s on them. Plug one in and it makes a list of the files. You can search that list later, when the drive is back in its drawer.": "Catalogr garde une trace de tes disques durs, clés USB et cartes mémoire, et se souvient de ce qu’il y a dessus. Branches-en un et il fait la liste des fichiers. Tu peux chercher dans cette liste plus tard, quand le disque est de retour dans son tiroir.",
+      "Each drive gets a picture of the right model, so you can tell which one it means. It also writes down what happened to it, such as the last time it was checked or formatted.": "Chaque disque a une image du bon modèle, pour que tu saches duquel il parle. Il note aussi ce qui lui est arrivé, comme la dernière fois qu’il a été vérifié ou formaté.",
+      "It can draw your card case too, both layers of it, and you drag a card to move it. If you have more than one computer, they can share a library through a small server of your own.": "Il peut aussi dessiner ta boîte à cartes, avec ses deux étages, et tu glisses une carte pour la déplacer. Si tu as plusieurs ordinateurs, ils peuvent partager un inventaire par un petit serveur à toi.",
+      "A case of memory cards, drawn as it is in Catalogr": "Une boîte de cartes mémoire, comme Catalogr la dessine",
+      "Catalogr showing a case of SD cards as it looks in real life, and the history of the card that’s picked": "Catalogr qui montre une boîte de cartes SD comme elle est en vrai, et l’historique de la carte choisie",
+      "A sample card case, with each card in its own slot.": "Une boîte d’exemple, avec chaque carte à sa place."
+    }
   },
   {
     "slug": "vitrine",
@@ -1193,7 +1309,16 @@
         "text": "It runs on one small server, with one folder to back up. [My own photos](https://portfolio.rossi.nz) are on it."
       }
     ],
-    "accent": "#4d4285"
+    "accent": "#4d4285",
+    "fr": {
+      "A photo gallery you host yourself": "Une galerie photo à héberger soi-même",
+      "A vitrine is the glass case a gallery shows its work in. This one is for a single photographer. Each collection is a loose stack of prints that leans towards your mouse, and it spreads out into a grid when you open it.": "Une vitrine, c’est là qu’on expose ce qu’on veut montrer. Celle-ci est pour un seul photographe. Chaque collection est une pile de tirages un peu en vrac qui penche vers ta souris, et elle s’étale en grille quand tu l’ouvres.",
+      "Collections are sorted by the day the photos were taken, so an old film you scan today doesn’t jump to the top. There’s no separate admin page either. You sign in and change things where they are.": "Les collections sont triées par le jour où les photos ont été prises, donc une vieille pellicule que tu scannes aujourd’hui ne passe pas en haut. Il n’y a pas de page d’administration à part. Tu te connectes et tu changes les choses là où elles sont.",
+      "It runs on one small server, with one folder to back up. [My own photos](https://portfolio.rossi.nz) are on it.": "Elle tourne sur un petit serveur, avec un seul dossier à sauvegarder. [Mes propres photos](https://portfolio.rossi.nz) sont dessus.",
+      "Three stacks of photos: a cat at dusk, a full moon behind the Sky Tower, and sailing boats": "Trois piles de photos : un chat au crépuscule, une pleine lune derrière la Sky Tower et des voiliers",
+      "The Supermoon collection, with photos of an orange moon behind the Sky Tower": "La collection Supermoon, avec des photos d’une lune orange derrière la Sky Tower",
+      "One collection, opened.": "Une collection, ouverte."
+    }
   },
   {
     "slug": "autotype",
@@ -1258,7 +1383,14 @@
         "text": "The plan carries on after you close the tab."
       }
     ],
-    "accent": "#2b2a26"
+    "accent": "#2b2a26",
+    "fr": {
+      "Types out a Google Doc like a person would": "Tape un Google Doc comme une vraie personne",
+      "You give Autotype a Google Doc to copy and one to write into. It types the first into the second in real time, with pauses and typos that it notices a few words later and fixes.": "Tu donnes à Autotype un Google Doc à copier et un autre où écrire. Il tape le premier dans le deuxième en temps réel, avec des pauses et des fautes de frappe qu’il remarque quelques mots plus loin et corrige.",
+      "You decide how fast it types, how many mistakes it makes and between which hours it works. From that it plans the whole thing, breaks and days off included, and shows when it’ll be done. Or you give it a deadline and it spreads the work out until then.": "Tu décides à quelle vitesse il tape, combien de fautes il fait et entre quelles heures il travaille. Avec ça, il planifie tout, pauses et jours de repos compris, et montre quand ce sera fini. Ou tu lui donnes une date limite et il répartit le travail jusque-là.",
+      "The plan carries on after you close the tab.": "Le plan continue même si tu fermes l’onglet.",
+      "The title of Autotype’s first page: Your document, typed out like a person would": "Le titre de la première page d’Autotype : Your document, typed out like a person would"
+    }
   },
   {
     "slug": "openair",
@@ -1312,7 +1444,14 @@
         "text": "It runs in a terminal for now, and you have to build it yourself. I haven’t been able to try it on a HomePod. If you have one, let me know how it goes."
       }
     ],
-    "accent": "#0c6272"
+    "accent": "#0c6272",
+    "fr": {
+      "Plays the sound of a Windows PC on AirPlay speakers": "Le son d’un PC Windows sur des enceintes AirPlay",
+      "OpenAir sends whatever your Windows PC is playing to an Apple TV or another AirPlay 2 speaker. It can do several rooms at once, and they stay in time with each other.": "OpenAir envoie ce que joue ton PC Windows vers une Apple TV ou une autre enceinte AirPlay 2. Il peut le faire dans plusieurs pièces à la fois, et elles restent synchronisées.",
+      "I wrote the protocol from scratch in Rust, from finding and pairing the speakers to the shared clock that keeps the rooms together. It works with an Apple TV and with [Shairport Sync](https://github.com/mikebrady/shairport-sync). Pause with the Apple TV’s remote and the music on the PC pauses.": "J’ai écrit le protocole de zéro en Rust, de la recherche des enceintes à l’horloge commune qui garde les pièces ensemble. Il marche avec une Apple TV et avec [Shairport Sync](https://github.com/mikebrady/shairport-sync). Mets en pause avec la télécommande de l’Apple TV et la musique s’arrête sur le PC.",
+      "It runs in a terminal for now, and you have to build it yourself. I haven’t been able to try it on a HomePod. If you have one, let me know how it goes.": "Pour l’instant il tourne dans un terminal, et il faut le compiler soi-même. Je n’ai pas pu l’essayer sur un HomePod. Si tu en as un, dis-moi ce que ça donne.",
+      "OpenAir in a terminal, playing a song on three receivers in different rooms": "OpenAir dans un terminal, qui joue une chanson sur trois récepteurs dans des pièces différentes"
+    }
   },
   {
     "slug": "usb002",
@@ -1384,7 +1523,15 @@
         "text": "The page is black with one typewriter font, and that’s about it."
       }
     ],
-    "accent": "#16181d"
+    "accent": "#16181d",
+    "fr": {
+      "One night at Alexandra Palace, as a website": "Une nuit à l’Alexandra Palace, sous forme de site",
+      "On 27 February 2026, Fred again.. and Thomas Bangalter played back to back at Alexandra Palace in London. USB002 is a page for that one set, as a homage.": "Le 27 février 2026, Fred again.. et Thomas Bangalter ont mixé ensemble à l’Alexandra Palace, à Londres. USB002 est une page pour ce set-là, en hommage.",
+      "All 34 tracks are in a queue next to the video, and you can jump to any of them with one click. The picture gets sharper or softer with your connection, or you turn it off and only listen.": "Les 34 morceaux sont dans une liste à côté de la vidéo, et tu passes de l’un à l’autre en un clic. L’image devient plus nette ou plus floue selon ta connexion, ou tu la coupes et tu écoutes seulement.",
+      "The page is black with one typewriter font, and that’s about it.": "La page est noire avec une seule police de machine à écrire, et c’est à peu près tout.",
+      "The title of the page: USB002, Fred again.. and Thomas Bangalter, Alexandra Palace, London, 27 February 2026": "Le titre de la page : USB002, Fred again.. et Thomas Bangalter, Alexandra Palace, Londres, 27 février 2026",
+      "USB002 with the video, the track that’s playing and the queue of 34 tracks": "USB002 avec la vidéo, le morceau en cours et la liste des 34 morceaux"
+    }
   },
   {
     "slug": "claudeometer",
@@ -1465,7 +1612,16 @@
         "text": "If you only want that part, it runs on a server without a window."
       }
     ],
-    "accent": "#96510a"
+    "accent": "#96510a",
+    "fr": {
+      "Shows how much of your Claude limit is left": "Montre ce qu’il te reste de ta limite Claude",
+      "Claude has a limit for every five hours and another for the week. Claudeometer shows both of them next to the clock, with the time they reset, and can warn you when you get close.": "Claude a une limite par tranche de cinq heures et une autre pour la semaine. Claudeometer montre les deux à côté de l’horloge, avec l’heure où elles repartent à zéro, et peut te prévenir quand tu t’en approches.",
+      "It also has a small API. A coding agent can ask it how much is left and stop at a good moment, before it gets cut off halfway through something.": "Il a aussi une petite API. Un agent qui code peut lui demander ce qu’il reste et s’arrêter au bon moment, avant d’être coupé au milieu de quelque chose.",
+      "If you only want that part, it runs on a server without a window.": "Si tu veux seulement cette partie-là, il tourne sur un serveur sans fenêtre.",
+      "Claudeometer’s window and its small panel, at 72% of the 5-hour limit and 41% of the 7-day one": "La fenêtre de Claudeometer et son petit panneau, à 72 % de la limite de 5 heures et 41 % de celle de 7 jours",
+      "Claudeometer’s panel above its icon in the Windows taskbar": "Le panneau de Claudeometer au-dessus de son icône dans la barre des tâches de Windows",
+      "It lives next to the clock.": "Il vit à côté de l’horloge."
+    }
   },
   {
     "slug": "podesentar",
@@ -1530,6 +1686,13 @@
         "text": "Behind it is a dashboard with the videos, the schedule and every device that’s watching. You can put the devices in groups too, and give each group something else to play."
       }
     ],
-    "accent": "#b6421d"
+    "accent": "#b6421d",
+    "fr": {
+      "Plays the same video on every phone in the room": "Passe la même vidéo sur tous les téléphones de la pièce",
+      "Podesentar plays one video at the same moment on every device that opens the page. It was a joke. Then I overengineered it.": "Podesentar passe une vidéo au même moment sur tous les appareils qui ouvrent la page. C’était une blague. Puis je me suis emballé.",
+      "The server keeps the clock. The phones count down together and start together, so if you put a few next to each other you get a very small cinema.": "C’est le serveur qui donne l’heure. Les téléphones font le compte à rebours ensemble et démarrent ensemble, donc si tu en poses quelques-uns côte à côte, tu obtiens un tout petit cinéma.",
+      "Behind it is a dashboard with the videos, the schedule and every device that’s watching. You can put the devices in groups too, and give each group something else to play.": "Derrière, il y a un tableau de bord avec les vidéos, le programme et tous les appareils qui regardent. Tu peux aussi mettre les appareils en groupes, et donner autre chose à voir à chaque groupe.",
+      "Three iPhones next to each other, all playing the same film of the moon behind the Sky Tower": "Trois iPhones côte à côte, qui passent tous le même film de la lune derrière la Sky Tower"
+    }
   }
 ]
