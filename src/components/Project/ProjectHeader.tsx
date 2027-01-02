@@ -11,7 +11,7 @@ const ProjectHeader = ({ project }: { project: Project }) => {
         <Cover project={project} sizes="(max-width: 896px) 100vw, 896px" priority />
       </div>
 
-      <div className="relative w-fit mx-auto flex justify-center h-24 md:h-36 -mt-16 drop-shadow-xl/25 transition-all ease-(--bezier-jiggle) duration-200 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-xl/30">
+      <div className="relative w-fit mx-auto flex justify-center h-24 md:h-36 -mt-16 drop-shadow-xl/25">
         {icon ? (
           <Image src={pictureUrl(project, icon)} alt="" width={icon.width} height={icon.height} priority className="h-full w-auto rounded-[22%]" />
         ) : (
