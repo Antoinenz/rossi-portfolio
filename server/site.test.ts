@@ -171,7 +171,7 @@ test("changes nothing when something is wrong", async () => {
     ["update_project", { slug: "kettle-timer", colour: "red" }, /Unrecognized key: "colour"/],
     ["update_project", { slug: "kettle-timer", links: [{ label: "Open", href: "http://example.com" }] }, /has to start with https/],
     ["update_project", { slug: "kettle-timer", name: "Kettle timer" }, /nothing to change/],
-    ["update_project", { slug: "kettle", name: "Kettle" }, /there is no project "kettle". These are there: kettle-timer, fidget/],
+    ["update_project", { slug: "kettle", name: "Kettle" }, /there is no project "kettle". These are there: kettle-timer, .*fidget/],
     ["add_picture", { slug: "kettle-timer", place: "banner", name: "main", link: "https://github.com/a/b/raw/main/a.png" }, /needs alt/],
     ["add_picture", { slug: "kettle-timer", place: "story", name: "main", alt: "A kettle", after_block: 9, link: "https://github.com/a/b/raw/main/a.png" }, /story has 2 blocks/],
     ["remove_picture", { slug: "kettle-timer", name: "main" }, /has no picture "main"/],

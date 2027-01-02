@@ -1,5 +1,203 @@
 [
   {
+    "slug": "shortlink",
+    "name": "ShortLink",
+    "line": "Makes long links short",
+    "date": "2025-03",
+    "status": "live",
+    "kind": "Website",
+    "made": [
+      "JavaScript",
+      "Supabase"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "ShortLink’s icon"
+    },
+    "banner": {
+      "file": "cover",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "ShortLink with a long address pasted in, ready to be made short",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "ShortLink with a long address pasted in, ready to be made short",
+      "show": "50% 50%"
+    },
+    "links": [
+      {
+        "label": "Open shortlink.nz",
+        "href": "https://shortlink.nz"
+      }
+    ],
+    "story": [
+      {
+        "text": "You paste a long link and get a short one at shortlink.nz, which is easier to type or to read out loud. You don’t need an account, and it counts how often each link gets opened."
+      },
+      {
+        "text": "I made the first version in March 2025. In June 2026 I rewrote it, so that there’s no server to look after any more: it’s a few plain pages, and the links are in a database at Supabase."
+      }
+    ],
+    "accent": "#0062cc"
+  },
+  {
+    "slug": "monster-prod",
+    "name": "Monster Prod",
+    "line": "Website of a group that does sound, video and lights",
+    "date": "2025-06",
+    "status": "live",
+    "kind": "Website",
+    "made": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Monster Prod’s icon"
+    },
+    "banner": {
+      "file": "cover",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "The first screen of monsterprod.fr, with a dance hall in purple light behind the title",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "The first screen of monsterprod.fr, with purple stage lights behind the title",
+      "show": "50% 50%"
+    },
+    "links": [
+      {
+        "label": "Open monsterprod.fr",
+        "href": "https://monsterprod.fr"
+      }
+    ],
+    "story": [
+      {
+        "text": "Monster Prod is a group in Les Sables d’Olonne, in France, that does the sound, the video and the lights at events. Their website shows what they do and how to reach them, in French."
+      },
+      {
+        "text": "I made it together with others, by hand and without a framework: only HTML, CSS and JavaScript."
+      }
+    ],
+    "accent": "#1e40af"
+  },
+  {
+    "slug": "downloadanything",
+    "name": "downloadanything",
+    "line": "Saves the video or music behind a link",
+    "date": "2025-11",
+    "status": "live",
+    "kind": "Web app",
+    "made": [
+      "Rust",
+      "React",
+      "SQLite"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "downloadanything’s icon"
+    },
+    "banner": {
+      "file": "cover",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "downloadanything with two downloads running and a third that’s ready to save",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "downloadanything with two downloads running and a third that’s ready to save",
+      "show": "50% 50%"
+    },
+    "links": [
+      {
+        "label": "Open downloadanything.nz",
+        "href": "https://downloadanything.nz"
+      }
+    ],
+    "story": [
+      {
+        "text": "You paste a link, it finds the video behind it, and you save the file in the quality you want, or only the sound. It also takes a whole playlist, or a pile of links at once."
+      },
+      {
+        "text": "[yt-dlp](https://github.com/yt-dlp/yt-dlp) does the downloading, and I made everything around it. You need an invite to get in, because it all runs on one small server of mine. Your history is locked with your password, so I can’t read it either."
+      },
+      {
+        "picture": {
+          "file": "window",
+          "widths": [
+            480,
+            900,
+            1400
+          ],
+          "width": 1400,
+          "height": 1000,
+          "alt": "The whole page, with a field for a link and three downloads under it"
+        }
+      }
+    ],
+    "accent": "#1a1a1a"
+  },
+  {
     "slug": "fidget",
     "name": "Fidget",
     "line": "Keeps your computer awake",
@@ -30,6 +228,18 @@
       "width": 1400,
       "height": 788,
       "alt": "Fidget’s settings with three modes to pick from: Classic, Personified and Virtual",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "Fidget’s three modes: Classic, Personified and Virtual",
       "show": "50% 50%"
     },
     "links": [
@@ -115,6 +325,18 @@
       "width": 1400,
       "height": 788,
       "alt": "An invoice in Chit, with a preview of the finished PDF next to it",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "An invoice in Chit, with a preview of the finished PDF in front of it",
       "show": "50% 50%"
     },
     "links": [
@@ -203,6 +425,18 @@
       "alt": "The icons of Tagfill, Tagsort and Tagedit next to each other",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "The icons of Tagfill, Tagsort and Tagedit next to each other",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Tagsort on GitHub",
@@ -280,6 +514,18 @@
       "alt": "A Windows window in front of a Mac one, as on the icon of remoteapps",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "A Windows window in front of a Mac one, as on the icon of remoteapps",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Download for Mac",
@@ -335,6 +581,18 @@
       "width": 1400,
       "height": 788,
       "alt": "The Kestrel browser with four tabs, open on the Wikipedia page about the common kestrel",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "The Kestrel browser, open on the Wikipedia page about the common kestrel",
       "show": "50% 50%"
     },
     "links": [
@@ -407,6 +665,18 @@
       "width": 1400,
       "height": 788,
       "alt": "Three iPhones with Picobot: the list of chats, a chat where a bot asks before it runs a command, and a new bot",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "Two iPhones with Picobot: the list of chats, and a chat where a bot asks before it runs a command",
       "show": "50% 50%"
     },
     "links": [
@@ -503,6 +773,18 @@
       "alt": "Two CVs made with CV Studio, in two of its looks",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "Two CVs made with CV Studio, in two of its looks",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Open CV Studio",
@@ -583,6 +865,18 @@
       "alt": "Still Here’s switches for one website, like tab focus and the mouse leaving the page",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "Still Here’s switches for one website, like tab focus and the mouse leaving the page",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Code on GitHub",
@@ -635,6 +929,18 @@
       "alt": "A volume knob with a scale of dots around it, as on the icon of SwiftDenon",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "A volume knob with a scale of dots around it, as on the icon of SwiftDenon",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Code on GitHub",
@@ -684,6 +990,18 @@
       "width": 1400,
       "height": 788,
       "alt": "Three panels of battery-tray, the one in front at 98.49% with 3 hours and 22 minutes left",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "battery-tray’s panel at 98.49%, with 3 hours and 22 minutes left",
       "show": "50% 50%"
     },
     "links": [
@@ -755,6 +1073,18 @@
       "alt": "A case of memory cards, drawn as it is in Catalogr",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "A case of memory cards, drawn as it is in Catalogr",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Download",
@@ -813,6 +1143,18 @@
       ],
       "width": 1400,
       "height": 788,
+      "alt": "Three stacks of photos: a cat at dusk, a full moon behind the Sky Tower, and sailing boats",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
       "alt": "Three stacks of photos: a cat at dusk, a full moon behind the Sky Tower, and sailing boats",
       "show": "50% 50%"
     },
@@ -887,6 +1229,18 @@
       "alt": "The title of Autotype’s first page: Your document, typed out like a person would",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "The title of Autotype’s first page: Your document, typed out like a person would",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Open Autotype",
@@ -926,6 +1280,18 @@
       ],
       "width": 1400,
       "height": 788,
+      "alt": "OpenAir in a terminal, playing a song on three receivers in different rooms",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
       "alt": "OpenAir in a terminal, playing a song on three receivers in different rooms",
       "show": "50% 50%"
     },
@@ -969,6 +1335,18 @@
       ],
       "width": 1400,
       "height": 788,
+      "alt": "The title of the page: USB002, Fred again.. and Thomas Bangalter, Alexandra Palace, London, 27 February 2026",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
       "alt": "The title of the page: USB002, Fred again.. and Thomas Bangalter, Alexandra Palace, London, 27 February 2026",
       "show": "50% 50%"
     },
@@ -1042,6 +1420,18 @@
       "alt": "Claudeometer’s window and its small panel, at 72% of the 5-hour limit and 41% of the 7-day one",
       "show": "50% 50%"
     },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "Claudeometer’s window, at 72% of the 5-hour limit and 41% of the 7-day one",
+      "show": "50% 50%"
+    },
     "links": [
       {
         "label": "Download",
@@ -1108,6 +1498,18 @@
       ],
       "width": 1400,
       "height": 788,
+      "alt": "Three iPhones next to each other, all playing the same film of the moon behind the Sky Tower",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
       "alt": "Three iPhones next to each other, all playing the same film of the moon behind the Sky Tower",
       "show": "50% 50%"
     },
