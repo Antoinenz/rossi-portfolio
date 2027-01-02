@@ -101,8 +101,8 @@ export function pictureProblems(picture: Pick<Picture, "file" | "alt" | "caption
   return wrong;
 }
 
-export const picturesOf = ({ icon, banner, story }: Project): Picture[] =>
-  [icon, banner, ...story.map((block) => ("picture" in block ? block.picture : undefined))].filter(
+export const picturesOf = ({ icon, banner, phone, story }: Project): Picture[] =>
+  [icon, banner, phone, ...story.map((block) => ("picture" in block ? block.picture : undefined))].filter(
     (picture) => picture !== undefined,
   );
 
@@ -155,6 +155,7 @@ export function problems(project: Project): string[] {
   });
   const shown = story.flatMap((block) => ("picture" in block ? [block.picture.file] : []));
   if (new Set(shown).size < shown.length) wrong.push("story: has the same picture twice, leave one of them out");
+  if (project.phone && !project.banner) wrong.push("phone: is only for phones, so the project needs a banner as well");
   for (const picture of picturesOf(project)) wrong.push(...pictureProblems(picture));
 
   const hex = /^#[0-9a-f]{6}$/;

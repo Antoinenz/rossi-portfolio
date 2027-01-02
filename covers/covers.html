@@ -19,6 +19,12 @@
   section > * {
     position: absolute;
   }
+  /* For phones: 432 x 288, and a screen shows between 336 and 406 of that width, from the middle. So what matters
+     is between 48 and 384. The top bar hangs over the first 52, and the icon covers 168 to 264 from 224 down. */
+  section.small {
+    width: 432px;
+    height: 288px;
+  }
   .crop {
     background-repeat: no-repeat;
   }
@@ -72,62 +78,94 @@
     overflow: hidden;
   }
 
-  #fidget {
+  #fidget,
+  #fidget-phone {
     background: linear-gradient(165deg, #b9ebdf, #27957f);
   }
-  #chit {
+  #chit,
+  #chit-phone {
     background: linear-gradient(165deg, #3f8f5f, #123f27);
   }
-  #tag-apps {
+  #tag-apps,
+  #tag-apps-phone {
     background: linear-gradient(165deg, #ffd9bd, #f07a48);
   }
-  #remoteapps {
+  #remoteapps,
+  #remoteapps-phone {
     background: linear-gradient(165deg, #1a9efa, #0d52db);
   }
-  #kestrel {
+  #kestrel,
+  #kestrel-phone {
     background: linear-gradient(165deg, #b4caff, #2c5be3);
   }
-  #picobot {
+  #picobot,
+  #picobot-phone {
     background: linear-gradient(180deg, #fdfdfd, #e6e6ea);
   }
-  #cv-studio {
+  #cv-studio,
+  #cv-studio-phone {
     background: linear-gradient(165deg, #ffc2d8, #dd3474);
   }
-  #still-here {
+  #still-here,
+  #still-here-phone {
     background: linear-gradient(165deg, #a9c4ff, #2457d6);
   }
-  #swiftdenon {
+  #swiftdenon,
+  #swiftdenon-phone {
     background: linear-gradient(165deg, #4d85ff, #2933c7);
   }
-  #battery-tray {
+  #battery-tray,
+  #battery-tray-phone {
     background: linear-gradient(165deg, #a9e3bb, #2f9a5a);
   }
-  #catalogr {
+  #catalogr,
+  #catalogr-phone {
     background: linear-gradient(165deg, #cdd7ec, #6476a3);
   }
   /* White on white would leave the cover without an edge. */
-  #vitrine {
+  #vitrine,
+  #vitrine-phone {
     background: linear-gradient(180deg, #fff, #e4e1dc);
   }
-  #autotype {
+  #autotype,
+  #autotype-phone {
     background: linear-gradient(180deg, #fff, #e6e5e2);
   }
   #vitrine > *,
-  #autotype > * {
+  #autotype > *,
+  #vitrine-phone > *,
+  #autotype-phone > * {
     mix-blend-mode: multiply;
     filter: brightness(1.04);
   }
-  #openair {
+  #openair,
+  #openair-phone {
     background: linear-gradient(165deg, #7cc7d6, #0c6272);
   }
-  #usb002 {
+  #usb002,
+  #usb002-phone {
     background: #000;
   }
-  #claudeometer {
+  #claudeometer,
+  #claudeometer-phone {
     background: linear-gradient(165deg, #f8cf8f, #cf7d17);
   }
-  #podesentar {
+  #podesentar,
+  #podesentar-phone {
     background: linear-gradient(165deg, #f7b08c, #c9481f);
+  }
+
+  #shortlink,
+  #shortlink-phone {
+    background: #f4f4fa;
+  }
+  #monster-prod,
+  #monster-prod-phone {
+    background: #14070f;
+  }
+  #downloadanything,
+  #downloadanything-phone {
+    background: #ededeb;
   }
 
   /* A picture for the home page, with its own size. */
@@ -242,6 +280,124 @@
     <div class="screen film"></div>
     <img class="frame" src="src/iphone.webp" />
   </div>
+</section>
+
+<section id="shortlink" aria-label="ShortLink with a long address pasted in, ready to be made short">
+  <div class="crop" style="left: 0; top: 0; width: 896px; height: 504px; background: url(src/shortlink.webp) -32px 0/960px auto"></div>
+</section>
+
+<section id="monster-prod" aria-label="The first screen of monsterprod.fr, with a dance hall in purple light behind the title">
+  <div class="crop" style="left: 0; top: 0; width: 896px; height: 504px; background: url(src/monster-prod.webp) 0 -56px/896px auto"></div>
+</section>
+
+<section id="downloadanything" aria-label="downloadanything with two downloads running and a third that’s ready to save">
+  <div class="crop" style="left: 0; top: 70px; width: 896px; height: 434px; background: url(src/downloadanything.webp) 0 -66px/896px auto"></div>
+</section>
+
+<!-- And the same for phones. -->
+
+<section class="small" id="fidget-phone" aria-label="Fidget’s three modes: Classic, Personified and Virtual">
+  <div class="crop window" style="border-radius: 12px; left: -74px; top: 66px; width: 462px; height: 300px; background: url(src/fidget.webp) 0 0/462px auto"></div>
+</section>
+
+<section class="small" id="chit-phone" aria-label="An invoice in Chit, with a preview of the finished PDF in front of it">
+  <div class="crop window" style="border-radius: 12px; left: 44px; top: 66px; width: 300px; height: 300px; background: url(src/chit.webp) -360px -26px/1000px auto"></div>
+  <div class="crop window paper" style="left: 232px; top: 84px; width: 152px; height: 215px; background: url(src/chit.webp) -384px -18px/552px auto"></div>
+</section>
+
+<section class="small" id="tag-apps-phone" aria-label="The icons of Tagfill, Tagsort and Tagedit next to each other">
+  <img src="src/tagfill.webp" style="left: 48px; top: 88px; width: 112px; transform: rotate(-8deg); filter: drop-shadow(0 10px 16px #7a2b0a55)" />
+  <img src="src/tagedit.webp" style="right: 48px; top: 88px; width: 112px; transform: rotate(8deg); filter: drop-shadow(0 10px 16px #7a2b0a55)" />
+  <img src="src/tagsort.webp" style="left: 148px; top: 68px; width: 136px; filter: drop-shadow(0 14px 20px #7a2b0a66)" />
+</section>
+
+<section class="small" id="remoteapps-phone" aria-label="A Windows window in front of a Mac one, as on the icon of remoteapps">
+  <img src="src/remoteapps-back.svg" style="left: -32px; top: -58px; width: 500px; opacity: 0.55; filter: drop-shadow(0 12px 18px #06246e66)" />
+  <div style="left: 82px; top: 100px; width: 296px; height: 188px; background: #1268e3; border-radius: 29px"></div>
+  <img src="src/remoteapps-front.svg" style="left: -32px; top: -58px; width: 500px; filter: drop-shadow(0 12px 18px #06246e80)" />
+</section>
+
+<section class="small" id="kestrel-phone" aria-label="The Kestrel browser, open on the Wikipedia page about the common kestrel">
+  <div class="crop window" style="border-radius: 10px; left: 42px; top: 66px; width: 445px; height: 278px; background: url(src/kestrel.webp) 0 0/445px auto"></div>
+</section>
+
+<section class="small" id="picobot-phone" aria-label="Two iPhones with Picobot: the list of chats, and a chat where a bot asks before it runs a command">
+  <div class="phone" style="--w: 160px; left: 50px; top: 68px"><img class="whole" src="src/picobot-home.webp" /></div>
+  <div class="phone" style="--w: 160px; left: 222px; top: 68px"><img class="whole" src="src/picobot-chat.webp" /></div>
+</section>
+
+<section class="small" id="cv-studio-phone" aria-label="Two CVs made with CV Studio, in two of its looks">
+  <div class="crop window paper" style="left: 52px; top: 76px; width: 172px; height: 242px; transform: rotate(-5deg); background: url(src/cv-studio.webp) -16.3px -82px/391px auto"></div>
+  <div class="crop window paper" style="left: 212px; top: 70px; width: 172px; height: 242px; transform: rotate(4deg); background: url(src/cv-studio.webp) -205.9px -82px/391px auto"></div>
+</section>
+
+<section class="small" id="still-here-phone" aria-label="Still Here’s switches for one website, like tab focus and the mouse leaving the page">
+  <div class="crop window" style="border-radius: 12px; left: 58px; top: 66px; width: 316px; height: 300px; background: url(src/still-here.webp) 0 0/316px auto"></div>
+</section>
+
+<section class="small" id="swiftdenon-phone" aria-label="A volume knob with a scale of dots around it, as on the icon of SwiftDenon">
+  <img src="src/swiftdenon-ticks.svg" style="left: -14px; top: 12px; width: 460px; filter: drop-shadow(0 3px 5px #0b1a8044)" />
+  <img src="src/swiftdenon-ticks-dim.svg" style="left: -14px; top: 12px; width: 460px; opacity: 0.35" />
+  <img src="src/swiftdenon-knob.svg" style="left: -14px; top: 12px; width: 460px; filter: drop-shadow(0 10px 18px #0b1a8099)" />
+  <img src="src/swiftdenon-indicator.svg" style="left: -14px; top: 12px; width: 460px" />
+</section>
+
+<section class="small" id="battery-tray-phone" aria-label="battery-tray’s panel at 98.49%, with 3 hours and 22 minutes left">
+  <div class="crop window" style="border-radius: 9px; left: 64px; top: 66px; width: 304px; height: 177px; background: url(src/battery-tray.webp) -24.9px -28px/352.3px auto"></div>
+</section>
+
+<section class="small" id="catalogr-phone" aria-label="A case of memory cards, drawn as it is in Catalogr">
+  <div class="window" style="border-radius: 15px; left: 50px; top: 66px; width: 332px; height: 300px; background: #fdfdfd"></div>
+  <div class="crop" style="left: 56.7px; top: 72.7px; width: 318.6px; height: 260px; background: url(src/catalogr.webp) -117.6px -27.2px/610px auto"></div>
+</section>
+
+<section class="small" id="vitrine-phone" aria-label="Three stacks of photos: a cat at dusk, a full moon behind the Sky Tower, and sailing boats">
+  <div class="crop" style="left: -84px; top: 92px; width: 190px; height: 150px; background: url(src/vitrine.webp) -34px -682px/774px auto"></div>
+  <div class="crop" style="left: 326px; top: 92px; width: 210px; height: 160px; background: url(src/vitrine.webp) -281px -669px/774px auto"></div>
+  <div class="crop" style="left: 79px; top: 54px; width: 274px; height: 206px; background: url(src/vitrine.webp) -41px -221.5px/1045px auto"></div>
+</section>
+
+<section class="small" id="autotype-phone" aria-label="The title of Autotype’s first page: Your document, typed out like a person would">
+  <div class="crop" style="left: 16px; top: 74px; width: 400px; height: 136px; background: url(src/autotype-phone.webp) 0 -112px/400px auto"></div>
+</section>
+
+<section class="small" id="openair-phone" aria-label="OpenAir in a terminal, playing a song on three receivers in different rooms">
+  <div class="crop window" style="border-radius: 8px; left: 46px; top: 66px; width: 720px; height: 400px; background: url(src/openair.webp) 0 0/720px auto"></div>
+</section>
+
+<section class="small" id="usb002-phone" aria-label="The title of the page: USB002, Fred again.. and Thomas Bangalter, Alexandra Palace, London, 27 February 2026">
+  <div class="crop" style="left: 0; top: 44px; width: 432px; height: 190px; background: url(src/usb002.webp) 50% 0/590px auto"></div>
+</section>
+
+<section class="small" id="claudeometer-phone" aria-label="Claudeometer’s window, at 72% of the 5-hour limit and 41% of the 7-day one">
+  <div class="crop window" style="border-radius: 20px; left: 64px; top: 64px; width: 304px; height: 193.5px; background: url(src/claudeometer.webp) -37.5px -40.8px/385.1px auto"></div>
+</section>
+
+<section class="small" id="podesentar-phone" aria-label="Three iPhones next to each other, all playing the same film of the moon behind the Sky Tower">
+  <div class="phone" style="--w: 104px; left: -14px; top: 36px; rotate: -90deg">
+    <div class="screen film"></div>
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+  <div class="phone" style="--w: 104px; left: 342px; top: 36px; rotate: -90deg">
+    <div class="screen film"></div>
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+  <div class="phone" style="--w: 134px; left: 149px; top: 5px; rotate: -90deg">
+    <div class="screen film"></div>
+    <img class="frame" src="src/iphone.webp" />
+  </div>
+</section>
+
+<section class="small" id="shortlink-phone" aria-label="ShortLink with a long address pasted in, ready to be made short">
+  <div class="crop" style="left: 0; top: 0; width: 432px; height: 288px; background: url(src/shortlink-phone.webp) -129px -80px/690px auto"></div>
+</section>
+
+<section class="small" id="monster-prod-phone" aria-label="The first screen of monsterprod.fr, with purple stage lights behind the title">
+  <div class="crop" style="left: 0; top: 0; width: 432px; height: 288px; background: url(src/monster-prod-phone.webp) 0 -100px/432px auto"></div>
+</section>
+
+<section class="small" id="downloadanything-phone" aria-label="downloadanything with two downloads running and a third that’s ready to save">
+  <div class="crop" style="left: 38px; top: 62px; width: 356px; height: 226px; background: url(src/downloadanything-phone.webp) 0 -71px/356px auto"></div>
 </section>
 
 <section id="skill-proxmox" aria-label="The websites of Tachyon Studios, Picobot and my photo gallery on three phones">

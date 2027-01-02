@@ -66,7 +66,7 @@ const fields = {
     .describe(`The 1 to 3 main things it's made with, at most ${limits.made}, like ["Rust", "egui"]. Names that get a logo or a link: Rust, Swift, SwiftUI, TypeScript, JavaScript, React, React Native, Expo, SvelteKit, Next.js, Node.js, SQLite, Tauri, Chrome, FFmpeg, WebKit, GPUI, egui, FreeRDP, Ratatui.`),
   links: z
     .array(z.strictObject({ label: z.string(), href: z.string() }))
-    .describe(`At most ${limits.links} buttons. An empty list is right for something only Antoine can open. The first is the big one and goes to the thing itself ("Open usb002.rossi.nz", "Download for Mac"), then "Code on GitHub" if the repo is public. https only, and they have to open for a stranger.`),
+    .describe(`At most ${limits.links} buttons. An empty list is right for something only Antoine can open. The first is the big one and goes to the thing itself ("Open usb002.rossi.nz", "Download"), then "Code on GitHub" if the repo is public. For an app with its files in GitHub releases, link the first one to https://github.com/owner/repo/releases: the page then downloads the right file for the visitor’s computer by itself. https only, and they have to open for a stranger.`),
   story: z.array(block).describe(`The page's text, in order, at most ${limits.story} blocks. Pictures that follow each other share a row.`),
   accent: z
     .string()
@@ -166,6 +166,7 @@ export function buildMcp({ store, edits, hosted, address, here }: Parts) {
         ...z.strictObject(fields).partial().shape,
         icon: pictureRef.nullable().optional().describe("Only to change its alt, or null to take the icon off. A new one comes in with add_picture."),
         banner: pictureRef.nullable().optional().describe("Use a picture the project already has as the wide one on top of the page, or null to take the banner off."),
+        phone: pictureRef.nullable().optional().describe("The same for the banner on phones. null shows the middle of the wide one there."),
       }),
       annotations: writes,
     },
@@ -189,22 +190,22 @@ export function buildMcp({ store, edits, hosted, address, here }: Parts) {
         "Adds a picture to a project, or replaces the one with the same name everywhere it's used. Give one of upload, link, github or base64. " +
         `For a file on your disk, like a screenshot or an icon from a private repo, run: curl --data-binary @icon.png ${uploadTo} . It answers with a name for upload. ` +
         "It gets cut to the right sizes by itself, and an icon loses its empty edge, so send the biggest version you have (PNG, JPEG, WebP, AVIF, GIF or SVG, up to " +
-        `${mostBytes / 2 ** 20} MB). A banner is best wide, 1400 pixels or more, and a real screenshot of the app in use. ` +
+        `${mostBytes / 2 ** 20} MB). A banner is best wide, 1400 pixels or more, and a real screenshot of the app in use. One for phones is 3 to 2, 1296 by 864 or more: zoom in until its text can be read on a small screen, keep what matters in the middle three quarters, and leave the top fifth empty for the menu. ` +
         "Look at the picture yourself first: no real names, emails, addresses, tokens or private files in it, made-up sample data is good. " +
         "The same picture can be banner and in the story: add it to the story, then set banner with update_project.",
       inputSchema: z.strictObject({
         slug,
         place: z
-          .enum(["icon", "banner", "story"], { error: "has to be icon, banner or story" })
-          .describe("icon: the square next to its name. banner: the wide one on top of the page and next to it in the list. story: between the paragraphs."),
+          .enum(["icon", "banner", "phone", "story"], { error: "has to be icon, banner, phone or story" })
+          .describe("icon: the square next to its name. banner: the wide one on top of the page and next to it in the list. phone: the banner on phones, in place of the wide one. story: between the paragraphs."),
         name: z
           .string()
           .optional()
-          .describe("Short name for a banner or story picture, like main-window. Small letters, numbers and dashes. A name the project already uses replaces that picture. Not for an icon."),
+          .describe("Short name for a banner, phone or story picture, like main-window. Small letters, numbers and dashes. A name the project already uses replaces that picture. Not for an icon."),
         alt: z
           .string()
           .optional()
-          .describe(`What's in the picture, in one sentence, for people who can't see it. At most ${limits.alt} characters. Needed for banner and story, an icon gets one by itself.`),
+          .describe(`What's in the picture, in one sentence, for people who can't see it. At most ${limits.alt} characters. Needed for all of them but an icon, which gets one by itself.`),
         caption: z.string().optional().describe(`Small text under a story picture, at most ${limits.caption} characters. Only if it adds something.`),
         show: z.string().optional().describe('Which part is left where it gets cropped, like "0% 0%" for the top left. Normally the middle of the top.'),
         after_block: z

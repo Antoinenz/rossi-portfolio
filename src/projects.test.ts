@@ -18,8 +18,8 @@ const contrast = (a: string, b: string) => {
   return (bright + 0.05) / (dark + 0.05);
 };
 
-const picturesOf = ({ icon, banner, story }: Project) =>
-  [icon, banner, ...story.map((block) => ("picture" in block ? block.picture : undefined))].filter(
+const picturesOf = ({ icon, banner, phone, story }: Project) =>
+  [icon, banner, phone, ...story.map((block) => ("picture" in block ? block.picture : undefined))].filter(
     (picture) => picture !== undefined,
   );
 const filesOf = (picture: Picture) => picture.widths.map((width) => `${picture.file}-${width}.webp`);

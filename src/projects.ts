@@ -33,6 +33,8 @@ export type Project = {
   icon?: Picture;
   /** Goes on top of its page, and next to its name in the list. Without one, both are its own colours. */
   banner?: Picture;
+  /** The banner on phones, where only a small piece of the wide one would fit: 3 to 2, with what matters in the middle. */
+  phone?: Picture;
   links: { label: string; href: string }[];
   story: Block[];
   /** Its own colour, for its page's background, links and buttons. White text has to be readable on it. */

@@ -2,8 +2,9 @@ import type { CSSProperties } from "react";
 import Footer from "../components/Footer/Footer";
 import GridIcon from "../components/Icons/Grid";
 import Image from "../components/Image";
+import Cover from "../components/Project/Cover";
 import Row from "../components/Row";
-import { listed, newestFirst, pictureSet, pictureUrl, type Project, useProjects, when } from "../projects";
+import { listed, newestFirst, pictureUrl, type Project, useProjects, when } from "../projects";
 
 const Letter = ({ project, className }: { project: Project; className: string }) => (
   <span
@@ -32,14 +33,10 @@ const Banner = ({ project, early }: { project: Project; early: boolean }) => {
   const { banner, icon } = project;
   if (banner)
     return (
-      <Image
-        src={pictureUrl(project, banner)}
-        srcSet={pictureSet(project, banner)}
+      <Cover
+        project={project}
         sizes="(max-width: 768px) 100vw, 240px"
-        alt=""
-        fill
         priority={early}
-        position={banner.show ?? "50% 0%"}
         className="scale-100 group-hover:scale-103 transition-transform duration-200"
       />
     );
@@ -75,7 +72,7 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-6 w-full">
+        <div className="flex flex-col gap-9 md:gap-6 w-full">
           {projects.length === 0 && <p>Nothing in here yet. Come back in a bit.</p>}
           {projects.map((project, index) => (
             <Row

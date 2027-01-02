@@ -11,15 +11,16 @@ import type { Uploads } from "./uploads.ts";
 /** A picture the project already has, by name. What's left out stays as it is, and "" takes a caption or crop off. */
 export type PictureRef = { file: string; alt?: string; caption?: string; show?: string };
 export type BlockIn = { heading: string } | { text: string } | { picture: PictureRef };
-export type Fields = Partial<Omit<Project, "slug" | "icon" | "banner" | "story">> & {
+export type Fields = Partial<Omit<Project, "slug" | "icon" | "banner" | "phone" | "story">> & {
   story?: BlockIn[];
   icon?: PictureRef | null;
   banner?: PictureRef | null;
+  phone?: PictureRef | null;
 };
-export type NewProject = Required<Omit<Project, "icon" | "banner" | "story">> & { story: BlockIn[] };
+export type NewProject = Required<Omit<Project, "icon" | "banner" | "phone" | "story">> & { story: BlockIn[] };
 export type NewPicture = Source & {
   slug: string;
-  place: "icon" | "banner" | "story";
+  place: "icon" | "banner" | "phone" | "story";
   name?: string;
   alt?: string;
   caption?: string;
@@ -28,7 +29,7 @@ export type NewPicture = Source & {
 };
 export type Done = { change: Change; project?: Project; warnings: string[] };
 
-const order = ["slug", "name", "line", "date", "status", "kind", "made", "icon", "banner", "links", "story", "accent"] as const;
+const order = ["slug", "name", "line", "date", "status", "kind", "made", "icon", "banner", "phone", "links", "story", "accent"] as const;
 const inOrder = (project: Project) =>
   Object.fromEntries(order.flatMap((key) => (project[key] === undefined ? [] : [[key, project[key]]]))) as Project;
 
@@ -96,17 +97,19 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
         return { project: project.slug, what: `Added ${project.name}` };
       }),
 
-    update: (slug: string, { story, icon, banner, ...fields }: Fields) => {
+    update: (slug: string, { story, icon, banner, phone, ...fields }: Fields) => {
       const warnings: string[] = [];
       return change(async ({ projects }) => {
         const old = find(projects, slug);
         const project: Project = { ...old, ...fields };
         if (fields.accent) project.accent = colour(fields.accent);
         if (story) project.story = storyFrom(old, story);
-        for (const [place, ref] of Object.entries({ icon, banner }) as ["icon" | "banner", PictureRef | null | undefined][]) {
+        for (const [place, ref] of Object.entries({ icon, banner, phone }) as ["icon" | "banner" | "phone", PictureRef | null | undefined][]) {
           if (ref === null) delete project[place];
           else if (ref) project[place] = known(old, ref, [old[place]]);
         }
+        // Without a wide one there is nothing for it to stand in for.
+        if (!project.banner && !phone) delete project.phone;
         if (project.icon && project.icon.file !== "icon")
           throw new Refused("icon: can only be the picture called icon. Send a new one with add_picture and place icon");
 
@@ -150,10 +153,12 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
 
           if (project.icon) project.icon = fresh(project.icon);
           if (project.banner) project.banner = fresh(project.banner);
+          if (project.phone) project.phone = fresh(project.phone);
           project.story = project.story.map((block) => ("picture" in block ? { picture: fresh(block.picture) } : block));
 
           if (place === "icon") project.icon = picture;
           if (place === "banner") project.banner = picture;
+          if (place === "phone") project.phone = picture;
           if (place === "story") {
             if (after !== undefined && after > project.story.length)
               throw new Refused(`after_block: the story has ${project.story.length} blocks, so ${project.story.length} is the most. 0 puts the picture at the top`);
@@ -171,7 +176,7 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
           await mkdir(target, { recursive: true });
           // Moving puts a new file in the old one's place. Writing into it would change earlier versions too.
           for (const one of await readdir(folder)) await rename(join(folder, one), join(target, one));
-          const where = place === "story" ? "in the story" : `as the ${place}`;
+          const where = place === "story" ? "in the story" : place === "phone" ? "as the banner on phones" : `as the ${place}`;
           const did = replaces ? "Replaced" : "Added";
           return { project: slug, what: place === "icon" ? `${did} the icon of ${title}` : `${did} picture "${file}" ${where} of ${title}` };
         }, warnings);
@@ -186,6 +191,7 @@ export function openEdits(store: Store, outside: Outside, uploads: Pick<Uploads,
         known(project, { file: name }, []);
         if (project.icon?.file === name) delete project.icon;
         if (project.banner?.file === name) delete project.banner;
+        if (project.phone?.file === name || !project.banner) delete project.phone;
         project.story = project.story.filter((block) => !("picture" in block && block.picture.file === name));
         put(projects, project);
         return { project: slug, what: `Removed picture "${name}" from ${project.name}` };

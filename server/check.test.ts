@@ -49,6 +49,7 @@ test.each<[string, Partial<Project>, RegExp]>([
   ["only a heading", { story: [{ heading: "Hot" }] }, /needs at least one paragraph/],
   ["a colour by name", { accent: "green" }, /^accent: "green" has to be a colour like/],
   ["a picture without alt", { banner: { file: "pot", widths: [480], width: 480, height: 300, alt: "" } }, /picture "pot": needs alt/],
+  ["a banner for phones and no other", { phone: { file: "pot", widths: [480], width: 480, height: 320, alt: "A pot" } }, /phone: is only for phones/],
   ["a crop that isn't one", { banner: { file: "pot", widths: [480], width: 480, height: 300, alt: "A pot", show: "top" } }, /two percentages/],
 ])("refuses %s", (_, change, message) => {
   const wrong = problems({ ...good, ...change });

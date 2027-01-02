@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { pictureSet, pictureUrl, type Project } from "../../projects";
+import { pictureUrl, type Project } from "../../projects";
 import Image from "../Image";
+import Cover from "./Cover";
 
 const ProjectHeader = ({ project }: { project: Project }) => {
   const { banner, icon, name } = project;
@@ -10,24 +11,15 @@ const ProjectHeader = ({ project }: { project: Project }) => {
 
   return (
     <>
-      <div className="relative w-full h-64 md:h-96 overflow-hidden bg-(--accent)">
+      <div className="relative w-full h-72 md:h-96 overflow-hidden bg-(--accent)">
         {banner && (
           <motion.div
             initial={{ scale: 1.1, opacity: 0 }}
             whileInView={bannerLoaded ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 1.5, ease: [0, 0, 0, 1] }}
-            className="relative w-full h-64 md:h-96"
+            className="relative w-full h-72 md:h-96"
           >
-            <Image
-              src={pictureUrl(project, banner)}
-              srcSet={pictureSet(project, banner)}
-              sizes="(max-width: 896px) 100vw, 896px"
-              alt=""
-              fill
-              priority
-              position={banner.show ?? "50% 0%"}
-              onReady={() => setBannerLoaded(true)}
-            />
+            <Cover project={project} sizes="(max-width: 896px) 100vw, 896px" priority onReady={() => setBannerLoaded(true)} />
           </motion.div>
         )}
       </div>
