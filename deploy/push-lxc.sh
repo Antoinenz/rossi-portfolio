@@ -18,9 +18,9 @@ cp package.json package-lock.json "$STAGE/$APP/"
 cp -r build archive projects "$STAGE/$APP/"
 cp scripts/pages.mjs scripts/project-picture.mjs "$STAGE/$APP/scripts/"
 find server -maxdepth 1 -name '*.ts' ! -name '*.test.ts' -exec cp {} "$STAGE/$APP/server/" \;
-# The only part of the pages that the server runs too. What else it imports from src is types.
-mkdir "$STAGE/$APP/src"; cp src/downloads.ts "$STAGE/$APP/src/"
-(cd "$STAGE/$APP" && node --input-type=module -e 'await import("./server/downloads.ts")')
+# The only parts of the pages that the server runs too. What else it imports from src is types.
+mkdir "$STAGE/$APP/src"; cp src/downloads.ts src/usual.ts "$STAGE/$APP/src/"
+(cd "$STAGE/$APP" && node --input-type=module -e 'await import("./server/downloads.ts"); await import("./server/check.ts"); await import("./server/visits.ts")')
 (cd "$STAGE/$APP" && npm ci --omit=dev --os=linux --cpu=x64 --ignore-scripts --prefer-offline --no-audit --no-fund >/dev/null)
 [ -d "$STAGE/$APP/node_modules/@img/sharp-linux-x64" ] || { echo "sharp's x64 binary is missing, nothing was sent"; exit 1; }
 tar -C "$STAGE" -czf "$STAGE/$APP.tgz" "$APP"
