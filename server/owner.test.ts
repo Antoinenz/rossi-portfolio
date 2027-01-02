@@ -4,11 +4,14 @@ import { request as plainRequest, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
 import { type Auth, newCode, openAuth } from "./auth.ts";
 import { houseOf, openOwner } from "./owner.ts";
 import { publicServer } from "./public.ts";
 import { openVisits, type Visits } from "./visits.ts";
+
+// Passwords take their time on purpose.
+vi.setConfig({ testTimeout: 30_000 });
 
 const address = "https://rossi.example";
 let data: string, base: string, server: Server, auth: Auth, visits: Visits;
@@ -214,7 +217,7 @@ test("guessing stops, also from one house with many addresses", async () => {
   const statuses = new Set(answers.map(({ status }) => status));
   expect(statuses, "a long line of passwords is sent away").toEqual(new Set([401, 503]));
   expect((await enter("session", { password: "a good password" }, somebody())).status, "and ends").toBe(200);
-}, 30_000);
+});
 
 test("only the proxies may pass it on, and only for our own address", async () => {
   const strict = await serve(["127.0.0.2"], "0.0.0.0");
