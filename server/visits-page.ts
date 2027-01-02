@@ -2,7 +2,7 @@
 import { type Day, total, type Visits } from "./visits.ts";
 
 const ranges = [7, 30, 90, 365];
-export const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+export const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const number = (value: number) => value.toLocaleString("en-NZ");
 const date = (day: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("en-NZ", { timeZone: "UTC", ...options }).format(new Date(`${day}T00:00:00Z`));
@@ -101,9 +101,10 @@ button:disabled{opacity:.6;cursor:progress}
 .door .said{text-align:center}
 .said.wrong{color:light-dark(#b3261e,#ffb4ab)}
 .keys{list-style:none;padding:0;margin-top:12px}
-.keys li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.keys li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px;padding:12px 0;border-top:1px solid var(--line)}
 .keys strong{display:block;font-weight:500;overflow-wrap:anywhere}
-.keys button{height:44px;font-size:.875rem;flex:none}
+.keys form{grid-column:1/-1}
+.keys li>button{height:44px;font-size:.875rem}
 .tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px}
 table{width:100%;border-collapse:separate;border-spacing:0 4px;table-layout:fixed}
 tbody th{text-align:left;font-weight:400;position:relative;padding:4px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

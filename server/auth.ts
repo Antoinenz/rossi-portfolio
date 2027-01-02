@@ -118,6 +118,11 @@ export function openAuth(data: string, origin: string) {
     }
   };
 
+  function isCode(code: unknown) {
+    const now = read<{ hash: string; until: number }>(codeFile(data));
+    return typeof code === "string" && !!now && now.until > Date.now() && same(plainCode(code), Buffer.from(now.hash, "hex"));
+  }
+
   return {
     host,
     ready: () => !!kept.password,
@@ -146,10 +151,10 @@ export function openAuth(data: string, origin: string) {
       };
     },
 
+    isCode,
     /** True once. */
-    useCode(code: string) {
-      const now = read<{ hash: string; until: number }>(codeFile(data));
-      if (!now || now.until < Date.now() || !same(plainCode(code), Buffer.from(now.hash, "hex"))) return false;
+    useCode(code: unknown) {
+      if (!isCode(code)) return false;
       rmSync(codeFile(data));
       return true;
     },

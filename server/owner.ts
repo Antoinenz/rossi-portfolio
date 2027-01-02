@@ -28,6 +28,7 @@ function limit(most: number, span: number) {
       counts.set(who, count);
       return count <= most;
     },
+    giveBack: (who: string) => counts.set(who, (counts.get(who) ?? 1) - 1),
     forget: (who: string) => counts.delete(who),
   };
 }
@@ -98,7 +99,13 @@ ${menu("security")}
 <section><h2>Passkeys</h2>
 <p class="soft">Sign in with your face, your fingerprint or the lock of your device, without the password.</p>
 <ul class="keys">${passkeys
-  .map(({ id, name, added, used }) => `<li><p><strong>${escape(name)}</strong><span class="soft">Added ${date(added)}, ${used ? `last used ${date(used)}` : "not used yet"}</span></p><button type="button" data-remove="${escape(id)}" data-name="${escape(name)}" aria-label="Remove ${escape(name)}">Remove</button></li>`)
+  .map(({ id, name, added, used }, index) => `<li><p><strong>${escape(name)}</strong><span class="soft">Added ${date(added)}, ${used ? `last used ${date(used)}` : "not used yet"}</span></p>
+<button type="button" data-open="remove-${index}" aria-expanded="false" aria-controls="remove-${index}" aria-label="Remove ${escape(name)}">Remove</button>
+<form id="remove-${index}" data-do="remove" data-tell="add" hidden>
+${who}<input type="hidden" name="id" value="${escape(id)}"><label>Your password, to remove this passkey<input type="password" name="now" autocomplete="current-password" required></label>
+<button class="main">Remove the passkey</button>
+${said}
+</form></li>`)
   .join("")}</ul>
 <form data-do="add">
 ${who}<label>Name of a new passkey<input name="name" maxlength="60" placeholder="iPhone" autocomplete="off" required></label>
@@ -159,7 +166,13 @@ export function openOwner({ auth, visits, address, proxies, font }: Parts) {
   async function guess(request: IncomingMessage, right: () => boolean | Promise<boolean>, message: string) {
     const visitor = visitorOf(request);
     if (!guessing.take(visitor)) throw new Wrong(429, "Too many tries. Wait 15 minutes.");
-    if (!(await right())) throw new Wrong(401, message);
+    try {
+      if (!(await right())) throw new Wrong(401, message);
+    } catch (error) {
+      // Nothing was checked, so it wasn't a try.
+      if (error instanceof Busy) guessing.giveBack(visitor);
+      throw error;
+    }
     guessing.forget(visitor);
   }
   const isOwner = (request: IncomingMessage, password: unknown, message: string) =>
@@ -175,8 +188,12 @@ export function openOwner({ auth, visits, address, proxies, font }: Parts) {
 
     if (what === "setup") {
       const password = goodPassword(body.password);
-      await guess(request, () => typeof body.code === "string" && auth.useCode(body.code), "That code isn’t right, or it was used or is too old.");
+      const { code } = body;
+      const wrong = "That code isn’t right, or it was used or is too old.";
+      await guess(request, () => auth.isCode(code), wrong);
       const putInPlace = await auth.preparePassword(password);
+      // Used up only now, so a server that's too busy for the password doesn't cost the code.
+      if (!auth.useCode(code)) throw new Wrong(401, wrong);
       putInPlace({ keepPasskeys: false });
       return { enter: auth.newSession() };
     }
@@ -225,6 +242,8 @@ export function openOwner({ auth, visits, address, proxies, font }: Parts) {
       return {};
     }
     if (what === "passkeys/remove") {
+      await isOwner(request, body.now, "That isn’t your password.");
+      stillIn();
       if (!auth.removePasskey(body.id)) throw new Wrong(404, "That passkey is gone already.");
       return {};
     }

@@ -154,7 +154,7 @@ test("passkeys", async () => {
   expect(await add(key.create(challenge))).toBe(200);
   expect(await add(key.create(challenge)), "the same challenge again").toBe(400);
   expect(await add(key.create(await toAdd())), "the same passkey again").toBe(400);
-  expect(await (await open("/admin/security", cookie)).text()).toContain("My &lt;b>key&lt;/b>");
+  expect(await (await open("/admin/security", cookie)).text()).toContain("My &lt;b&gt;key&lt;/b&gt;");
   expect(await (await open()).text()).toContain("Use a passkey");
 
   const come = async (make: (challenge: string) => object) => enter("passkey", make(await toEnter()), somebody());
@@ -179,9 +179,11 @@ test("passkeys", async () => {
   for (let i = 0; i < 1100; i++) auth.challenge("sign in");
   expect((await enter("passkey", key.get(kept, { count: 15 }), somebody())).status).toBe(200);
 
-  expect((await post("passkeys/remove", { id: key.get("").id }, somebody())).status).toBe(401);
-  expect((await post("passkeys/remove", { id: key.get("").id }, cookie)).status).toBe(200);
-  expect((await post("passkeys/remove", { id: key.get("").id }, cookie)).status).toBe(404);
+  const gone = { id: key.get("").id, now: "a good password" };
+  expect((await post("passkeys/remove", gone, somebody())).status).toBe(401);
+  expect((await post("passkeys/remove", { id: gone.id }, { ...cookie, ...somebody() })).status, "a session alone isn’t enough").toBe(401);
+  expect((await post("passkeys/remove", gone, cookie)).status).toBe(200);
+  expect((await post("passkeys/remove", gone, cookie)).status).toBe(404);
   expect((await come((c) => key.get(c, { count: 20 }))).status).toBe(401);
 });
 
@@ -217,6 +219,19 @@ test("guessing stops, also from one house with many addresses", async () => {
   const statuses = new Set(answers.map(({ status }) => status));
   expect(statuses, "a long line of passwords is sent away").toEqual(new Set([401, 503]));
   expect((await enter("session", { password: "a good password" }, somebody())).status, "and ends").toBe(200);
+});
+
+test("a busy server costs no tries and no setup code", async () => {
+  const flood = () => Array.from({ length: 12 }, () => auth.isPassword("wrong").catch(() => {}));
+  const me = somebody();
+  const code = newCode(data);
+  const busy = flood();
+  for (let i = 0; i < 9; i++) expect((await enter("session", { password: "a good password" }, me)).status).toBe(503);
+  expect((await enter("setup", { code, password: "after the flood" }, me)).status).toBe(503);
+  await Promise.all(busy);
+  expect((await enter("session", { password: "a good password" }, me)).status).toBe(200);
+  const both = await Promise.all([1, 2].map(() => enter("setup", { code, password: "after the flood" }, somebody())));
+  expect(both.map(({ status }) => status).sort(), "one code, one password").toEqual([200, 401]);
 });
 
 test("only the proxies may pass it on, and only for our own address", async () => {

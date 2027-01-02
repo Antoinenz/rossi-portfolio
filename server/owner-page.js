@@ -70,6 +70,10 @@ const does = {
     });
     return 'The passkey was added.';
   },
+  async remove({ id, now }) {
+    await ask('passkeys/remove', { id, now });
+    return 'The passkey was removed.';
+  },
 };
 
 /** Runs it with the buttons off. What happened stays on the page after it loads again. */
@@ -85,7 +89,7 @@ async function run(place, work) {
   say('');
   try {
     const words = await work();
-    if (typeof words === 'string') sessionStorage.setItem('said', JSON.stringify([place.dataset.do, words]));
+    if (typeof words === 'string') sessionStorage.setItem('said', JSON.stringify([place.dataset.tell ?? place.dataset.do, words]));
     location.reload();
   } catch (error) {
     say(error.message, true);
@@ -107,13 +111,14 @@ document.querySelectorAll('button[data-show]').forEach((button) =>
     document.querySelectorAll('form').forEach((form) => { form.hidden = form.dataset.do !== button.dataset.show; });
     document.querySelector('form:not([hidden]) input:not(.hide)').focus();
   }));
-document.querySelectorAll('button[data-remove]').forEach((button) =>
+document.querySelectorAll('button[data-open]').forEach((button) =>
   button.addEventListener('click', () => {
-    if (!confirm(`Remove the passkey “${button.dataset.name}”? You can’t sign in with it any more.`)) return;
-    run(document.querySelector('form[data-do=add]'), async () => {
-      await ask('passkeys/remove', { id: button.dataset.remove });
-      return 'The passkey was removed.';
-    });
+    const form = document.getElementById(button.dataset.open);
+    form.hidden = !form.hidden;
+    button.setAttribute('aria-expanded', String(!form.hidden));
+    button.textContent = form.hidden ? 'Remove' : 'Keep';
+    button.setAttribute('aria-label', button.getAttribute('aria-label').replace(/^\w+/, button.textContent));
+    if (!form.hidden) form.querySelector('input[type=password]').focus();
   }));
 
 const [where, words] = JSON.parse(sessionStorage.getItem('said') ?? '[]');
