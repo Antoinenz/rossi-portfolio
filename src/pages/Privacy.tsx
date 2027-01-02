@@ -32,8 +32,8 @@ export function Privacy() {
         <Part title={t("What I count", "Ce que je compte")}>
           <p>
             {t(
-              "For each day: how many people came and from which country, which pages they opened, whether that was on a phone or a computer, which site had the link they followed, and which apps got downloaded.",
-              "Pour chaque jour : combien de personnes sont venues et de quel pays, quelles pages elles ont ouvertes, si c’était sur un téléphone ou un ordinateur, quel site avait le lien qu’elles ont suivi, et quelles applis ont été téléchargées.",
+              "For each day: how many people came and from which country, which pages they opened and at what hour, the kind of device and browser, which site had the link they followed, which addresses didn’t exist, and which apps got downloaded.",
+              "Pour chaque jour : combien de personnes sont venues et de quel pays, quelles pages elles ont ouvertes et à quelle heure, le genre d’appareil et de navigateur, quel site avait le lien qu’elles ont suivi, quelles adresses n’existaient pas, et quelles applis ont été téléchargées.",
             )}
           </p>
           <p>
@@ -99,7 +99,7 @@ export function Privacy() {
               ". Si tu m’écris, j’ai ton adresse et ton message, et je les efface si tu me le demandes.",
             )}
           </p>
-          <p className="opacity-65">{t("Last changed on 2 January 2027.", "Dernière modification le 2 janvier 2027.")}</p>
+          <p className="opacity-65">{t("Last changed on 3 January 2027.", "Dernière modification le 3 janvier 2027.")}</p>
         </Part>
       </main>
 

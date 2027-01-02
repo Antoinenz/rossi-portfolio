@@ -6,16 +6,36 @@ import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import type { IncomingHttpHeaders } from "node:http";
 import { join } from "node:path";
 import type { System } from "../src/downloads.ts";
+import { browserOf, deviceOf } from "./device.ts";
 
 type Counts = Record<string, number>;
-/** `pages` are views of each page, without its language. Everything else that says "visitors" is people. */
-export type Day = { day: string; views: number; visitors: number; pages: Counts; from: Counts; countries: Counts; on: Counts; languages: Counts; downloads: Counts };
+/**
+ * `pages` are views of each page, without its language, and `hours` are views too. `lost` are addresses that don't exist.
+ * `countries`, `on`, `devices`, `browsers` and `languages` are people. Days before 3 January 2027 don't have all of them.
+ */
+export type Day = {
+  day: string;
+  views: number;
+  visitors: number;
+  pages: Counts;
+  hours: Counts;
+  from: Counts;
+  countries: Counts;
+  on: Counts;
+  devices: Counts;
+  browsers: Counts;
+  languages: Counts;
+  downloads: Counts;
+  lost: Counts;
+};
 export type Visit = { path: string; from?: string };
 
 /** More than anybody reads in a day, so this is a script. */
 const mostEach = 200;
 /** One address is a family or a school at most, and not more people than this. */
 const mostBehindOne = 60;
+/** Nobody mistypes more addresses than this in a day. */
+const mostLost = 20;
 /** What the server is willing to remember in a day. */
 const mostSeen = 50_000;
 /** Somebody could send made-up addresses, and those may not fill the disk. */
@@ -25,7 +45,12 @@ const robots = /bot|crawl|spider|slurp|preview|fetch|monitor|headless|lighthouse
 const phones = /android|iphone|ipad|ipod|mobile/i;
 
 const aucklandDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland" });
-const empty = (day: string): Day => ({ day, views: 0, visitors: 0, pages: {}, from: {}, countries: {}, on: {}, languages: {}, downloads: {} });
+const aucklandHour = new Intl.DateTimeFormat("en-NZ", { hour: "2-digit", hourCycle: "h23", timeZone: "Pacific/Auckland" });
+const empty = (day: string): Day => ({ day, views: 0, visitors: 0, pages: {}, hours: {}, from: {}, countries: {}, on: {}, devices: {}, browsers: {}, languages: {}, downloads: {}, lost: {} });
+
+/** The cookie of a browser that isn't counted, which only the admin page sets. */
+export const uncounted = "uncounted";
+export const isUncounted = ({ cookie }: IncomingHttpHeaders) => !!cookie && new RegExp(`(?:^|; )${uncounted}=1(?:;|$)`).test(cookie);
 
 function add(counts: Counts, name: string) {
   const known = Object.hasOwn(counts, name) || Object.keys(counts).length < mostNames;
@@ -65,6 +90,7 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
   let key = randomBytes(32);
   let seen = new Map<string, number>();
   let behind = new Map<string, number>();
+  let strays = new Map<string, number>();
   let changed = false;
 
   const save = async () => {
@@ -89,6 +115,7 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
     key = randomBytes(32);
     seen = new Map();
     behind = new Map();
+    strays = new Map();
   }
 
   const scrambled = (text: string) => createHmac("sha256", key).update(text).digest("base64url").slice(0, 16);
@@ -96,7 +123,7 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
   /** Undefined for somebody who isn't counted: a robot, or a person who asked for that. */
   function visitorOf(headers: IncomingHttpHeaders, ip: string) {
     const agent = headers["user-agent"] ?? "";
-    if (!agent || robots.test(agent) || one(headers["sec-gpc"]) === "1" || one(headers.dnt) === "1") return;
+    if (!agent || robots.test(agent) || one(headers["sec-gpc"]) === "1" || one(headers.dnt) === "1" || isUncounted(headers)) return;
     return scrambled(`${one(headers["cf-connecting-ip"]) ?? ip} ${agent}`);
   }
 
@@ -106,12 +133,21 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
   return {
     async visit({ path, from }: Visit, headers: IncomingHttpHeaders, ip: string) {
       const visitor = visitorOf(headers, ip);
-      if (!visitor || !(await isPage(path))) return;
+      if (!visitor) return;
+      const there = await isPage(path);
       await turnPage();
+      const address = scrambled(one(headers["cf-connecting-ip"]) ?? ip);
+      if (!there) {
+        const tries = strays.get(address) ?? 0;
+        if (tries >= mostLost || strays.size >= mostSeen || !/^\/[\w./-]{1,80}$/.test(path)) return;
+        strays.set(address, tries + 1);
+        add(count.lost, path);
+        changed = true;
+        return;
+      }
       const views = seen.get(visitor) ?? 0;
       if (views >= mostEach) return;
       if (!views) {
-        const address = scrambled(one(headers["cf-connecting-ip"]) ?? ip);
         const people = behind.get(address) ?? 0;
         if (people >= mostBehindOne || seen.size >= mostSeen) return;
         behind.set(address, people + 1);
@@ -120,11 +156,14 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
       const french = path === "/fr" || path.startsWith("/fr/");
       count.views += 1;
       add(count.pages, french ? path.slice(3) || "/" : path);
+      add(count.hours, aucklandHour.format(now()));
       if (!views) {
         count.visitors += 1;
         const country = one(headers["cf-ipcountry"]);
         add(count.countries, country && /^[A-Z]{2}$/.test(country) && country !== "XX" ? country : "unknown");
         add(count.on, phones.test(headers["user-agent"]!) ? "phone" : "computer");
+        add(count.devices, deviceOf(headers["user-agent"]));
+        add(count.browsers, browserOf(headers["user-agent"]));
         add(count.languages, french ? "fr" : "en");
       }
       // Only which site it was. The whole address could say more about somebody than they meant to.
@@ -140,7 +179,7 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
       changed = true;
     },
 
-    /** The last so many days, oldest first, with the empty ones in between. */
+    /** The last so many days, oldest first, with the empty ones since the counting started. */
     async days(most: number): Promise<Day[]> {
       await turnPage();
       const there = new Set(await readdir(folder));
@@ -149,7 +188,8 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
         date.setUTCDate(date.getUTCDate() - back);
         return date.toISOString().slice(0, 10);
       }).reverse();
-      const first = days.findIndex((day) => there.has(`${day}.json`) || day === count.day);
+      const oldest = [...there].filter((name) => /^\d{4}-\d\d-\d\d\.json$/.test(name)).sort()[0]?.slice(0, 10) ?? count.day;
+      const first = days.findIndex((day) => day >= oldest || day === count.day);
       return Promise.all(days.slice(first).map((day) => (day === count.day ? structuredClone(count) : there.has(`${day}.json`) ? read(day) : empty(day))));
     },
 
@@ -173,10 +213,14 @@ export function total(days: Day[]) {
     views: days.reduce((all, { views }) => all + views, 0),
     visitors: days.reduce((all, { visitors }) => all + visitors, 0),
     pages: sum(({ pages }) => pages),
+    hours: sum(({ hours }) => hours),
     from: sum(({ from }) => from),
     countries: sum(({ countries }) => countries),
     on: sum(({ on }) => on),
+    devices: sum(({ devices }) => devices),
+    browsers: sum(({ browsers }) => browsers),
     languages: sum(({ languages }) => languages),
     downloads: sum(({ downloads }) => downloads),
+    lost: sum(({ lost }) => lost),
   };
 }
