@@ -1,0 +1,135 @@
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
+import { type Downloads, releases, type System, systems } from "../../downloads";
+import { listed, type Project } from "../../projects";
+import { Button } from "../Button/Button";
+import GitHubIcon from "../Icons/GitHub";
+import { Download, ExternalLink, ScreenSharing } from "../Icons/papicons";
+
+const names: Record<System, string> = { mac: "Mac", windows: "Windows", linux: "Linux" };
+
+/** An iPad says it's a Mac, but no Mac has a touch screen. */
+function thisDevice(): System | "phone" {
+  const agent = navigator.userAgent;
+  if (/android|iphone|ipad|ipod|mobile/i.test(agent)) return "phone";
+  if (/macintosh/i.test(agent)) return navigator.maxTouchPoints > 1 ? "phone" : "mac";
+  return /windows/i.test(agent) ? "windows" : "linux";
+}
+const never = () => () => {};
+
+const sized = (bytes: number) => `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)} MB`;
+
+const full = "max-sm:w-full max-sm:h-12";
+const main = { color: "var(--accent)", className: `${full} sm:min-w-56 dark:ring-1 dark:ring-inset dark:ring-white/25` };
+
+const Buttons = ({ children }: { children: ReactNode }) => (
+  <div className="flex flex-col sm:flex-row sm:flex-wrap w-full max-w-sm sm:max-w-none items-center justify-center gap-3 sm:gap-2">
+    {children}
+  </div>
+);
+
+const LinkButton = ({ link: { label, href }, first }: { link: Project["links"][number]; first?: boolean }) => (
+  <Button
+    href={href}
+    target="_blank"
+    {...(first ? main : { variant: "outlined", className: full })}
+    leading={/github\.com\/[^/]+\/[^/]+$/.test(href) ? <GitHubIcon width={24} height={24} /> : <ExternalLink />}
+  >
+    {label}
+  </Button>
+);
+
+/** Starts the download for the computer it's on. None of these open on a phone, so there it sends the page on. */
+function WithDownload({ project, label, page }: { project: Project; label: string; page: string }) {
+  const { slug, name, links } = project;
+  const device = useSyncExternalStore(never, thisDevice, () => undefined);
+  const [found, setFound] = useState<Downloads>();
+
+  useEffect(() => {
+    const leave = new AbortController();
+    setFound(undefined);
+    fetch(`/download/${slug}.json`, { signal: leave.signal })
+      .then((answer) => (answer.ok ? answer.json() : undefined))
+      .then(setFound)
+      // The button works without it.
+      .catch(() => {});
+    return () => leave.abort();
+  }, [slug]);
+
+  const there = systems.filter((system) => found?.files[system]);
+  const onPhone = device === "phone";
+  const canSend = onPhone && "share" in navigator;
+  const own = there.find((system) => system === device);
+  // An app for one system is offered to everybody, but not as if it runs there.
+  const system = own ?? (there.length === 1 ? there[0] : undefined);
+  const file = system && found?.files[system];
+
+  const facts = [
+    onPhone ? there.length > 0 && `For ${listed(there.map((one) => names[one]))}` : file && !own && `Only for ${names[system]}`,
+    found?.version && `Version ${found.version}`,
+    !onPhone && file && sized(file.size),
+  ].filter(Boolean);
+
+  return (
+    <>
+      <Buttons>
+        {canSend ? (
+          <Button
+            {...main}
+            leading={<ScreenSharing />}
+            // Closing the sheet again counts as an error.
+            onClick={() => void navigator.share({ title: name, url: `${location.origin}/projects/${slug}` }).catch(() => {})}
+          >
+            Send to your computer
+          </Button>
+        ) : onPhone ? (
+          <Button {...main} href={page} target="_blank" leading={<Download />}>
+            See all downloads
+          </Button>
+        ) : (
+          <Button {...main} href={`/download/${slug}${system ? `?for=${system}` : ""}`} rel="nofollow" leading={<Download />}>
+            {system ? `Download for ${names[system]}` : label}
+          </Button>
+        )}
+        {links.filter(({ href }) => href !== page).map((link) => (
+          <LinkButton key={link.href} link={link} />
+        ))}
+      </Buttons>
+      <p className="text-sm min-h-5 -mt-1">
+        <span className="opacity-65">{facts.join(" · ")}</span>
+        {(canSend || !onPhone) && (
+          <>
+            {facts.length > 0 && <span className="opacity-65"> · </span>}
+            <a
+              href={page}
+              target="_blank"
+              rel="noopener"
+              className="relative whitespace-nowrap after:absolute after:-inset-x-2 after:-inset-y-3 underline underline-offset-2 decoration-line-strong hover:decoration-current"
+            >
+              All downloads
+            </a>
+          </>
+        )}
+      </p>
+    </>
+  );
+}
+
+/** The links of a project, as buttons. */
+export default function Actions({ project }: { project: Project }) {
+  const { links } = project;
+  const download = links.find(({ href }) => releases.test(href));
+  if (!links.length) return null;
+  return (
+    <div className="flex flex-col w-full items-center gap-3 mt-6 px-6 text-center">
+      {download ? (
+        <WithDownload project={project} label={download.label} page={download.href} />
+      ) : (
+        <Buttons>
+          {links.map((link, index) => (
+            <LinkButton key={link.href} link={link} first={!index} />
+          ))}
+        </Buttons>
+      )}
+    </div>
+  );
+}

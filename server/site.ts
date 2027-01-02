@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writePages } from "../scripts/pages.mjs";
 import { adminServer } from "./admin.ts";
+import { openDownloads } from "./downloads.ts";
 import { openEdits } from "./edits.ts";
 import { type HostedSites, openHosted } from "./hosted.ts";
 import { openOutside, type Ways } from "./outside.ts";
@@ -98,8 +99,9 @@ export async function start({
   });
   await mapSites();
   const uploads = openUploads();
-  const edits = openEdits(store, openOutside(ways), uploads);
-  const visitors = publicServer(() => site, hosted.find);
+  const outside = openOutside(ways);
+  const edits = openEdits(store, outside, uploads);
+  const visitors = publicServer(() => site, hosted.find, openDownloads(store.projects, outside));
   const agents = adminServer({ store, edits, uploads, hosted, address, hosts: adminHosts });
 
   return {

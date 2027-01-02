@@ -66,6 +66,11 @@ beforeAll(async () => {
   const blue = await picture("#08f");
   github = createServer((asked, answer) => {
     if (asked.url === "/to-router.png") return answer.writeHead(302, { location: "https://router.example/a.png" }).end();
+    if (asked.url === "/repos/Antoinenz/fidget/releases/latest") {
+      const name = "Fidget-macos-universal.dmg";
+      const browser_download_url = `https://github.com/Antoinenz/fidget/releases/download/v9/${name}`;
+      return answer.end(JSON.stringify({ tag_name: "v9", assets: [{ name, size: 5, browser_download_url }] }));
+    }
     if (asked.url!.includes("private")) return answer.writeHead(404).end();
     answer.end(asked.url!.endsWith(".png") ? blue : "hello");
   });
@@ -253,6 +258,35 @@ test("takes pictures off that nothing uses any more", async () => {
   expect(project.banner).toBeUndefined();
   expect(project.story).toEqual(kettle.story);
   expect(await onDisk(slug)).toEqual(["icon-128.webp", "icon-256.webp"]);
+});
+
+test("has a banner of its own for phones, for as long as there is a banner", async () => {
+  const slug = "kettle-timer";
+  const small = { slug, place: "phone", name: "small", alt: "The timer up close", base64: (await picture("#08f", 900, 600)).toString("base64") };
+  expect((await call("add_picture", small)).text).toMatch(/phone: is only for phones, so the project needs a banner/);
+  await done("add_picture", { ...small, place: "banner", name: "wide" });
+  expect((await done("add_picture", small)).text).toContain('Added picture "small" as the banner on phones of Kettle timer');
+  const page = (await visit(`/projects/${slug}`)).text;
+  expect(page).toMatch(/<source media="\(max-width: 519px\)" srcSet="[^"]*\/media\/kettle-timer\/small-480\.webp 480w/i);
+
+  const { text } = await done("remove_picture", { slug, name: "wide" });
+  expect(text).toContain("Removed");
+  const project: Project = await json("get_project", { slug });
+  expect([project.banner, project.phone]).toEqual([undefined, undefined]);
+  expect(await onDisk(slug)).toEqual(["icon-128.webp", "icon-256.webp"]);
+});
+
+test("a download button goes straight to the file for the computer that asks", async () => {
+  const from = (agent: string, path = "/download/fidget") =>
+    fetch(`http://127.0.0.1:${site.port}${path}`, { redirect: "manual", headers: { "user-agent": agent } });
+  const mac = await from("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)");
+  expect([mac.status, mac.headers.get("location"), mac.headers.get("cache-control")]).toEqual([302, "https://github.com/Antoinenz/fidget/releases/download/v9/Fidget-macos-universal.dmg", "no-store"]);
+  expect((await from("Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) Mobile/15E148")).headers.get("location")).toBe("https://github.com/Antoinenz/fidget/releases");
+  const all = await from("", "/download/fidget.json");
+  expect(all.headers.get("content-type")).toContain("application/json");
+  expect(await all.json()).toMatchObject({ version: "9", files: { mac: { name: "Fidget-macos-universal.dmg", size: 5 } } });
+  for (const path of ["/download/nope", "/download/usb002", "/download/usb002.json", "/download", "/download/"]) expect((await from("", path)).status).toBe(404);
+  expect((await visit("/projects/fidget")).text).toContain('href="/download/fidget"');
 });
 
 test("puts a removed project back where it was, with what came in between", async () => {

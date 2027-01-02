@@ -146,6 +146,13 @@ const file = async (request, response, path) => {
 createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, "http://mockup").pathname);
+    // The real site knows the releases.
+    if (path.startsWith("/download/")) {
+      const real = await fetch(`https://rossi.nz${request.url}`, { redirect: "manual", headers: { "user-agent": request.headers["user-agent"] ?? "" } });
+      const to = real.headers.get("location");
+      response.writeHead(real.status, { "content-type": real.headers.get("content-type") ?? "text/plain", ...(to && { location: to }) });
+      return response.end(Buffer.from(await real.arrayBuffer()));
+    }
     if (path.startsWith("/api/")) return await api(request, response, path);
     if (request.method !== "GET" && request.method !== "HEAD") return json(response, 405, { error: "no" });
     return await file(request, response, path);

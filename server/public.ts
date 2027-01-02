@@ -5,6 +5,7 @@ import { type FileHandle, open, readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { extname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
+import type { OpenDownloads } from "./downloads.ts";
 
 /** A finished site, and what's already known about its files. */
 export type Site = { folder: string; tags: Map<string, string> };
@@ -145,7 +146,7 @@ const matches = (header: string | undefined, tag: string) =>
 /** The site of a project at /<name>/, if there is one. */
 export type Inside = (name: string) => Site | undefined;
 
-async function answer(main: Site, inside: Inside, request: IncomingMessage, response: ServerResponse) {
+async function answer(main: Site, inside: Inside, downloads: OpenDownloads | undefined, request: IncomingMessage, response: ServerResponse) {
   const say = (status: number, text: string, headers = {}) => {
     response.writeHead(status, { ...always, "content-type": "text/plain; charset=utf-8", "cache-control": "no-cache", ...headers });
     response.end(request.method === "HEAD" ? undefined : text);
@@ -160,6 +161,19 @@ async function answer(main: Site, inside: Inside, request: IncomingMessage, resp
     return say(400, "that address can't be read");
   }
   if (!path.startsWith("/")) return say(400, "that address can't be read");
+
+  const [, slug, asData] = path.match(/^\/download\/([a-z0-9-]+)(\.json)?$/) ?? [];
+  if (slug && downloads) {
+    const agent = request.headers["user-agent"];
+    // Each computer gets its own answer, so nothing on the way may keep one.
+    if (asData) {
+      const all = await downloads.list(slug, agent);
+      if (all) return say(200, JSON.stringify(all), { "content-type": types[".json"], "cache-control": "private, max-age=300" });
+    } else {
+      const to = await downloads.address(slug, agent, new URLSearchParams(query).get("for") ?? undefined);
+      if (to) return say(302, "this way", { location: to, "cache-control": "no-store", "x-robots-tag": "noindex" });
+    }
+  }
 
   const [, name = "", rest] = path.match(/^\/([^/]+)(\/.*)?$/s) ?? [];
   const theirs = path.includes("//") ? undefined : inside(name);
@@ -200,9 +214,9 @@ async function answer(main: Site, inside: Inside, request: IncomingMessage, resp
   }
 }
 
-export const publicServer = (site: () => Site, inside: Inside = () => undefined) =>
+export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads) =>
   createServer((request, response) => {
-    answer(site(), inside, request, response).catch(async (error) => {
+    answer(site(), inside, downloads, request, response).catch(async (error) => {
       // A visitor who leaves halfway isn't a problem.
       if (error.code === "ERR_STREAM_PREMATURE_CLOSE") return;
       console.error(error);

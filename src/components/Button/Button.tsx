@@ -1,7 +1,9 @@
 import clsx from "clsx";
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 
-interface ButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+/** A link, or a real button when it has no address. */
+interface ButtonProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "onClick"> {
+  onClick?: MouseEventHandler;
   variant?: "primary" | "outlined";
   leading?: ReactNode;
   children: ReactNode;
@@ -24,17 +26,28 @@ export const Button = ({
       "bg-transparent text-foreground border border-foreground hover:bg-gray-200 dark:hover:bg-white/15 opacity-65",
   };
 
-  return (
-    <a
-      className={clsx(baseStyles, variantStyles[variant], className)}
-      style={{ background: variant === "primary" ? color : undefined }}
-      rel={props.target === "_blank" ? "noopener" : undefined}
-      {...props}
-    >
+  const look = {
+    className: clsx(baseStyles, variantStyles[variant], className),
+    style: { background: variant === "primary" ? color : undefined },
+  };
+  const inside = (
+    <>
       {leading && (
         <span className="flex items-center justify-center [&_svg]:fill-current [&_path]:fill-current">{leading}</span>
       )}
       <span>{children}</span>
+    </>
+  );
+
+  if (!props.href)
+    return (
+      <button type="button" {...look} onClick={props.onClick}>
+        {inside}
+      </button>
+    );
+  return (
+    <a {...look} rel={props.target === "_blank" ? "noopener" : undefined} {...props}>
+      {inside}
     </a>
   );
 };

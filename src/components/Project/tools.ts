@@ -33,5 +33,6 @@ export const tools: Record<string, { url: string; icon?: string; black?: boolean
   GPUI: { url: "https://gpui.rs" },
   egui: { url: "https://www.egui.rs" },
   FreeRDP: { url: "https://www.freerdp.com" },
+  Supabase: { url: "https://supabase.com" },
   Ratatui: { url: "https://ratatui.rs" },
 };

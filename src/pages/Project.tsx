@@ -1,20 +1,41 @@
 import clsx from "clsx";
-import type { CSSProperties } from "react";
-import { Button } from "../components/Button/Button";
+import type { CSSProperties, ReactNode } from "react";
 import Footer from "../components/Footer/Footer";
-import GitHubIcon from "../components/Icons/GitHub";
-import { Download, ExternalLink } from "../components/Icons/papicons";
+import Actions from "../components/Project/Actions";
 import ProjectHeader from "../components/Project/ProjectHeader";
 import Story from "../components/Project/Story";
 import { tools as toolsList } from "../components/Project/tools";
 import { isGrey, useProjects, when } from "../projects";
 
 /** "Live" goes without saying. */
-const states = { live: "", "in progress": "In progress", finished: "Finished" };
+const states = { live: "", "in progress": ", in progress", finished: ", finished" };
+
+const Fact = ({ name, whole, children }: { name: string; whole?: boolean; children: ReactNode }) => (
+  <div className={clsx("flex flex-col gap-1 min-w-0", whole && "max-sm:col-span-2")}>
+    <dt className="text-sm opacity-65">{name}</dt>
+    <dd className="font-medium">{children}</dd>
+  </div>
+);
+
+const Tool = ({ name }: { name: string }) => {
+  const known = toolsList[name];
+  if (!known) return <span>{name}</span>;
+  return (
+    <a
+      className="relative after:absolute after:-inset-y-2.5 after:-inset-x-2 flex items-center gap-1.5 link-hidden"
+      href={known.url}
+      target="_blank"
+      rel="noopener"
+    >
+      {known.icon && <img src={known.icon} alt="" width={20} height={20} className={clsx("w-5 h-5", known.black && "dark:invert")} />}
+      {name}
+    </a>
+  );
+};
 
 export function Project({ slug }: { slug: string }) {
   const project = useProjects().find((one) => one.slug === slug)!;
-  const { name, line, date, kind, status, made, links, accent } = project;
+  const { name, line, date, kind, status, made, accent } = project;
 
   return (
     <div
@@ -34,78 +55,24 @@ export function Project({ slug }: { slug: string }) {
       >
         <ProjectHeader project={project} />
 
-        <div className="flex flex-col w-full items-center gap-1 mt-6 px-5 text-center">
+        <div className="flex flex-col w-full items-center gap-1 mt-6 px-6 text-center">
           <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">{name}</h1>
-          <p className="text-lg opacity-80">{line}</p>
+          <p className="text-lg opacity-80 text-balance">{line}</p>
         </div>
 
-        <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
-          <span className="px-3 py-1.5 rounded-full text-sm font-semibold text-white bg-(--accent) dark:ring-1 dark:ring-inset dark:ring-white/25">{when(date)}</span>
+        <Actions project={project} />
 
-          {[kind, states[status]].filter(Boolean).map((tag) => (
-            <span key={tag} className="px-3 py-1.5 border border-line rounded-full text-sm">
-              {tag}
+        <dl className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-x-6 sm:gap-x-12 gap-y-5 mt-7 mx-6 lg:mx-12 py-5 border-y border-line">
+          <Fact name="Started">{when(date)}</Fact>
+          <Fact name="Kind">{kind + states[status]}</Fact>
+          <Fact name="Made with" whole>
+            <span className="flex flex-row items-center gap-x-4 gap-y-3 flex-wrap">
+              {made.map((tool) => (
+                <Tool key={tool} name={tool} />
+              ))}
             </span>
-          ))}
-        </div>
-
-        <div className="flex flex-row w-full items-center justify-center gap-6 gap-y-4 mt-4 flex-wrap px-5">
-          {made.map((tool) => {
-            const toolInfo = toolsList[tool];
-            if (!toolInfo)
-              return (
-                <span key={tool} className="text-md font-medium">
-                  {tool}
-                </span>
-              );
-            return (
-              <a
-                key={tool}
-                className="relative after:absolute after:-inset-y-2.5 after:-inset-x-2 flex items-center gap-2 text-md font-medium link-hidden"
-                href={toolInfo.url}
-                target="_blank"
-                rel="noopener"
-              >
-                {toolInfo.icon && (
-                  <img
-                    src={toolInfo.icon}
-                    alt=""
-                    width={24}
-                    height={24}
-                    className={clsx("w-6 h-6", toolInfo.black && "dark:invert")}
-                  />
-                )}
-                {tool}
-              </a>
-            );
-          })}
-        </div>
-
-        {links.length > 0 && (
-          <div className="flex flex-row w-full items-center justify-center gap-2 mt-6 flex-wrap px-5">
-            {links.map(({ label, href }, index) => (
-              <Button
-                key={href}
-                href={href}
-                target="_blank"
-                variant={index ? "outlined" : "primary"}
-                className={index ? undefined : "dark:ring-1 dark:ring-inset dark:ring-white/25"}
-                color="var(--accent)"
-                leading={
-                  /github\.com\/[^/]+\/[^/]+$/.test(href) ? (
-                    <GitHubIcon width={24} height={24} />
-                  ) : /^Download/.test(label) ? (
-                    <Download />
-                  ) : (
-                    <ExternalLink />
-                  )
-                }
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
-        )}
+          </Fact>
+        </dl>
 
         <Story project={project} />
       </main>

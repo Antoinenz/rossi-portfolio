@@ -12,7 +12,7 @@ const MB = 2 ** 20;
 export const most = { packed: 100 * MB, unpacked: 250 * MB, files: 5000, name: 40, kept: 5 };
 
 /** Addresses the site has for itself, or could want one day. */
-const ours = new Set("404 500 about admin api archive assets blog brand contact cv invite links mcp media mine now photos projects sites upload uses www".split(" "));
+const ours = new Set("404 500 about admin api archive assets blog brand contact cv download invite links mcp media mine now photos projects sites upload uses www".split(" "));
 
 export type Hosted = { name: string; number: number; at: string; files: number; size: number; listed: boolean };
 type Found = { path: string; size: number };
