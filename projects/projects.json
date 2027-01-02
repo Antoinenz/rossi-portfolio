@@ -126,8 +126,8 @@
     "fr": {
       "Makes long links short": "Raccourcit les liens trop longs",
       "You paste a long link and get a short one at shortlink.nz, which is easier to type or to read out loud. You don’t need an account, and it counts how often each link gets opened.": "Tu colles un long lien et tu en reçois un court sur shortlink.nz, plus facile à taper ou à lire à voix haute. Pas besoin de compte, et il compte combien de fois chaque lien est ouvert.",
-      "I made the first version in March 2025 and rewrote it in June 2026. Since January 2027 it runs on my own server: a few plain pages and one small program, with the links in a database next to it.": "J’ai fait la première version en mars 2025 et je l’ai réécrite en juin 2026. Depuis janvier 2027, il tourne sur mon propre serveur : quelques pages toutes simples et un petit programme, avec les liens dans une base de données juste à côté.",
-      "ShortLink with a long address pasted in, ready to be made short": "ShortLink avec une longue adresse collée, prête à être raccourcie"
+      "ShortLink with a long address pasted in, ready to be made short": "ShortLink avec une longue adresse collée, prête à être raccourcie",
+      "I made the first version in March 2025 and rewrote it in June 2026. Since January 2027 it runs on my own server: a few plain pages and one small program, with the links in a database next to it.": "J’ai fait la première version en mars 2025 et je l’ai réécrite en juin 2026. Depuis janvier 2027, il tourne sur mon propre serveur : quelques pages toutes simples et un petit programme, avec les liens dans une base de données juste à côté."
     }
   },
   {
