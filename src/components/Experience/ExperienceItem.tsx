@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { useLanguage } from "../../router";
 
 const ExperienceItem = ({
   logo,
@@ -39,7 +40,7 @@ const ExperienceItem = ({
           ) : (
             company
           )}
-          <span className="opacity-65 font-normal">, in </span>
+          <span className="opacity-65 font-normal">{useLanguage().t(", in ", ", à ")}</span>
           {location}
         </p>
         <p className="opacity-65">{date}</p>

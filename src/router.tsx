@@ -1,10 +1,28 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { glideToTop, jump } from "./components/SmoothScroll";
+import { grow } from "./grow";
+import { addressIn, type Language, pick, split } from "./language";
 import { isPage, match, type Route } from "./routes";
 import { type Project, ProjectsProvider } from "./projects";
+import { countVisit } from "./visits";
 
-const Here = createContext<{ path: string; route: Route }>(null!);
+/** `page` is the address without its language. */
+type Place = { path: string; page: string; language: Language; route: Route };
+const Here = createContext<Place>(null!);
 export const useHere = () => use(Here);
+
+/** `t` picks the words, `to` gives one of our own addresses in the language of this page, and `other` is this page in the other one. */
+export function useLanguage() {
+  const { language, page } = useHere();
+  const not: Language = language === "en" ? "fr" : "en";
+  return {
+    language,
+    page,
+    other: { language: not, href: addressIn(not, page) },
+    t: <T,>(en: T, fr: T) => pick(language, en, fr),
+    to: (address: string) => (address.startsWith("/") ? addressIn(language, address) : address),
+  };
+}
 
 const clean = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
 
@@ -29,6 +47,8 @@ const heights = {
     }
   },
 };
+/** The project a page is about, if it is. */
+const projectOf = (path: string) => split(path).page.match(/^\/projects\/(.+)$/)?.[1];
 const thisEntry = (): string => history.state?.entry ?? location.href;
 
 const load = async (): Promise<Project[]> => {
@@ -48,16 +68,18 @@ export function Router({
 }: {
   path: string;
   projects: Project[];
-  children: (route: Route, path: string) => ReactNode;
+  children: (here: Place) => ReactNode;
 }) {
   const [spot, setSpot] = useState<Spot>({ path: clean(path), projects });
   const latest = useRef(spot);
   latest.current = spot;
-  const route = match(spot.path, spot.projects);
+  const here = { path: spot.path, ...split(spot.path), route: match(spot.path, spot.projects) };
+  const { route, language } = here;
 
   useEffect(() => {
     let turn = 0;
     let entry = thisEntry();
+    countVisit(latest.current.path, document.referrer);
 
     // The browser puts back a reload by itself, except when it was quicker than the page.
     const [arrived] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
@@ -67,11 +89,15 @@ export function Router({
       const mine = ++turn;
       const to = clean(url.pathname);
       let list = latest.current.projects;
-      if (!list.length && to.startsWith("/projects")) list = await load();
+      if (!list.length && split(to).page.startsWith("/projects")) list = await load();
       // Somebody clicked something else in the meantime.
       if (mine !== turn) return;
+      const was = latest.current.path;
       arrive?.();
-      setSpot({ path: to, projects: list, scroll });
+      countVisit(to, "");
+      const into = projectOf(to);
+      const from = projectOf(was);
+      grow(into && from ? undefined : (into ?? from), () => setSpot({ path: to, projects: list, scroll }));
     };
 
     const click = (event: MouseEvent) => {
@@ -91,7 +117,10 @@ export function Router({
       event.preventDefault();
       entry = thisEntry();
       heights.keep(entry);
-      show(url, url.hash ? { hash: url.hash } : { y: 0 }, () => {
+      // The same page in the other language stays where it is.
+      const same = split(clean(url.pathname)).page === split(latest.current.path).page;
+      if (same) url.search = location.search;
+      show(url, url.hash ? { hash: url.hash } : { y: same ? scrollY : 0 }, () => {
         history.scrollRestoration = "manual";
         entry = `${Date.now()}`;
         history.pushState({ entry }, "", url);
@@ -133,6 +162,7 @@ export function Router({
       return;
     }
     document.title = route.title;
+    document.documentElement.lang = language === "fr" ? "fr" : "en-NZ";
     const main = document.querySelector("main");
     main?.focus({ preventScroll: true });
     const to = spot.scroll;
@@ -141,8 +171,8 @@ export function Router({
   }, [spot]);
 
   return (
-    <Here value={{ path: spot.path, route }}>
-      <ProjectsProvider value={spot.projects}>{children(route, spot.path)}</ProjectsProvider>
+    <Here value={here}>
+      <ProjectsProvider value={spot.projects}>{children(here)}</ProjectsProvider>
     </Here>
   );
 }

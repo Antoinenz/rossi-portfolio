@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { Fragment } from "react";
-import { type Block, type Picture, pictureSet, pictureUrl, type Project } from "../../projects";
+import { type Block, inWords, type Picture, pictureSet, pictureUrl, type Project } from "../../projects";
+import { useLanguage } from "../../router";
 import LightGalleryWrapper from "../Gallery/LightGalleryWrapper";
 
 const link = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/;
@@ -35,14 +36,15 @@ function grouped(blocks: Block[]) {
 }
 
 export default function Story({ project }: { project: Project }) {
+  const words = inWords(project, useLanguage().language);
   return (
     <div className="prose prose-lg prose-blue dark:prose-invert max-w-none p-6 lg:p-12">
       {grouped(project.story).map((group, i) => {
-        if ("heading" in group) return <h2 key={i}>{group.heading}</h2>;
+        if ("heading" in group) return <h2 key={i}>{words(group.heading)}</h2>;
         if ("text" in group)
           return (
             <p key={i}>
-              <Words>{group.text}</Words>
+              <Words>{words(group.text)}</Words>
             </p>
           );
         return (
@@ -62,14 +64,14 @@ export default function Story({ project }: { project: Project }) {
                     sizes="(max-width: 1000px) 90vw, 800px"
                     width={picture.width}
                     height={picture.height}
-                    alt={picture.alt}
+                    alt={words(picture.alt)}
                     loading="lazy"
                     className={clsx("w-full min-w-0 my-0!", picture.cut ? "vl-own-shape" : "rounded-lg border border-line shadow-lg")}
                   />
                 </a>
               ))}
             </LightGalleryWrapper>
-            {group.pictures[0]!.caption && <sup>{group.pictures[0]!.caption}</sup>}
+            {group.pictures[0]!.caption && <sup>{words(group.pictures[0]!.caption)}</sup>}
           </Fragment>
         );
       })}

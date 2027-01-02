@@ -13,7 +13,7 @@ test("every file on the brand page is there", () => {
 
 test("the colours on the brand page are the ones the site uses", () => {
   const css = readFileSync(here("./globals.css"), "utf8").toUpperCase();
-  for (const { name, hex } of [...light, ...dark]) expect(css, name).toContain(hex);
+  for (const { name, hex } of [...light, ...dark]) expect(css, name.en).toContain(hex);
 });
 
 test("the brand page is a page, and its files are files", () => {
@@ -36,6 +36,6 @@ test("the words on every colour can be read", () => {
     }, 0);
   for (const { name, hex, dark: night } of [...light, ...dark]) {
     const both = [brightness(hex), brightness(night ? "#FFFFFF" : "#26214D")];
-    expect((Math.max(...both) + 0.05) / (Math.min(...both) + 0.05), name).toBeGreaterThan(4.5);
+    expect((Math.max(...both) + 0.05) / (Math.min(...both) + 0.05), name.en).toBeGreaterThan(4.5);
   }
 });

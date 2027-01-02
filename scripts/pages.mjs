@@ -14,13 +14,13 @@ const asJson = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
 /** What apps show when somebody shares a link. */
-const embed = ({ title, description, url, share, shareAlt }) => [
+const embed = ({ title, description, url, share, shareAlt, locale = "en_NZ" }) => [
   `<meta property="og:type" content="website" />`,
   `<meta property="og:site_name" content="Antoine Rossi" />`,
   `<meta property="og:title" content="${escape(title)}" />`,
   `<meta property="og:description" content="${escape(description)}" />`,
   `<meta property="og:url" content="${site}${url}" />`,
-  `<meta property="og:locale" content="en_NZ" />`,
+  `<meta property="og:locale" content="${locale}" />`,
   `<meta property="og:image" content="${site}${share}" />`,
   `<meta property="og:image:type" content="image/jpeg" />`,
   `<meta property="og:image:width" content="1200" />`,
@@ -29,7 +29,14 @@ const embed = ({ title, description, url, share, shareAlt }) => [
   `<meta name="twitter:card" content="summary_large_image" />`,
 ];
 
-function html(shell, page, path, file) {
+/** A page in both languages, and the English one for everybody else. */
+const languages = (page) => [
+  ["en", page],
+  ["fr", page === "/" ? "/fr" : `/fr${page}`],
+  ["x-default", page],
+];
+
+function html(shell, page, path, file, { language, page: both }) {
   const title = escape(page.title);
   const description = escape(page.description);
   const [day, night] = page.colours;
@@ -42,11 +49,12 @@ function html(shell, page, path, file) {
           `<meta name="theme-color" content="${night}" media="(prefers-color-scheme: dark)" />`,
         ]
       : [`<meta name="theme-color" content="${day}" />`]),
-    ...(["404.html", "500.html"].includes(file)
+    ...(/(404|500)\.html$/.test(file)
       ? [`<meta name="robots" content="noindex" />`]
       : [
           `<link rel="canonical" href="${site}${path}" />`,
-          ...embed({ ...page, title: page.name, url: path }),
+          ...languages(both).map(([code, address]) => `<link rel="alternate" hreflang="${code}" href="${site}${address}" />`),
+          ...embed({ ...page, title: page.name, url: path, ...(language === "fr" && { locale: "fr_FR" }) }),
           ...(page.facts ? [`<script type="application/ld+json">${asJson(page.facts)}</script>`] : []),
         ]),
   ].join("\n    ");
@@ -54,8 +62,9 @@ function html(shell, page, path, file) {
     ? `<script type="application/json" id="projects-data">${asJson(page.projects)}</script>`
     : "";
   // Scripts would draw the page that belongs to the address over it.
-  const start = file === "500.html" ? shell.replace(/<script type="module"[^>]*><\/script>|<link rel="modulepreload"[^>]*>/g, "") : shell;
+  const start = file.endsWith("500.html") ? shell.replace(/<script type="module"[^>]*><\/script>|<link rel="modulepreload"[^>]*>/g, "") : shell;
   return start
+    .replace(/<html lang="[^"]+"/, (own) => (language === "fr" ? `<html lang="fr"` : own))
     .replace("<!--head-->", () => head)
     .replace("<!--app-->", () => page.app)
     .replace("<!--data-->", () => list);
@@ -95,21 +104,20 @@ export async function writePages({ build, data, to }) {
   const dist = join(build, "dist");
   const shell = await readFile(join(dist, "index.html"), "utf8");
   if (!shell.includes("<!--app-->")) throw new Error(`the pages in ${dist} are already written, build it again first`);
-  const { old, paths, render } = await import(pathToFileURL(join(build, "dist-ssr/entry-server.js")).href);
+  const { old, paths, render, split } = await import(pathToFileURL(join(build, "dist-ssr/entry-server.js")).href);
   const projects = JSON.parse(await readFile(join(data, "projects.json"), "utf8"));
 
   if (resolve(to) !== resolve(dist)) await cp(dist, to, { recursive: true });
 
   const written = [];
   const write = async (path, file) => {
-    const text = html(shell, render(path, projects), path, file);
+    const text = html(shell, render(path, projects), path, file, split(path));
     await mkdir(dirname(join(to, file)), { recursive: true });
     await writeFile(join(to, file), text);
     written.push(`${path} ${(text.length / 1024).toFixed(0)} kB`);
   };
   for (const path of paths(projects)) await write(path, path === "/" ? "index.html" : `${path.slice(1)}.html`);
-  await write("/404", "404.html");
-  await write("/500", "500.html");
+  for (const error of ["/404", "/500", "/fr/404", "/fr/500"]) await write(error, `${error.slice(1)}.html`);
 
   const pages = paths(projects).map((path) => `  <url><loc>${site}${path}</loc></url>\n`);
   await writeFile(

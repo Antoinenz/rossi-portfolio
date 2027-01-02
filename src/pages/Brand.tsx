@@ -4,6 +4,7 @@ import oldIcon from "../../assets/brand/old-icon.svg";
 import { type Colour, type Drawing, dark, icons, light, names } from "../brand";
 import Footer from "../components/Footer/Footer";
 import Highlight from "../components/Highlight/Highlight";
+import { useLanguage } from "../router";
 
 const box =
   "relative rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:ring-1 after:ring-inset after:ring-foreground/8";
@@ -18,30 +19,34 @@ const Section = ({ title, text, children }: { title: string; text: ReactNode; ch
   </section>
 );
 
-const Files = ({ file, name, of }: Drawing & { of: string }) => (
+const Files = ({ file, name, of }: Drawing & { of: string }) => {
+  const { language } = useLanguage();
+  return (
   <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-    <span className="font-semibold w-full">{name}</span>
+    <span className="font-semibold w-full">{name[language]}</span>
     {["svg", "png"].map((kind) => (
       <a
         key={kind}
         href={`/brand/${file}.${kind}`}
         download={`antoine-rossi-${file}.${kind}`}
-        aria-label={`${of}, ${name.toLowerCase()}, ${kind.toUpperCase()}`}
+        aria-label={`${of}, ${name[language].toLowerCase()}, ${kind.toUpperCase()}`}
         className="link relative after:absolute after:-inset-x-2 after:-inset-y-2.5"
       >
         {kind.toUpperCase()}
       </a>
     ))}
   </p>
-);
+  );
+};
 
 /** Where the icon comes from. */
 const Sum = () => {
+  const { t } = useLanguage();
   const circle = "w-full max-w-36 aspect-square rounded-full";
   const parts = [
-    { picture: <img src={oldIcon} alt="" width={144} height={144} className={clsx(circle, "ring-1 ring-foreground/8")} />, text: "The A from my last site" },
-    { picture: <div className={clsx(circle, "bg-linear-to-b from-[#0054DB] to-[#5D9BFF]")} />, text: "The blue from this one" },
-    { picture: <img src="/brand/icon.svg" alt="" width={144} height={144} className={circle} />, text: "My icon" },
+    { picture: <img src={oldIcon} alt="" width={144} height={144} className={clsx(circle, "ring-1 ring-foreground/8")} />, text: t("The A from my last site", "Le A de mon dernier site") },
+    { picture: <div className={clsx(circle, "bg-linear-to-b from-[#0054DB] to-[#5D9BFF]")} />, text: t("The blue from this one", "Le bleu de celui-ci") },
+    { picture: <img src="/brand/icon.svg" alt="" width={144} height={144} className={circle} />, text: t("My icon", "Mon icône") },
   ];
   return (
     <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-x-3 md:gap-x-6 gap-y-3 items-center justify-items-center">
@@ -78,14 +83,15 @@ const copy = async (text: string) => {
 };
 
 const Swatch = ({ colour, large }: { colour: Colour; large: boolean }) => {
+  const { language, t } = useLanguage();
   const [said, setSaid] = useState("");
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const press = async () => {
     const words = await copy(colour.hex).then(
-      () => "Copied",
-      () => "Couldn’t copy",
+      () => t("Copied", "Copié"),
+      () => t("Couldn’t copy", "Ça n’a pas marché"),
     );
     setSaid(words);
     clearTimeout(timer.current);
@@ -104,8 +110,8 @@ const Swatch = ({ colour, large }: { colour: Colour; large: boolean }) => {
       )}
       style={{ background: colour.hex }}
     >
-      <span className={clsx("font-semibold", large && "text-2xl tracking-tight")}>{colour.name}</span>
-      <span className="text-sm">{colour.use}</span>
+      <span className={clsx("font-semibold", large && "text-2xl tracking-tight")}>{colour.name[language]}</span>
+      <span className="text-sm">{colour.use[language]}</span>
       <span className="text-sm font-medium" role="status">
         {said || colour.hex}
       </span>
@@ -137,15 +143,16 @@ const Font = ({ name, href, sample, children }: { name: string; href: string; sa
 );
 
 const Stickers = () => {
+  const { t } = useLanguage();
   const [turn, setTurn] = useState(0);
   return (
     <div className={clsx(box, "bg-card flex flex-col items-center gap-10 px-4 py-12 md:py-16")}>
       <p key={turn} className="text-3xl md:text-5xl font-light tracking-tight text-center leading-[1.35]">
-        One <Highlight>loud one</Highlight> and
+        {t("One", "Un")} <Highlight>{t("loud one", "qui crie")}</Highlight> {t("and", "et")}
         <br />
-        one{" "}
+        {t("one", "un")}{" "}
         <Highlight className="vl-light" delay={0.15}>
-          quiet one
+          {t("quiet one", "tout calme")}
         </Highlight>
       </p>
       <button
@@ -153,13 +160,14 @@ const Stickers = () => {
         onClick={() => setTurn(turn + 1)}
         className="relative after:absolute after:-inset-y-1 after:inset-x-0 px-4 h-10 rounded-full font-semibold border border-foreground opacity-65 hover:bg-gray-200 dark:hover:bg-white/15 transition-transform active:scale-95"
       >
-        Slap them on again
+        {t("Slap them on again", "Les recoller")}
       </button>
     </div>
   );
 };
 
 export function Brand() {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col min-h-screen items-center justify-start pt-3 md:pt-5 lg:pt-12 overflow-x-hidden gap-8 pb-4 px-3 md:px-6 lg:px-0">
       <main
@@ -169,18 +177,23 @@ export function Brand() {
         <div className="flex flex-col gap-6 w-full mt-4 lg:mt-0">
           <div className="flex flex-row items-center gap-3">
             <img src="/brand/icon.svg" alt="" width={40} height={40} className="w-8 h-8 md:w-10 md:h-10" />
-            <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">Brand</h1>
+            <h1 className="text-3xl md:text-4xl tracking-tight font-semibold">{t("Brand", "Identité")}</h1>
           </div>
 
           <p>
-            My icon, my name, and the colours and fonts of this site. If you’re writing about something I made, or
-            linking to me, take the files you need.
+            {t(
+              "My icon, my name, and the colours and fonts of this site. If you’re writing about something I made, or linking to me, take the files you need.",
+              "Mon icône, mon nom, et les couleurs et polices de ce site. Si tu écris sur un truc que j’ai fait, ou si tu mets un lien vers moi, prends les fichiers qu’il te faut.",
+            )}
           </p>
         </div>
 
         <Section
-          title="Icon"
-          text="It’s the A from my last site, with legs that run off the edge of the circle. I made them a bit thicker so they hold up in a browser tab, and painted the rest like a clear sky: deep blue on top, paler lower down."
+          title={t("Icon", "Icône")}
+          text={t(
+            "It’s the A from my last site, with legs that run off the edge of the circle. I made them a bit thicker so they hold up in a browser tab, and painted the rest like a clear sky: deep blue on top, paler lower down.",
+            "C’est le A de mon dernier site, avec des jambes qui dépassent du cercle. Je les ai un peu épaissies pour qu’elles tiennent dans un onglet, et j’ai peint le reste comme un ciel dégagé : bleu profond en haut, plus pâle en bas.",
+          )}
         >
           <div className={clsx(box, "bg-card px-4 py-10 md:px-10")}>
             <Sum />
@@ -198,7 +211,7 @@ export function Brand() {
                     className={clsx("w-1/2 h-auto", icon.file === "icon-square" && "rounded-[22%]")}
                   />
                 </div>
-                <Files {...icon} of="Icon" />
+                <Files {...icon} of={t("Icon", "Icône")} />
               </div>
             ))}
           </div>
@@ -213,16 +226,20 @@ export function Brand() {
               ))}
             </div>
             <p className="max-w-[65ch]">
-              16 pixels is as small as it goes. Leave a quarter of its width empty around it, and if the blue clashes
-              with what’s there, use the ink or the white one. The square is for profile pictures and home screens,
-              which cut their own corners.
+              {t(
+                "16 pixels is as small as it goes. Leave a quarter of its width empty around it, and if the blue clashes with what’s there, use the ink or the white one. The square is for profile pictures and home screens, which cut their own corners.",
+                "16 pixels, c’est le minimum. Laisse un quart de sa largeur vide tout autour, et si le bleu jure avec ce qu’il y a à côté, prends celle en encre ou la blanche. Le carré est pour les photos de profil et les écrans d’accueil, qui arrondissent eux-mêmes les coins.",
+              )}
             </p>
           </div>
         </Section>
 
         <Section
-          title="Name"
-          text="It’s set in Sentient, in italics, the same as at the bottom of every page. That’s for big sizes. Next to the icon, or anywhere small, it’s IBM Plex Sans in bold."
+          title={t("Name", "Nom")}
+          text={t(
+            "It’s set in Sentient, in italics, the same as at the bottom of every page. That’s for big sizes. Next to the icon, or anywhere small, it’s IBM Plex Sans in bold.",
+            "Il est en Sentient italique, comme en bas de chaque page. Ça, c’est pour les grandes tailles. À côté de l’icône, ou partout où c’est petit, c’est de l’IBM Plex Sans en gras.",
+          )}
         >
           <div className="grid md:grid-cols-2 gap-x-4 gap-y-6">
             {names.map((name) => (
@@ -230,7 +247,7 @@ export function Brand() {
                 <div className={clsx(box, name.on, "h-40 flex items-center justify-center")}>
                   <img src={`/brand/${name.file}.svg`} alt="Antoine Rossi" width={1322} height={166} className="w-3/4 h-auto" />
                 </div>
-                <Files {...name} of="Name" />
+                <Files {...name} of={t("Name", "Nom")} />
               </div>
             ))}
           </div>
@@ -241,22 +258,22 @@ export function Brand() {
         </Section>
 
         <Section
-          title="Colours"
+          title={t("Colours", "Couleurs")}
           text={
             <>
-              Most of the light ones come from{" "}
+              {t("Most of the light ones come from", "La plupart des claires viennent du")}{" "}
               <a href="https://vincelinise.com" target="_blank" rel="noopener" className="link">
-                Vince Linise’s site
+                {t("Vince Linise’s site", "site de Vince Linise")}
               </a>
-              , which this one is built on. Press one to copy it.
+              {t(", which this one is built on. Press one to copy it.", ", sur lequel celui-ci est construit. Appuie sur une couleur pour la copier.")}
             </>
           }
         >
-          <Swatches title="By day" colours={light} />
-          <Swatches title="By night" colours={dark} />
+          <Swatches title={t("By day", "Le jour")} colours={light} />
+          <Swatches title={t("By night", "La nuit")} colours={dark} />
         </Section>
 
-        <Section title="Fonts" text="Two, and the second one only for stickers and my name.">
+        <Section title={t("Fonts", "Polices")} text={t("Two, and the second one only for stickers and my name.", "Deux, et la deuxième seulement pour les autocollants et mon nom.")}>
           <div className="flex flex-col gap-10">
             <Font
               name="IBM Plex Sans"
@@ -267,22 +284,27 @@ export function Brand() {
                 </>
               }
             >
-              does everything else. It has macrons for te reo Māori and accents for French. Big titles are in light,
-              smaller ones in semibold.
+              {t(
+                "does everything else. It has macrons for te reo Māori and accents for French. Big titles are in light, smaller ones in semibold.",
+                "fait tout le reste. Elle a les macrons du te reo Māori et les accents du français. Les grands titres sont en light, les plus petits en semibold.",
+              )}
             </Font>
             <Font
               name="Sentient"
               href="https://www.fontshare.com/fonts/sentient"
               sample={<span className="[font-family:VL-Sentient] italic font-medium">Flat white</span>}
             >
-              is the loud one, always in medium italic. It’s free on Fontshare.
+              {t("is the loud one, always in medium italic. It’s free on Fontshare.", "est celle qui crie, toujours en medium italique. Elle est gratuite sur Fontshare.")}
             </Font>
           </div>
         </Section>
 
         <Section
-          title="Stickers"
-          text="The word that matters in a title gets a sticker. One loud one, and at most one quiet one with it. They lean one degree to the left, and never go on normal text."
+          title={t("Stickers", "Autocollants")}
+          text={t(
+            "The word that matters in a title gets a sticker. One loud one, and at most one quiet one with it. They lean one degree to the left, and never go on normal text.",
+            "Le mot qui compte dans un titre a droit à un autocollant. Un qui crie, et au plus un tout calme avec. Ils penchent d’un degré vers la gauche, et ne vont jamais sur du texte normal.",
+          )}
         >
           <Stickers />
         </Section>

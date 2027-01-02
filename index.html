@@ -23,6 +23,20 @@
         system.addEventListener("change", set);
       })();
     </script>
+    <script>
+      // A browser that's in French gets the French page, until somebody picks a language in the footer.
+      (() => {
+        const french = document.querySelector('link[hreflang="fr"]');
+        let own;
+        try {
+          own = localStorage.getItem("language");
+        } catch {}
+        if (own || !french || document.documentElement.lang === "fr" || !/^fr\b/i.test(navigator.language)) return;
+        // Somebody who came from the French page wanted this one.
+        if (document.referrer.startsWith(`${location.origin}/fr`)) return;
+        location.replace(new URL(french.href).pathname + location.search + location.hash);
+      })();
+    </script>
     <link rel="preload" href="./assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/sentient-medium-italic.woff2" as="font" type="font/woff2" crossorigin />
     <noscript>

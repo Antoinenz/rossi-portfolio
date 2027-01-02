@@ -5,6 +5,7 @@ import lightroom from "../../../assets/skills/lightroomclassic.svg";
 import rust from "../../../assets/skills/rust.svg";
 import swift from "../../../assets/skills/swift.svg";
 import typescript from "../../../assets/skills/typescript.svg";
+import { useLanguage } from "../../router";
 import Proxmox from "./Proxmox";
 import {
   SkillsDetailLightroom,
@@ -21,46 +22,47 @@ const skills = [
     slug: "rust",
     icon: logo(rust, "dark:invert"),
     title: "Rust",
-    type: "Desktop apps and servers",
+    type: { en: "Desktop apps and servers", fr: "Applis de bureau et serveurs" },
     component: SkillsDetailRust,
   },
   {
     slug: "typescript",
     icon: logo(typescript),
     title: "TypeScript",
-    type: "Websites and phone apps",
+    type: { en: "Websites and phone apps", fr: "Sites web et applis mobiles" },
     component: SkillsDetailTypeScript,
   },
   {
     slug: "swift",
     icon: logo(swift),
     title: "Swift",
-    type: "Mac and iPhone apps",
+    type: { en: "Mac and iPhone apps", fr: "Applis Mac et iPhone" },
     component: SkillsDetailSwift,
   },
   {
     slug: "proxmox",
     icon: <Proxmox />,
     title: "Proxmox",
-    type: "My own servers at home",
+    type: { en: "My own servers at home", fr: "Mes serveurs à la maison" },
     component: SkillsDetailProxmox,
   },
   {
     slug: "lightroom",
     icon: logo(lightroom),
     title: "Lightroom",
-    type: "Sorting and editing photos",
+    type: { en: "Sorting and editing photos", fr: "Trier et retoucher mes photos" },
     component: SkillsDetailLightroom,
   },
 ];
 
 const Skills = () => {
+  const { language, t } = useLanguage();
   const [selectedSkill, setSelectedSkill] = useState<string | null>("rust");
   const selected = skills.find((skill) => skill.slug === selectedSkill);
 
   return (
     <div className="w-full mt-2 mb-12 flex-col flex gap-4 px-4 lg:px-0">
-      <h2 className="text-4xl lg:text-5xl font-light tracking-tight">Technical skills</h2>
+      <h2 className="text-4xl lg:text-5xl font-light tracking-tight">{t("Technical skills", "Compétences techniques")}</h2>
 
       <div className="w-full flex gap-2 flex-col lg:flex-row mt-4">
         {skills.map((skill, index) => (
@@ -82,7 +84,7 @@ const Skills = () => {
               {skill.icon}
               <div className="lg:mt-3 lg:gap-1 flex flex-col items-start lg:items-center">
                 <p className="lg:text-center text-lg font-semibold leading-6 tracking-tight">{skill.title}</p>
-                <p className="font-sm lg:text-center opacity-65">{skill.type}</p>
+                <p className="font-sm lg:text-center opacity-65">{skill.type[language]}</p>
               </div>
               {/* The details only fit next to each other, so on a phone there's nothing to open. */}
               <button

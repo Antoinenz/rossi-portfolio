@@ -1,11 +1,13 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { useLanguage } from "../../router";
 import { land } from "./land";
 
 /** From the pin in Auckland up and over to the dot in the Vendée. */
 const route = "M725.4 168 C 715 10, 290 -20, 154.5 176";
 
 const Places = () => {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "start 0.3"] });
@@ -16,7 +18,7 @@ const Places = () => {
       <svg
         viewBox="0 0 895 895"
         role="img"
-        aria-label="Map of New Zealand and France, with a line from Auckland to the Vendée coast"
+        aria-label={t("Map of New Zealand and France, with a line from Auckland to the Vendée coast", "Carte de la Nouvelle-Zélande et de la France, avec une ligne d’Auckland à la côte vendéenne")}
         className="w-full h-full absolute"
         style={{ overflow: "visible" }}
       >
@@ -107,7 +109,7 @@ const Places = () => {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.6, type: "spring" }}
         >
-          I lived here 🎒
+          {t("I lived here 🎒", "J’habitais ici 🎒")}
         </motion.p>
 
         <motion.p
@@ -116,7 +118,7 @@ const Places = () => {
           whileInView={{ opacity: 0.65, x: 0 }}
           transition={{ duration: 0.7, delay: 0.7, type: "spring" }}
         >
-          (2023 to 2025)
+          {t("(2023 to 2025)", "(2023 à 2025)")}
         </motion.p>
       </div>
 
@@ -192,7 +194,7 @@ const Places = () => {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 1.6, type: "spring" }}
         >
-          I live here 🏠
+          {t("I live here 🏠", "J’habite ici 🏠")}
         </motion.p>
 
         <motion.p

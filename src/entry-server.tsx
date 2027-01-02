@@ -6,6 +6,7 @@ import type { Project } from "./projects";
 import { match } from "./routes";
 import { facts, shareOf } from "./search";
 
+export { split } from "./language";
 export { paths } from "./routes";
 
 /** The sites under /archive/, for the links that get shared to them. */

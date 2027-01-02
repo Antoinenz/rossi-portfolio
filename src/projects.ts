@@ -1,4 +1,6 @@
 import { createContext, use } from "react";
+import { type Language, pick } from "./language.ts";
+import { usual } from "./usual.ts";
 
 /** One picture of a project. Files are projects/media/<slug>/<file>-<width>.webp, one for each width in `widths`. */
 export type Picture = {
@@ -39,7 +41,12 @@ export type Project = {
   story: Block[];
   /** Its own colour, for its page's background, links and buttons. White text has to be readable on it. */
   accent?: string;
+  /** French for its words: the English on the left, as it is above. What's missing is shown in English. */
+  fr?: Record<string, string>;
 };
+
+/** The project's own words in a language. */
+export const inWords = (project: Project, language: Language) => (text: string) => pick(language, text, project.fr?.[text] ?? usual(text) ?? text);
 
 const Projects = createContext<Project[]>([]);
 
@@ -57,13 +64,15 @@ export function isGrey(accent: string) {
   return Math.max(...parts) - Math.min(...parts) < 24;
 }
 
-const months = new Intl.DateTimeFormat("en-NZ", { month: "long", year: "numeric", timeZone: "UTC" });
-export const when = (date: string) => (date.length > 4 ? months.format(new Date(`${date}-01T00:00:00Z`)) : date);
+const inMonths = (locale: string) => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+const months = { en: inMonths("en-NZ"), fr: inMonths("fr-FR") };
+export const when = (date: string, language: Language = "en") =>
+  date.length > 4 ? months[language].format(new Date(`${date}-01T00:00:00Z`)) : date;
 
 /** Projects from the same month stay in the order of the file, and ones without a month come last in their year. */
 export const newestFirst = (projects: Project[]) =>
   [...projects].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? 1 : -1));
 
 /** "Rust, Swift and WebKit" */
-export const listed = (words: string[]) =>
-  words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+export const listed = (words: string[], language: Language = "en") =>
+  words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} ${pick(language, "and", "et")} ${words.at(-1)}`;

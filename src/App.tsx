@@ -8,12 +8,12 @@ export function App({ path, projects }: { path: string; projects: Project[] }) {
   return (
     <MotionConfig reducedMotion="user">
       <Router path={path} projects={projects}>
-        {({ Page, slug }, here) => (
+        {({ page, route: { Page, slug } }) => (
           <>
             <div className="gradient-bg"></div>
             <Navigation />
             <SmoothScroll />
-            <Page key={here} slug={slug} />
+            <Page key={page} slug={slug} />
           </>
         )}
       </Router>

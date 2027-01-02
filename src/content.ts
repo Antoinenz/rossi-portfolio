@@ -17,6 +17,7 @@ import noirmoutier4 from "../assets/pictures/noirmoutier-4-1400.webp";
 import noirmoutier4Small from "../assets/pictures/noirmoutier-4-700.webp";
 import skyTower from "../assets/pictures/sky-tower-1-900.webp";
 import vitrinePicture from "../assets/pictures/vitrine.webp";
+import type { Language } from "./language";
 
 export const address = "hello@rossi.nz";
 
@@ -39,63 +40,81 @@ export const runs = [
   { name: "Autotype", logo: autotypeLogo, href: links.autotype },
 ];
 
+type Words = Record<Language, string>;
+type Card = { slug: string; name: string; type: Words; title: Words; info: Words; icon: string; banner: string };
+
 /** The three on the home page. */
-export const cards = [
+export const cards: Card[] = [
   {
-    href: "/projects/kestrel",
+    slug: "kestrel",
     name: "Kestrel",
-    type: "Mac app",
-    title: "A light, compact web browser for the Mac",
-    info: "Rust, Swift and WebKit",
+    type: { en: "Mac app", fr: "App Mac" },
+    title: { en: "A light, compact web browser for the Mac", fr: "Un navigateur léger et compact pour Mac" },
+    info: { en: "Rust, Swift and WebKit", fr: "Rust, Swift et WebKit" },
     icon: kestrelIcon,
     banner: kestrelPicture,
   },
   {
-    href: "/projects/catalogr",
+    slug: "catalogr",
     name: "Catalogr",
-    type: "Desktop",
-    title: "A library of all your drives and SD cards",
-    info: "Rust and GPUI",
+    type: { en: "Desktop", fr: "Bureau" },
+    title: { en: "A library of all your drives and SD cards", fr: "L’inventaire de tes disques et cartes SD" },
+    info: { en: "Rust and GPUI", fr: "Rust et GPUI" },
     icon: catalogrIcon,
     banner: catalogrPicture,
   },
   {
-    href: "/projects/vitrine",
+    slug: "vitrine",
     name: "Vitrine",
-    type: "Self-hosted",
-    title: "A photo gallery you run yourself, like I do",
-    info: "SvelteKit",
+    type: { en: "Self-hosted", fr: "Chez soi" },
+    title: { en: "A photo gallery you run yourself, like I do", fr: "Une galerie photo à héberger soi-même" },
+    info: { en: "SvelteKit", fr: "SvelteKit" },
     icon: vitrineIcon,
     banner: vitrinePicture,
   },
 ];
 
-export type Photo = { large: string; small: string; alt: string };
+export type Photo = { large: string; small: string; alt: Words };
 
 export const photos: [tall: Photo, moon: Photo, pier: Photo, dinghies: Photo, boats: Photo] = [
   {
     large: skyTower,
     small: skyTower,
-    alt: "The Sky Tower’s observation decks seen close up from below, against a blue sky",
+    alt: {
+      en: "The Sky Tower’s observation decks seen close up from below, against a blue sky",
+      fr: "Les étages panoramiques de la Sky Tower vus de près, d’en bas, sur un ciel bleu",
+    },
   },
   {
     large: moon,
     small: moon700,
-    alt: "A huge orange moon behind Auckland’s Sky Tower at night",
+    alt: {
+      en: "A huge orange moon behind Auckland’s Sky Tower at night",
+      fr: "Une énorme lune orange derrière la Sky Tower d’Auckland, la nuit",
+    },
   },
   {
     large: noirmoutier2,
     small: noirmoutier2Small,
-    alt: "A long wooden pier on Noirmoutier under a pink evening sky, with small boats moored beside it",
+    alt: {
+      en: "A long wooden pier on Noirmoutier under a pink evening sky, with small boats moored beside it",
+      fr: "Une longue estacade en bois à Noirmoutier sous un ciel rose, le soir, avec de petits bateaux amarrés à côté",
+    },
   },
   {
     large: noirmoutier4,
     small: noirmoutier4Small,
-    alt: "Three red dinghies floating on grey-green water in Noirmoutier",
+    alt: {
+      en: "Three red dinghies floating on grey-green water in Noirmoutier",
+      fr: "Trois annexes rouges sur une eau gris-vert à Noirmoutier",
+    },
   },
   {
     large: boats,
     small: boats700,
-    alt: "Small wooden sailing boats moored on blue water at dusk in Noirmoutier",
+    alt: {
+      en: "Small wooden sailing boats moored on blue water at dusk in Noirmoutier",
+      fr: "De petits voiliers en bois au mouillage sur une eau bleue, à la tombée du jour à Noirmoutier",
+    },
   },
 ];

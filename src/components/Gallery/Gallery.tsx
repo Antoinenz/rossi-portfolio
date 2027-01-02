@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { type Photo, photos } from "../../content";
+import { useLanguage } from "../../router";
 import Image from "../Image";
 import LightGalleryWrapper from "./LightGalleryWrapper";
 
@@ -21,6 +22,7 @@ const Gallery = () => {
 };
 
 const GalleryImage = ({ photo, className, index }: { photo: Photo; className?: string; index: number }) => {
+  const { language } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 30, scale: 0.95 }}
@@ -33,7 +35,7 @@ const GalleryImage = ({ photo, className, index }: { photo: Photo; className?: s
         data-lg-item
         className={`block w-full rounded-2xl relative border border-line shadow-lg overflow-hidden ${className || ""} hover:shadow-xl hover:-translate-y-1 hover:border-line-strong transition-all duration-130`}
       >
-        <Image className="object-cover hover:scale-102 transition-all duration-130" fill src={photo.small} alt={photo.alt} />
+        <Image className="object-cover hover:scale-102 transition-all duration-130" fill src={photo.small} alt={photo.alt[language]} />
       </a>
     </motion.div>
   );

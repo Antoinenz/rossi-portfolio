@@ -4,11 +4,12 @@ import type { Project } from "./projects";
 import { paths } from "./routes";
 import { facts } from "./search";
 
-const list = projects as Project[];
+const list = projects as unknown as Project[];
 
 test("the home page, the list and every project have facts for search engines", () => {
   const told = paths(list).filter((path) => facts(path, list));
-  expect(told).toEqual(["/", "/projects", ...list.map(({ slug }) => `/projects/${slug}`)]);
+  const english = ["/projects", ...list.map(({ slug }) => `/projects/${slug}`)];
+  expect(told).toEqual(["/", ...english, "/fr", ...english.map((path) => `/fr${path}`)]);
 });
 
 test("the facts leave out what the pages leave out", () => {
