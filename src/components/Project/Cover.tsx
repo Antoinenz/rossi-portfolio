@@ -8,11 +8,10 @@ type Props = {
   sizes: string;
   priority?: boolean;
   className?: string;
-  onReady?: () => void;
 };
 
 /** A project's banner, filling the box it's in. Phones get the one that was drawn for them, if there is one. */
-export default function Cover({ project, sizes, priority, className = "", onReady }: Props) {
+export default function Cover({ project, sizes, priority, className = "" }: Props) {
   const { banner, phone } = project;
   if (!banner) return null;
   return (
@@ -25,7 +24,6 @@ export default function Cover({ project, sizes, priority, className = "", onRead
         alt=""
         fill
         priority={priority}
-        onReady={onReady}
         className={`[object-position:var(--wide)] max-[520px]:[object-position:var(--small)] ${className}`}
       />
     </picture>

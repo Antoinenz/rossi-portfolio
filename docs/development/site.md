@@ -139,7 +139,7 @@ On a touch screen the polaroids don't follow the scroll. They slide in once, as 
 
 The lines in the lists of projects and old sites come up when you scroll down to them, in `src/appear.ts`. Each one waits up to half a second for its picture, and a picture that takes longer fades in after it. The ones on the first screen are just there.
 
-A project's cover grows from the list into its page, and shrinks back when you go back. `src/grow.ts` lays copies over the page for that: of the old page, which fades, of the cover, whose size and corners change together, and of the icon, which springs up a moment later. The real ones wait out of sight until the copies have landed on them. A view transition can't do it, because that stretches a picture of the cover, corners included. It only happens when the cover is on the screen, and with reduced motion the page just changes.
+A project's page is just there when you open it. Its cover and icon used to grow out of the list, and Antoine didn't like it.
 
 The portrait comes in with plain CSS keyframes. It was animated from a script before, and a phone once left it at half its size.
 

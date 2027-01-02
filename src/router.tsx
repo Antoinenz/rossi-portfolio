@@ -1,6 +1,5 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { glideToTop, jump } from "./components/SmoothScroll";
-import { grow } from "./grow";
 import { addressIn, type Language, pick, split } from "./language";
 import { isPage, match, type Route } from "./routes";
 import { type Project, ProjectsProvider } from "./projects";
@@ -47,8 +46,6 @@ const heights = {
     }
   },
 };
-/** The project a page is about, if it is. */
-const projectOf = (path: string) => split(path).page.match(/^\/projects\/(.+)$/)?.[1];
 const thisEntry = (): string => history.state?.entry ?? location.href;
 
 let loading: Promise<Project[]> | undefined;
@@ -98,12 +95,9 @@ export function Router({
       if (!list.length && split(to).page.startsWith("/projects")) list = await load();
       // Somebody clicked something else in the meantime.
       if (mine !== turn) return;
-      const was = latest.current.path;
       arrive?.();
       countVisit(to, "");
-      const into = projectOf(to);
-      const from = projectOf(was);
-      grow(into && from ? undefined : (into ?? from), () => setSpot({ path: to, projects: list, scroll }));
+      setSpot({ path: to, projects: list, scroll });
     };
 
     const click = (event: MouseEvent) => {

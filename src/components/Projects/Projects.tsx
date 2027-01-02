@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { cards } from "../../content";
-import { growing } from "../../grow";
 import { useLanguage } from "../../router";
 import ProjectCard from "./ProjectCard";
 
@@ -15,14 +14,13 @@ const Projects = () => {
       {cards.map(({ slug, type, title, info, ...card }, index) => (
         <motion.div
           key={slug}
-          initial={growing ? false : initialAnimation}
+          initial={initialAnimation}
           animate={finalAnimation}
           transition={{ ...transition, delay: 0.4 + index * 0.05 }}
           className="w-full"
         >
           <ProjectCard
             {...card}
-            slug={slug}
             href={to(`/projects/${slug}`)}
             type={type[language]}
             title={title[language]}

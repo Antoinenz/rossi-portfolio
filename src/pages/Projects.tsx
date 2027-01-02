@@ -89,7 +89,6 @@ export function Projects() {
             <Row
               key={project.slug}
               href={to(`/projects/${project.slug}`)}
-              cover={project.slug}
               style={{ "--accent": project.accent } as CSSProperties}
               picture={<Banner project={project} early={index < 3} />}
               icon={<Icon project={project} />}
