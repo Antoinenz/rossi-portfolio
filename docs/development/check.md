@@ -90,6 +90,23 @@ On 2 January 2027, for the French pages, the filters, what's new, the counting o
 - Visits: three pages by one visitor were counted as one visitor and three pages, with the site they came from. A browser that asks not to be tracked wasn't counted
 - Sizes, tap areas and overflow of the English and French pages from 320 to 2560 wide, in light and dark: the "All" filter was 2 pixels too narrow to tap, which is fixed. The captions of the tilted polaroids hang out a little at 320 and 360, as before
 
+On 3 January 2027, for the growing covers, the filter buttons, Stems and the admin page:
+
+- Covers: the corners and the icon looked at frame by frame in Chromium and WebKit, opening a project and going back. The cover keeps round corners all the way, and the icon springs up instead of being there at once
+- Filters: three buttons, centred on a phone. Each one fills when it's picked, and a second click shows everything again. By mouse, by touch and by keyboard
+- Stems: the grey button says "Not available yet", isn't a link, and can't be reached with a click or the keyboard
+- Admin page, with a made-up passkey in Chromium: a wrong code, the setup code, a password, adding a passkey, adding it again, signing in with it, changing the password, removing the passkey, and signing in with the new password. No overflow at 320 and 375, in light and dark
+- A script on another page of the same address couldn't fetch the admin page, frame it or hold on to its window
+
+## Security of the admin page
+
+Another agent tried to break in on a copy, with and without https, before it went public. It found no way in without the password or a passkey, and no way to read the visits from another page. What it did find is fixed, except for the first:
+
+- A script in the archive can sign the owner out. It can't do more than that
+- Removing a passkey took only a session. It takes the password now
+- Tries while the server was too busy to check them were counted, which could lock the owner out for 15 minutes. They aren't counted now, and a setup code isn't used up by them
+- `>` and `'` are escaped too, which nothing needed yet
+
 ## On the server
 
 Both servers give the same pages. With the program on the first one stopped, the second answered within 0.2 seconds. With neither, a copy of the proxy sent the page that says so, with a 503, and left the other sites alone.
@@ -98,6 +115,6 @@ A whole site was put up, asked for, taken off and brought back, on both servers.
 
 ## Not tested
 
-- A real iPhone, iPad or Mac, and swiping through photos. How smoothly the polaroids slide can only be judged on a real phone
+- A real iPhone, iPad or Mac, a real passkey, and swiping through photos. How smoothly the polaroids slide and the covers grow can only be judged on a real phone
 - The French by somebody other than Antoine
 - A screen reader
