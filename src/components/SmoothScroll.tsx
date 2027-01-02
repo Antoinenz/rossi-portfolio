@@ -3,16 +3,25 @@ import { useEffect } from "react";
 
 let lenis: Lenis | null = null;
 
+/** Ends a glide. Scrolling to where it already thinks it is doesn't: then it goes on, all the way down the next page. */
+const halt = () => {
+  lenis?.stop();
+  lenis?.start();
+};
+
 /** Jumps there at once, also when a wheel scroll is still gliding. */
 export const jump = (to: number | HTMLElement) => {
+  halt();
   if (typeof to === "number") scrollTo({ top: to, behavior: "instant" });
   else to.scrollIntoView({ behavior: "instant" });
   // It still has the height of the page before, and would stop there.
   lenis?.resize();
-  lenis?.scrollTo(scrollY, { immediate: true, force: true });
 };
 
-export const glideToTop = () => scrollTo({ top: 0, behavior: lenis ? "smooth" : "instant" });
+export const glideToTop = () => {
+  halt();
+  scrollTo({ top: 0, behavior: lenis ? "smooth" : "instant" });
+};
 
 export default function SmoothScroll() {
   useEffect(() => {
