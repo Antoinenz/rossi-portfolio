@@ -98,11 +98,18 @@ On 3 January 2027, for the growing covers, the filter buttons, Stems and the adm
 - Admin page, with a made-up passkey in Chromium: a wrong code, the setup code, a password, adding a passkey, adding it again, signing in with it, changing the password, removing the passkey, and signing in with the new password. No overflow at 320 and 375, in light and dark
 - A script on another page of the same address couldn't fetch the admin page, frame it or hold on to its window
 
+Later on 3 January 2027, for more admin pages and the end of the growing covers:
+
+- Opening a project and going back: the cover and the icon don't move any more, because Antoine didn't like it. What's said above about growing covers was true until then
+- Every admin page with 80 days of made-up visits, at 1100, 375 and 320, in light and dark: no overflow, no errors in the console, and every link on them answers
+- Settings: the windows for a passkey, the password and removing a passkey close with Escape and Cancel, and say what's wrong inside them. Signing out one other device, and the switch that leaves a browser out: a visit after it wasn't counted
+- The chart has one colour, a tip on each day, and a table with the same numbers under it. The sums, the chart and the table come from the same totals
+
 ## Security of the admin page
 
 Another agent tried to break in on a copy, with and without https, before it went public. It found no way in without the password or a passkey, and no way to read the visits from another page. What it did find is fixed, except for the first:
 
-- A script in the archive can sign the owner out. It can't do more than that
+- A script in the archive can sign the owner out, sign out their other devices, and switch the counting of that browser. It can't read a page, or change the password or the passkeys
 - Removing a passkey took only a session. It takes the password now
 - Tries while the server was too busy to check them were counted, which could lock the owner out for 15 minutes. They aren't counted now, and a setup code isn't used up by them
 - `>` and `'` are escaped too, which nothing needed yet
@@ -115,6 +122,6 @@ A whole site was put up, asked for, taken off and brought back, on both servers.
 
 ## Not tested
 
-- A real iPhone, iPad or Mac, a real passkey, and swiping through photos. How smoothly the polaroids slide and the covers grow can only be judged on a real phone
+- A real iPhone, iPad or Mac, a real passkey, and swiping through photos. How smoothly the polaroids slide can only be judged on a real phone
 - The French by somebody other than Antoine
 - A screen reader

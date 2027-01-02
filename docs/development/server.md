@@ -55,21 +55,32 @@ The `.json` also has what's new in that release, for the project's page.
 Each page tells the server that it was opened (`src/visits.ts` sends its address and the one before it to `/visit`). `server/visits.ts` adds that to the totals of the day and forgets the rest. What is kept is in [the privacy notes](../legal/privacy.md).
 
 - To look at them: [`/admin`](#the-admin-page) on the site, `<admin>/visits`, or the `visits` tool over MCP.
-- Robots aren't counted, and neither is the mock-up.
+- Robots aren't counted, and neither is the mock-up. A browser can be left out under Settings on the admin page: it gets the cookie `uncounted`.
+- An address that doesn't exist is counted as that, and not as a page. At most 20 different ones from one address a day, so a scanner can't fill the file.
 - The second server counts its own, so what it saw while the first was down isn't in there.
 
 ## The admin page
 
-`rossi.nz/admin` shows the visits to one person, who signs in with a password or a passkey. Changing projects isn't possible there.
+`rossi.nz/admin` is for one person, who signs in with a password or a passkey. Changing projects isn't possible there, that goes over MCP.
+
+| Page | What's on it |
+|---|---|
+| `/admin` | Today, the last week, and what's worth a look: errors, a full disk, projects with something missing |
+| `/admin/visits` | 7 days to a year, next to the time before. Pages, countries, devices, browsers, hours, and addresses that don't exist. `?page=` shows one page by itself |
+| `/admin/projects` | Views, downloads and the newest release of each project, with a page for each one, and the whole sites |
+| `/admin/changes` | Everything that changed in the projects, with its number |
+| `/admin/server` | Memory, disk, when the site was built, and the last 20 errors since the start |
+| `/admin/settings` | Passkeys, the password, signed-in devices, leaving a browser out of the visits, and what happened with the sign-in |
 
 - **A setup code** lets you choose the password. It works once, within a week. Using one signs out every device and removes the passkeys, so it's also the way back in after losing the password. On the server, in the folder of the program and as its user: `DATA_DIR=data node scripts/setup-code.ts`
-- **Passkeys** are added under Security, which asks for the password again. They belong to the host in `SITE_URL`.
+- **Passkeys** are added under Settings, which asks for the password again. They belong to the host in `SITE_URL`.
 - The password (only a scrypt hash), passkeys and sessions are in `data/owner.json`. It isn't backed up and doesn't go to the second server, so there's no signing in while the first one is down.
 - It only exists for requests that come from `PROXY_ADDRESSES`, for the site's own host. Nobody on the LAN can make up where they come from.
 - The old sites in the archive and the sites of other projects are on the same address, so their scripts don't get to read it. The page is only given to a browser that opens it as a page (`Sec-Fetch-Dest`), not to a script, a frame or a window that a script holds on to.
+  Their scripts can still send the requests that don't need the password: sign the owner out, sign out the other devices, and leave the browser out of the counting.
 - Limits for each IP address (a /64 for IPv6): 8 wrong tries in 15 minutes.
 
-`server/auth.ts` has the rules, `server/owner.ts` the pages, and `server/owner-page.js` is what runs in the browser.
+`server/auth.ts` has the rules, `server/owner.ts` says who gets what, `server/admin-pages.ts` and `server/visits-page.ts` are the pages, and `server/owner-page.js` is what runs in the browser.
 
 ## When something goes wrong
 
@@ -148,7 +159,9 @@ data/
 | `hosted.ts` | Whole sites |
 | `downloads.ts` | The right file from a project's newest release, and what's new in it |
 | `visits.ts`, `visits-page.ts` | Counting, and the page with the totals |
-| `auth.ts`, `owner.ts`, `owner-page.js` | The admin page: who gets in, its pages, and its script |
+| `auth.ts`, `owner.ts`, `owner-page.js` | The admin page: who gets in, what they get, and its script |
+| `admin-pages.ts`, `page-parts.ts` | The other admin pages, and the chart, tables and styles they share |
+| `device.ts` | The kind of device and browser, from the browser's name |
 | `check.ts` | The rules for a project |
 | `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
