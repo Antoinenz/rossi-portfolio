@@ -1,0 +1,13 @@
+/* The closest free font to PolySans, for when that one is missing. */
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url(host-grotesk-400.woff2) format('woff2');
+  font-weight: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url(host-grotesk-700.woff2) format('woff2');
+  font-weight: bold;
+  font-display: swap;
+}

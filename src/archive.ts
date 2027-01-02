@@ -66,7 +66,7 @@ export const small: Old[] = [
   {
     path: "/archive/mind-reader/",
     name: "Mind Reader",
-    text: "Type a number and it tells you which number you’re thinking of. It’s never been wrong.",
+    text: "A Windows app that tells you which number you’re thinking of. It’s never been wrong.",
     picture: mindReader,
     date: "May 2025",
   },

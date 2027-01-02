@@ -116,7 +116,7 @@ export async function writePages({ build, data, to }) {
     join(to, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.join("")}</urlset>\n`,
   );
-  await writeFile(join(to, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+  await writeFile(join(to, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /download/\n\nSitemap: ${site}/sitemap.xml\n`);
 
   await cp(join(data, "projects.json"), join(to, "projects.json"));
   await cp(join(data, "media"), join(to, "media"), { recursive: true });
@@ -138,7 +138,7 @@ export async function writePages({ build, data, to }) {
     // Only in the copy that's served. The old pages themselves stay as they are.
     const page = join(to, path, "index.html");
     const tags = embed({ title, description: text, url: path, share, shareAlt: `A screenshot of ${title}` }).join("\n");
-    await writeFile(page, (await readFile(page, "utf8")).replace(/<\/title>/i, (end) => `${end}\n${tags}`));
+    await writeFile(page, (await readFile(page, "utf8")).replace(/<\/title>/i, (end) => `${end}\n${tags}\n<script src="/archive/back.js" defer></script>`));
   }
   shared = pictures;
   return written;

@@ -12,3 +12,5 @@ notes/
 CLAUDE.md
 AGENTS.md
 .cursor/
+# Fonts that may be used but not handed out, see archive/README.md
+/archive/lib/fonts/private/

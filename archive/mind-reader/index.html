@@ -21,7 +21,7 @@
             font-size: 2em;
             margin-bottom: 20px;
         }
-        button {
+        .button {
             padding: 10px 20px;
             font-size: 1em;
             cursor: pointer;
@@ -29,54 +29,10 @@
             border-radius: 5px;
             background-color: #007BFF;
             color: white;
+            text-decoration: none;
         }
-        button:hover {
+        .button:hover {
             background-color: #0056b3;
-        }
-        /* The program itself was a small window. */
-        dialog {
-            width: 300px;
-            padding: 0;
-            border: 1px solid #888;
-            background-color: #f0f0f0;
-            color: #000;
-            font-size: 0.9em;
-            text-align: center;
-        }
-        dialog header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-left: 10px;
-            background-color: #fff;
-        }
-        dialog header button {
-            padding: 14px 18px;
-            border-radius: 0;
-            background: none;
-            color: #000;
-        }
-        dialog header button:hover {
-            background-color: #e81123;
-            color: #fff;
-        }
-        [hidden] {
-            display: none !important;
-        }
-        dialog form, dialog output {
-            display: block;
-            padding: 16px;
-        }
-        dialog input {
-            display: block;
-            margin: 10px auto;
-            padding: 4px;
-            font-size: 16px;
-        }
-        dialog progress {
-            display: block;
-            width: 100%;
-            margin-top: 20px;
         }
         .reveiw {
             margin: 0;
@@ -91,7 +47,7 @@
 </head>
 <body>
     <h1>top-of-the-line open source mind reading software for pc</h1>
-    <button id="runButton">run mindreader.exe</button>
+    <a class="button" href="https://github.com/Antoinenz/mindreader/releases/download/v1.0.0/mindreader.exe">download mindreader.exe</a>
     <p>read some of our reviews of our product that is trustded by many people:</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; width: min(550px, 100%); margin-top: 20px;">
         <div class="reveiw">i love this app so much - bob the builder</div>
@@ -103,67 +59,7 @@
         <div class="reveiw">highly recommend this to all my friends! - the real slim shady</div>
     </div>
     <p>still not convencied?</p>
-    <button id="downloadButtonDemo">view source code github repo</button>
-    <dialog id="app" aria-labelledby="appTitle">
-        <header>
-            <span id="appTitle">Mind Reader</span>
-            <button type="button" id="closeButton" aria-label="Close">X</button>
-        </header>
-        <form id="form">
-            <label for="number">Please enter a number</label>
-            <input id="number" type="number" step="1" required>
-            <button>Read Mind</button>
-        </form>
-        <output id="result" hidden></output>
-    </dialog>
-    <script>
-        // What mindreader.exe did, from its run.py
-        const app = document.getElementById('app');
-        const form = document.getElementById('form');
-        const number = document.getElementById('number');
-        const result = document.getElementById('result');
-        const title = document.getElementById('appTitle');
-        const messages = ["Reading your mind...", "Analyzing thoughts...", "Calculating brainwaves...", "Almost there..."];
-        let timer;
-
-        document.getElementById('runButton').addEventListener('click', function() {
-            title.textContent = 'Mind Reader';
-            form.hidden = false;
-            result.hidden = true;
-            form.reset();
-            app.showModal();
-            number.focus();
-        });
-        document.getElementById('closeButton').addEventListener('click', function() {
-            app.close();
-        });
-        app.addEventListener('close', function() {
-            clearInterval(timer);
-        });
-        form.addEventListener('submit', function(event) {
-            event.preventDefault();
-            const guess = parseInt(number.value);
-            title.textContent = 'Reading Mind';
-            form.hidden = true;
-            result.hidden = false;
-            result.innerHTML = '<span></span><progress></progress>';
-            let step = 0;
-            result.firstChild.textContent = messages[0];
-            timer = setInterval(function() {
-                step++;
-                if (step < messages.length) {
-                    result.firstChild.textContent = messages[step];
-                    return;
-                }
-                clearInterval(timer);
-                title.textContent = 'Your Number';
-                result.textContent = 'You are thinkig of the number ' + guess;
-            }, 1500);
-        });
-        document.getElementById('downloadButtonDemo').addEventListener('click', function() {
-            window.location.href = 'https://github.com/Antoinenz/mindreader';
-        });
-    </script>
+    <a class="button" href="https://github.com/Antoinenz/mindreader">view source code github repo</a>
     <a class="rossi-back" href="/archive">Back to the archive</a>
 </body>
 </html>

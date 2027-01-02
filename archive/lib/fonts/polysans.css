@@ -1,0 +1,14 @@
+/* The fonts themselves aren't in the repo: PolySans is free for personal use, but not to hand out. Without them,
+   and for the signs the trial version doesn't have, it's Host Grotesk. */
+@font-face {
+  font-family: 'PolySans';
+  src: url(private/polysans-neutral.woff2) format('woff2');
+  font-weight: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PolySans';
+  src: url(private/polysans-bulky.woff2) format('woff2');
+  font-weight: bold;
+  font-display: swap;
+}
