@@ -41,6 +41,8 @@ This build has a button for leaving notes on anything on the page (`src/mockup`)
 | `/projects/<slug>` | One project | `src/pages/Project.tsx` |
 | `/archive` | Old versions of the site and small old pages | `src/pages/Archive.tsx` |
 | `/brand` | Icon, name, colours and fonts, with files | `src/pages/Brand.tsx`, [the guide](../brand/README.md) |
+| `/privacy` | What is counted and kept | `src/pages/Privacy.tsx`, [the facts](../legal/privacy.md) |
+| `/fr`, `/fr/projects`… | The same pages in French | [French](#french) |
 | `/archive/<name>/` | The old sites themselves, plain files | [`archive/`](../../archive/README.md) |
 | `/<name>/` | Whole sites of other projects, not in this repo | [The server](server.md#put-up-a-whole-site) |
 | anything else | 404 | `src/pages/NotFound.tsx`, and [other errors](server.md#when-something-goes-wrong) |
@@ -57,6 +59,23 @@ On the real site an agent does it [over MCP](projects-mcp.md). In the repo:
 2. Add it to `projects/projects.json`. The fields are described in `src/projects.ts`.
 3. `npm test` checks the fields, pictures, links and colours.
 4. `npm run build:mockup`.
+
+### French
+
+Every page is also at `/fr`. A component asks `useLanguage()` for `t("English", "Français")`, and `to("/projects")` for a link that stays in the same language. What a project says is in its `fr` field in `projects.json`: the English on the left, the French on the right. Words that most projects have, like "Desktop app", are in `src/usual.ts`. Anything without French is shown in English.
+
+- It's written the way Antoine talks: tu, short sentences, `« »` for quotes. `pick` in `src/language.ts` puts in the spaces that may not break.
+- A browser that's in French gets the French page, until somebody picks a language in the footer. The script for that is in `index.html`.
+- The CV, the old sites and the notes of a release stay as they are, and the page says so.
+- Shared links have French pictures: the second half of `brand/share.html`.
+
+### Filters
+
+The list of projects has three: Desktop, Web and Phone. `src/filters.ts` decides by a project's `kind`, so there is nothing to fill in. The choice is in the address (`?show=web`), and going back finds the list as it was.
+
+### What's new
+
+A project with a link to its GitHub releases shows the version and up to five changes at the end of its page. The server takes the first sentence of each bullet in the notes of the newest release (`newsFrom` in `server/downloads.ts`), and leaves out how to install it. Without bullets there is no such part.
 
 ### Frames in frames
 
@@ -117,6 +136,10 @@ Each project page takes its colours from the project's `accent`, in both themes.
 All of it comes from the original: things spring in once when they come into view, polaroids turn a little with the scroll, the route draws itself, the top bar narrows once the page moves, and [Lenis](https://lenis.dev) smooths the scrolling.
 
 On a touch screen the polaroids don't follow the scroll. They slide in once, as a CSS transition that starts when the photo is ready to draw. Following the finger took a calculation for every frame, and that looked choppy on a phone.
+
+A project's cover grows from the list into its page, and shrinks back when you go back. That's a [view transition](https://developer.mozilla.org/docs/Web/API/View_Transition_API), in `src/grow.ts`. It only happens when the cover is on the screen, and a browser that can't do it just changes the page.
+
+The portrait comes in with plain CSS keyframes. It was animated from a script before, and a phone once left it at half its size.
 
 The icons behind the portrait and the pins on the map keep moving, as on his site. With reduced motion on they stand still, nothing slides and scrolling is the browser's own. Without JavaScript the whole page is still there.
 

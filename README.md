@@ -17,7 +17,9 @@ Live at [rossi.nz](https://rossi.nz).
 - A page for each project, with real screenshots and links to the code
 - Agents can add and change projects over MCP, and every change can be undone
 - Every older version of rossi.nz back to 2020, still working
-- Light and dark, readable without JavaScript, no trackers
+- In English and French
+- Light and dark, readable without JavaScript
+- No cookies and no trackers. It counts visits itself, [as totals only](docs/legal/privacy.md)
 
 ## Setup
 

@@ -81,6 +81,14 @@ On 2 January 2027, for the phone covers, the download button and the new lists:
 - Download: the right file for Mac, Windows and Linux, and the page with all files for a phone. "Send to your computer" gives the page's address to the share sheet, tried with a stand-in for the sheet
 - Sizes, tap areas and overflow of 9 pages from 320 to 2560 wide, 4 in light and 5 in dark: one date was cut off at 320, which is fixed
 
+On 2 January 2027, for the French pages, the filters, what's new, the counting of visits, the privacy page and the covers that grow:
+
+- Filters: each one shows its own projects and lights up, also by keyboard, after a reload, and after going back from a project (1100 pixels down before, 1100 after)
+- Language: the link in the footer opens the same page in the other language at the same place. A French browser gets the French page on its first visit, and the language somebody picked stays
+- Portrait: 216 pixels wide at the end, also when the picture comes late, with reduced motion and without JavaScript, in Chromium and WebKit
+- Visits: three pages by one visitor were counted as one visitor and three pages, with the site they came from. A browser that asks not to be tracked wasn't counted
+- Sizes, tap areas and overflow of the English and French pages from 320 to 2560 wide, in light and dark: the "All" filter was 2 pixels too narrow to tap, which is fixed. The captions of the tilted polaroids hang out a little at 320 and 360, as before
+
 ## On the server
 
 Both servers give the same pages. With the program on the first one stopped, the second answered within 0.2 seconds. With neither, a copy of the proxy sent the page that says so, with a 503, and left the other sites alone.
@@ -90,4 +98,5 @@ A whole site was put up, asked for, taken off and brought back, on both servers.
 ## Not tested
 
 - A real iPhone, iPad or Mac, and swiping through photos. How smoothly the polaroids slide can only be judged on a real phone
+- The French by somebody other than Antoine
 - A screen reader

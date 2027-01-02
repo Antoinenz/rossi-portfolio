@@ -17,13 +17,15 @@ Ask the agent in its own words: "put this on rossi.nz". The tools explain the re
 1. `list_projects` to see if it's there already, and `get_project` on one that looks like it.
 2. `add_project` with the text, links and a colour.
 3. `add_picture` for the icon, a banner, the banner for phones (place `phone`) and a screenshot or two, from a file on disk, a link or a file in a public GitHub repo.
-4. Look at the page. Every change is live as soon as the answer comes back.
+4. Send the French along in `fr`: the English text on the left, the French on the right. The answer says which ones are still missing.
+5. Look at the page. Every change is live as soon as the answer comes back.
 
 | Tool | What it does |
 |---|---|
 | `list_projects`, `get_project` | Read |
 | `add_project`, `update_project`, `remove_project` | Change the data. An update only needs the fields that change |
 | `add_picture`, `remove_picture` | Pictures. One with the same name replaces the old one |
+| `visits` | How many people came by, and [what is counted](server.md#visits) |
 | `history`, `undo` | Every change has a number, and undo puts that project back to how it was before it |
 | `list_sites`, `undo_site`, `remove_site` | [Whole sites](server.md#put-up-a-whole-site) at `rossi.nz/<name>/` |
 

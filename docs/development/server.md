@@ -5,7 +5,7 @@ One small Node program serves the finished site, lets Antoine's agents change th
 | Side | Port | Who | What |
 |---|---|---|---|
 | Public | 43130 | Visitors, through a Cloudflare tunnel | Finished files, nothing else |
-| Admin | 43131 | Agents, on the LAN and the tailnet | [MCP](projects-mcp.md) at `/mcp`, and uploads. No login |
+| Admin | 43131 | Agents, on the LAN and the tailnet | [MCP](projects-mcp.md) at `/mcp`, uploads, and the [visits](#visits). No login |
 
 **Never give port 43131 a tunnel route.** Anyone who can reach it can change the site.
 
@@ -47,6 +47,16 @@ It shares its origin with the rest of rossi.nz, so only put up your own code.
 It works for every project with a link to its GitHub releases, and follows the newest release. A phone, or a system without a file, goes to the page with all the files.
 
 The server asks GitHub at most once every 30 minutes for each project, without a login, so it stays far under the limit of 60 an hour. When GitHub doesn't answer, it uses what it knew before. `server/downloads.ts` picks the files by their names.
+
+The `.json` also has what's new in that release, for the project's page.
+
+## Visits
+
+Each page tells the server that it was opened (`src/visits.ts` sends its address and the one before it to `/visit`). `server/visits.ts` adds that to the totals of the day and forgets the rest. What is kept is in [the privacy notes](../legal/privacy.md).
+
+- To look at them: `<admin>/visits`, or the `visits` tool over MCP.
+- Robots aren't counted, and neither is the mock-up.
+- The second server counts its own, so what it saw while the first was down isn't in there.
 
 ## When something goes wrong
 
@@ -103,6 +113,7 @@ npm run site    # http://127.0.0.1:43130 and http://127.0.0.1:43131/mcp
 data/
   versions/00001/     projects.json, media/ and change.json, one folder for each change
   sites/<name>/00001/ a hosted site, one folder for each upload
+  visits/<day>.json   totals of each day
   site/               the finished pages, made again at every start
   drafts/             half-made versions, emptied at every start
 ```
@@ -111,7 +122,7 @@ data/
 - A version has the same layout as `projects`, so copying one over it brings the live projects back into the repo.
 - Pictures that didn't change are hard links to the version before, so a change takes about 100 kB. Old versions aren't cleaned up.
 - The same goes for hosted sites: the highest number is live, and an empty folder means it was taken off.
-- **Back up `data/versions` and `data/sites`.** The rest is made from them. To go back by hand, stop the program, delete the folders after the one you want, and start it.
+- **Back up `data/versions`, `data/sites` and `data/visits`.** The rest is made from them. To go back by hand, stop the program, delete the folders after the one you want, and start it.
 
 | File in `server/` | What |
 |---|---|
@@ -120,7 +131,8 @@ data/
 | `mcp.ts`, `edits.ts` | The tools, and what they do |
 | `store.ts` | Versions. A change is written out of sight and put in place at once, or not at all |
 | `hosted.ts` | Whole sites |
-| `downloads.ts` | The right file from a project's newest release |
+| `downloads.ts` | The right file from a project's newest release, and what's new in it |
+| `visits.ts`, `visits-page.ts` | Counting, and the page with the totals |
 | `check.ts` | The rules for a project |
 | `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
@@ -133,5 +145,5 @@ data/
 
 - Visitors come in through the tunnel and then Caddy, which picks the first server and falls back to the second. It also sends `www` to the bare name.
 - The second server copies the app, `data/versions` and `data/sites` every 5 minutes, and restarts when one of them changed. It makes its own pages.
-- `data/versions`, `data/sites` and `.env` are backed up every night.
+- `data/versions`, `data/sites`, `data/visits` and `.env` are backed up every night.
 - It uses about 160 MB of memory, 350 MB for a moment with a very large photo, and 600 MB is the limit.
