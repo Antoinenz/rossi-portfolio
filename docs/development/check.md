@@ -86,6 +86,7 @@ On 2 January 2027, for the French pages, the filters, what's new, the counting o
 - Filters: each one shows its own projects and lights up, also by keyboard, after a reload, and after going back from a project (1100 pixels down before, 1100 after)
 - Language: the link in the footer opens the same page in the other language at the same place. A French browser gets the French page on its first visit, and the language somebody picked stays
 - Portrait: 216 pixels wide at the end, also when the picture comes late, with reduced motion and without JavaScript, in Chromium and WebKit
+- Lists: the lines come up while scrolling in Chromium and WebKit, also with slow pictures. After going back, with reduced motion and without JavaScript everything on the screen is there at once
 - Visits: three pages by one visitor were counted as one visitor and three pages, with the site they came from. A browser that asks not to be tracked wasn't counted
 - Sizes, tap areas and overflow of the English and French pages from 320 to 2560 wide, in light and dark: the "All" filter was 2 pixels too narrow to tap, which is fixed. The captions of the tilted polaroids hang out a little at 320 and 360, as before
 

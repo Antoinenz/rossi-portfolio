@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useRef } from "react";
+import { useAppear } from "../appear";
 
 /** One line in the lists of projects and old sites. */
 export default function Row({
@@ -23,8 +24,10 @@ export default function Row({
   description: string;
   style?: CSSProperties;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useAppear(ref);
   return (
-    <div className="group relative" style={style}>
+    <div ref={ref} className="appears group relative" style={style}>
       <a href={href} className="flex flex-col md:flex-row gap-3 md:gap-6">
         <div
           data-cover={cover}

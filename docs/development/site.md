@@ -137,6 +137,8 @@ All of it comes from the original: things spring in once when they come into vie
 
 On a touch screen the polaroids don't follow the scroll. They slide in once, as a CSS transition that starts when the photo is ready to draw. Following the finger took a calculation for every frame, and that looked choppy on a phone.
 
+The lines in the lists of projects and old sites come up when you scroll down to them, in `src/appear.ts`. Each one waits up to half a second for its picture, and a picture that takes longer fades in after it. The ones on the first screen are just there.
+
 A project's cover grows from the list into its page, and shrinks back when you go back. That's a [view transition](https://developer.mozilla.org/docs/Web/API/View_Transition_API), in `src/grow.ts`. It only happens when the cover is on the screen, and a browser that can't do it just changes the page.
 
 The portrait comes in with plain CSS keyframes. It was animated from a script before, and a phone once left it at half its size.
