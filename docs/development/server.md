@@ -153,7 +153,7 @@ data/
 | `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
 
-`scripts/pages.mjs` writes the pages, here and in `npm run build:mockup`.
+`scripts/pages.mjs` writes the pages, `sitemap.xml`, `robots.txt` and `llms.txt`, here and in `npm run build:mockup`.
 
 ## The real one
 

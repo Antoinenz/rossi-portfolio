@@ -70,6 +70,31 @@ function html(shell, page, path, file, { language, page: both }) {
     .replace("<!--data-->", () => list);
 }
 
+/** What's here, as plain text for AI models. See https://llmstxt.org */
+const forModels = (home, projects, old) => `# ${home.name}
+
+> ${home.description}
+
+The home page has more about him, his photos and how to reach him. Every page is also in French, under ${site}/fr.
+
+## Pages
+
+- [Home](${site}/)
+- [Projects](${site}/projects)
+- [Old websites](${site}/archive)
+- [CV](${site}/cv.pdf)
+- [Privacy](${site}/privacy)
+
+## Projects
+
+${projects.map(({ slug, name, line, status }) => `- [${name}](${site}/projects/${slug}): ${line}${status === "live" ? "" : ` (${status})`}`).join("\n")}
+
+## Optional
+
+- [Brand](${site}/brand)
+${old.map(({ path, title, text }) => `- [${title}](${site}${path}): ${text}`).join("\n")}
+`;
+
 /** The ones of the last time, because the server writes all pages again after every change. */
 let shared = new Map();
 
@@ -125,6 +150,7 @@ export async function writePages({ build, data, to }) {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.join("")}</urlset>\n`,
   );
   await writeFile(join(to, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /download/\n\nSitemap: ${site}/sitemap.xml\n`);
+  await writeFile(join(to, "llms.txt"), forModels(render("/", projects), projects, old));
 
   await cp(join(data, "projects.json"), join(to, "projects.json"));
   await cp(join(data, "media"), join(to, "media"), { recursive: true });

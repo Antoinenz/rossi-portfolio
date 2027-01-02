@@ -155,6 +155,7 @@ test("adds a project", async () => {
   expect(list[0]).toMatchObject({ slug: "kettle-timer", accent: "#0c7460" });
   // Search engines hear about it, and a shared link gets the site's own picture until it has a banner.
   expect((await visit("/sitemap.xml")).text).toContain("<loc>https://rossi.nz/projects/kettle-timer</loc>");
+  expect((await visit("/llms.txt")).text).toContain("- [Kettle timer](https://rossi.nz/projects/kettle-timer): ");
   expect(page.text).toContain('property="og:image" content="https://rossi.nz/share.jpg"');
 });
 
