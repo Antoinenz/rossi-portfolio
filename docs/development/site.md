@@ -71,7 +71,7 @@ Every page is also at `/fr`. A component asks `useLanguage()` for `t("English", 
 
 ### Filters
 
-The list of projects has three: Desktop, Web and Phone. `src/filters.ts` decides by a project's `kind`, so there is nothing to fill in. The choice is in the address (`?show=web`), and going back finds the list as it was.
+The list of projects has three buttons: Desktop, Web and Phone. Pressing one fills it and shows only those, and pressing it again shows everything. They're centred on phones. `src/filters.ts` decides by a project's `kind`, so there is nothing to fill in. The choice is in the address (`?show=web`), and going back finds the list as it was.
 
 ### What's new
 
@@ -139,7 +139,7 @@ On a touch screen the polaroids don't follow the scroll. They slide in once, as 
 
 The lines in the lists of projects and old sites come up when you scroll down to them, in `src/appear.ts`. Each one waits up to half a second for its picture, and a picture that takes longer fades in after it. The ones on the first screen are just there.
 
-A project's cover grows from the list into its page, and shrinks back when you go back. That's a [view transition](https://developer.mozilla.org/docs/Web/API/View_Transition_API), in `src/grow.ts`. It only happens when the cover is on the screen, and a browser that can't do it just changes the page.
+A project's cover grows from the list into its page, and shrinks back when you go back. `src/grow.ts` lays copies over the page for that: of the old page, which fades, of the cover, whose size and corners change together, and of the icon, which springs up a moment later. The real ones wait out of sight until the copies have landed on them. A view transition can't do it, because that stretches a picture of the cover, corners included. It only happens when the cover is on the screen, and with reduced motion the page just changes.
 
 The portrait comes in with plain CSS keyframes. It was animated from a script before, and a phone once left it at half its size.
 

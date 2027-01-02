@@ -4,7 +4,7 @@ One small Node program serves the finished site, lets Antoine's agents change th
 
 | Side | Port | Who | What |
 |---|---|---|---|
-| Public | 43130 | Visitors, through a Cloudflare tunnel | Finished files, nothing else |
+| Public | 43130 | Visitors, through a Cloudflare tunnel | Finished files, and the [admin page](#the-admin-page) behind a sign-in |
 | Admin | 43131 | Agents, on the LAN and the tailnet | [MCP](projects-mcp.md) at `/mcp`, uploads, and the [visits](#visits). No login |
 
 **Never give port 43131 a tunnel route.** Anyone who can reach it can change the site.
@@ -54,9 +54,22 @@ The `.json` also has what's new in that release, for the project's page.
 
 Each page tells the server that it was opened (`src/visits.ts` sends its address and the one before it to `/visit`). `server/visits.ts` adds that to the totals of the day and forgets the rest. What is kept is in [the privacy notes](../legal/privacy.md).
 
-- To look at them: `<admin>/visits`, or the `visits` tool over MCP.
+- To look at them: [`/admin`](#the-admin-page) on the site, `<admin>/visits`, or the `visits` tool over MCP.
 - Robots aren't counted, and neither is the mock-up.
 - The second server counts its own, so what it saw while the first was down isn't in there.
+
+## The admin page
+
+`rossi.nz/admin` shows the visits to one person, who signs in with a password or a passkey. Changing projects isn't possible there.
+
+- **A setup code** lets you choose the password. It works once, within a week. Using one signs out every device and removes the passkeys, so it's also the way back in after losing the password. On the server, in the folder of the program and as its user: `DATA_DIR=data node scripts/setup-code.ts`
+- **Passkeys** are added under Security, which asks for the password again. They belong to the host in `SITE_URL`.
+- The password (only a scrypt hash), passkeys and sessions are in `data/owner.json`. It isn't backed up and doesn't go to the second server, so there's no signing in while the first one is down.
+- It only exists for requests that come from `PROXY_ADDRESSES`, for the site's own host. Nobody on the LAN can make up where they come from.
+- The old sites in the archive and the sites of other projects are on the same address, so their scripts don't get to read it. The page is only given to a browser that opens it as a page (`Sec-Fetch-Dest`), not to a script, a frame or a window that a script holds on to.
+- Limits for each IP address (a /64 for IPv6): 8 wrong tries in 15 minutes.
+
+`server/auth.ts` has the rules, `server/owner.ts` the pages, and `server/owner-page.js` is what runs in the browser.
 
 ## When something goes wrong
 
@@ -101,6 +114,7 @@ npm run site    # http://127.0.0.1:43130 and http://127.0.0.1:43131/mcp
 | `HOST`, `PORT` | `127.0.0.1`, `43130` | Public side |
 | `ADMIN_HOST`, `ADMIN_PORT` | `HOST`, `43131` | Admin side |
 | `ADMIN_HOSTS` | nothing | Names and addresses agents use, with commas between them. `localhost` always works |
+| `PROXY_ADDRESSES` | everybody | The machines in front of the public side. Only they get `/admin` |
 | `DATA_DIR` | `data` | Projects, history, hosted sites and finished pages |
 | `BUILD_DIR` | `build` | What `npm run build` made |
 | `SITE_URL` | `https://rossi.nz` | For the page addresses in answers |
@@ -114,6 +128,7 @@ data/
   versions/00001/     projects.json, media/ and change.json, one folder for each change
   sites/<name>/00001/ a hosted site, one folder for each upload
   visits/<day>.json   totals of each day
+  owner.json          the sign-in of the admin page
   site/               the finished pages, made again at every start
   drafts/             half-made versions, emptied at every start
 ```
@@ -133,6 +148,7 @@ data/
 | `hosted.ts` | Whole sites |
 | `downloads.ts` | The right file from a project's newest release, and what's new in it |
 | `visits.ts`, `visits-page.ts` | Counting, and the page with the totals |
+| `auth.ts`, `owner.ts`, `owner-page.js` | The admin page: who gets in, its pages, and its script |
 | `check.ts` | The rules for a project |
 | `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |

@@ -9,7 +9,8 @@ The page people read is [rossi.nz/privacy](https://rossi.nz/privacy), and [in Fr
 | Theme and language, if picked | In the visitor's browser | `localStorage` |
 | How far down each page was | In the visitor's browser, until the tab closes | `sessionStorage` |
 
-- No cookies, ads, accounts, or scripts from other sites.
+- No cookies for visitors. The [admin page](../development/server.md#the-admin-page) sets one when its owner signs in.
+- No ads, accounts, or scripts from other sites.
 - Do Not Track and Global Privacy Control are respected: those visits aren't counted.
 - Neither the Node server nor the proxies in front of it keep a log of requests.
 - Cloudflare passes every request on, so it sees IP addresses. Its own analytics script isn't used.

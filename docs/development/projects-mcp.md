@@ -35,4 +35,4 @@ Most repos are private, so a picture from one is sent as a file. The answer has 
 curl --data-binary @docs/screenshots/main.png <admin>/upload
 ```
 
-A change that breaks a rule is refused with what to do about it, and nothing changes. The rules and the longest texts that fit are in `server/check.ts`. `src/projects.test.ts` checks the colours, links and pictures in the same way, so change both. A link to `https://github.com/<owner>/<repo>/releases` also gives the page a [download button](server.md#downloads). Links that don't open for a stranger, like a private repo, only give a warning.
+A change that breaks a rule is refused with what to do about it, and nothing changes. The rules and the longest texts that fit are in `server/check.ts`. `src/projects.test.ts` checks the colours, links and pictures in the same way, so change both. A project with nothing to open or download yet gets `not_yet`, which shows a grey button that says so. A link to `https://github.com/<owner>/<repo>/releases` also gives the page a [download button](server.md#downloads). Links that don't open for a stranger, like a private repo, only give a warning.
