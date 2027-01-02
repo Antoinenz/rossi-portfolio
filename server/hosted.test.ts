@@ -100,7 +100,7 @@ test.each([
   ["/kettle/help/ask", "ask", "text/html; charset=utf-8"],
   ["/kettle/assets/main.js", "1", "text/javascript; charset=utf-8"],
 ])("%s is there", async (path, text, type) => {
-  expect(await ask(path)).toMatchObject({ status: 200, text, type, kept: "no-cache" });
+  expect(await ask(path)).toMatchObject({ status: 200, text, type, kept: type.startsWith("text/html") ? "no-cache, no-transform" : "no-cache" });
 });
 
 test("what it doesn't have is the 404 page of this site, or its own", async () => {

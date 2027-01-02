@@ -57,6 +57,7 @@ Each page tells the server that it was opened (`src/visits.ts` sends its address
 - To look at them: [`/admin`](#the-admin-page) on the site, `<admin>/visits`, or the `visits` tool over MCP.
 - Robots aren't counted, and neither is the mock-up. A browser can be left out under Settings on the admin page: it gets the cookie `uncounted`.
 - An address that doesn't exist is counted as that, and not as a page. At most 20 different ones from one address a day, so a scanner can't fill the file.
+- Cloudflare would add its own counting script to every page. `public.ts` sends pages with `no-transform` against that. Cloudflare doesn't compress them then, so the server does.
 - The second server counts its own, so what it saw while the first was down isn't in there.
 
 ## The admin page

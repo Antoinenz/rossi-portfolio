@@ -4,6 +4,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, expect, test, vi } from "vitest";
+import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { publicServer } from "./public.ts";
 
 const files = {
@@ -17,6 +18,7 @@ const files = {
   "site/archive/clock/more.html": "more clock",
   "site/archive/clock/style.css": "a{}",
   "site/assets/main-a1b2.js": "1",
+  "site/long.html": "a long page ".repeat(500),
   "site/film.mp4": "0123456789",
   "site/.hidden.txt": "hidden",
   "site/notes.private": "no type",
@@ -95,13 +97,13 @@ test.each([
 ].flat())("%s isn't there", async (path) => {
   const { status, text, headers } = await ask(path);
   expect({ status, text }).toEqual({ status: 404, text: "lost" });
-  expect(headers["cache-control"]).toBe("no-cache");
+  expect(headers["cache-control"]).toBe("no-cache, no-transform");
 });
 
 test("only what has its contents in its name is kept for good", async () => {
   expect((await ask("/assets/main-a1b2.js")).headers["cache-control"]).toBe("public, max-age=31536000, immutable");
   const { headers } = await ask("/projects");
-  expect(headers["cache-control"]).toBe("no-cache");
+  expect(headers["cache-control"]).toBe("no-cache, no-transform");
   expect(await ask("/projects", { "if-none-match": headers.etag })).toMatchObject({ status: 304, text: "" });
   // Cloudflare makes it a weak one when it compresses.
   expect(await ask("/projects", { "if-none-match": `"other", W/${headers.etag}` })).toMatchObject({ status: 304 });
@@ -180,4 +182,31 @@ test("somebody who leaves before the answer isn't an error", async () => {
   await new Promise((done) => setTimeout(done, 100));
   expect(errors).toEqual([]);
   server.close();
+});
+
+test.each([
+  ["gzip, br", "br", brotliDecompressSync],
+  ["gzip", "gzip", gunzipSync],
+  ["br;q=0, gzip;q=0.5", "gzip", gunzipSync],
+])("a page is made small for a browser that takes %s", async (accepted, how, unpack) => {
+  const get = (method = "GET") =>
+    new Promise<{ headers: IncomingHttpHeaders; body: Buffer }>((done, failed) =>
+      request({ host: "127.0.0.1", port: (server.address() as AddressInfo).port, path: "/long", method, headers: { "accept-encoding": accepted }, agent: false }, (answer) => {
+        const parts: Buffer[] = [];
+        answer.on("data", (part) => parts.push(part)).on("end", () => done({ headers: answer.headers, body: Buffer.concat(parts) }));
+      })
+        .on("error", failed)
+        .end(),
+    );
+  for (const { headers, body } of [await get(), await get()]) {
+    expect(headers).toMatchObject({ "content-encoding": how, vary: "accept-encoding", "content-length": String(body.length), "cache-control": "no-cache, no-transform" });
+    expect(unpack(body).toString()).toBe(files["site/long.html"]);
+  }
+  expect(await get("HEAD")).toMatchObject({ headers: { "content-encoding": how }, body: Buffer.alloc(0) });
+});
+
+test("a page goes as it is to everybody else, and so does everything that isn't a page", async () => {
+  for (const headers of [{}, { "accept-encoding": "identity" }, { "accept-encoding": "br;q=0" }]) expect((await ask("/long", headers)).headers["content-encoding"]).toBeUndefined();
+  expect((await ask("/film.mp4", { "accept-encoding": "br" })).headers).toMatchObject({ "content-length": "10", "cache-control": "no-cache" });
+  expect(await ask("/long", { "accept-encoding": "br", range: "bytes=0-5" })).toMatchObject({ status: 206, text: "a long" });
 });

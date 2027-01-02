@@ -5,6 +5,8 @@ import { type FileHandle, open, readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { extname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
+import { promisify } from "node:util";
+import { brotliCompress, constants, gzip } from "node:zlib";
 import { type OpenDownloads, systemOf } from "./downloads.ts";
 import { systems } from "../src/downloads.ts";
 import type { openOwner } from "./owner.ts";
@@ -79,6 +81,25 @@ async function tagOf({ folder, tags }: Site, path: string) {
     tags.set(path, (tag = `"${hash.digest("base64url").slice(0, 22)}"`));
   }
   return tag;
+}
+
+const squeezers = {
+  br: (page: Buffer) => promisify(brotliCompress)(page, { params: { [constants.BROTLI_PARAM_QUALITY]: 6, [constants.BROTLI_PARAM_SIZE_HINT]: page.length } }),
+  gzip: promisify(gzip) as (page: Buffer) => Promise<Buffer>,
+};
+/** Pages that were made small already. They go when their site does. */
+const squeezed = new WeakMap<Site["tags"], Map<string, Promise<Buffer>>>();
+/** The page in a way this browser can unpack, or nothing when it has to go as it is. */
+function squeeze({ tags }: Site, tag: string, file: FileHandle, accepted: string | undefined) {
+  const how = (["br", "gzip"] as const).find((name) => new RegExp(`\\b${name}\\b(?!\\s*;\\s*q=0(\\.0*)?\\s*(,|$))`).test(accepted ?? ""));
+  if (!how) return;
+  const kept = squeezed.get(tags) ?? new Map<string, Promise<Buffer>>();
+  squeezed.set(tags, kept);
+  const key = `${how} ${tag}`;
+  const page = kept.get(key) ?? file.readFile().then(squeezers[how]);
+  page.catch(() => kept.delete(key));
+  kept.set(key, page);
+  return { how, page };
 }
 
 /** Where the pages of the old rossi.nz are now. */
@@ -230,16 +251,26 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
   const { file, size } = found;
   try {
     const tag = await tagOf(site, found.path);
+    const isPage = extname(found.path) === ".html";
     const headers = {
       ...always,
       "content-type": types[extname(found.path)],
-      "cache-control": page && !theirs && path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
+      // Cloudflare puts a script of its own in every page, unless it's told to leave them as they are. It doesn't make them small then either.
+      "cache-control": page && !theirs && path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : isPage ? "no-cache, no-transform" : "no-cache",
+      ...(isPage && { vary: "accept-encoding" }),
       etag: tag,
       // Makes the browser forget that "/" used to move here.
       ...(/^\/mine\/?$/.test(path) && { "clear-site-data": '"cache"' }),
       ...(page && { "accept-ranges": "bytes" }),
     };
     if (page && matches(request.headers["if-none-match"], tag)) return void response.writeHead(304, headers).end();
+
+    const small = isPage && size > 1000 && !request.headers.range && squeeze(site, tag, file, request.headers["accept-encoding"]);
+    if (small) {
+      const body = await small.page;
+      response.writeHead(page ? 200 : 404, { ...headers, "content-encoding": small.how, "content-length": body.length });
+      return void response.end(request.method === "HEAD" ? undefined : body);
+    }
 
     const since = request.headers["if-range"];
     const part = page && (!since || since === tag) ? partOf(request.headers.range, size) : null;
