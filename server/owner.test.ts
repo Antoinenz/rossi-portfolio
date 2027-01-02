@@ -1,11 +1,13 @@
 import { createHash, generateKeyPairSync, randomBytes, sign } from "node:crypto";
-import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { request as plainRequest, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, expect, test, vi } from "vitest";
 import { type Auth, newCode, openAuth } from "./auth.ts";
+import type { Parts, Trouble } from "./admin-pages.ts";
+import type { Project } from "../src/projects.ts";
 import { houseOf, openOwner } from "./owner.ts";
 import { publicServer } from "./public.ts";
 import { openVisits, type Visits } from "./visits.ts";
@@ -16,8 +18,17 @@ vi.setConfig({ testTimeout: 30_000 });
 const address = "https://rossi.example";
 let data: string, base: string, server: Server, auth: Auth, visits: Visits;
 
+const project = { slug: "fidget", name: "Fid<b>get", line: "Keeps awake", date: "2026-12", status: "live", kind: "Desktop app", made: ["Rust"], links: [{ label: "Download", href: "https://github.com/a/b/releases" }], story: [] } as Project;
+const troubles: Trouble[] = [];
+const stubs: Omit<Parts, "auth" | "visits"> = {
+  store: { projects: () => [project], changes: () => [{ number: 1, at: "2027-01-02T11:48:34.758Z", project: "fidget", what: "Added Fid<b>get" }] },
+  hosted: { list: () => [{ name: "small-site", number: 1, at: "2027-01-02T11:48:34.758Z", files: 1, size: 1200, listed: false }] },
+  downloads: { release: async () => ({ version: "0.1.6", at: "2026-12-15T10:04:57Z", files: [{ name: "fidget.dmg", size: 9, href: "", count: 1234 }] }) },
+  state: async () => ({ started: Date.now() - 3 * 3_600_000, built: Date.now(), memory: 160e6, free: 5e9, disk: 20e9, node: "v24", troubles }),
+};
+
 const serve = async (proxies: string[], host = "127.0.0.1") => {
-  const made = publicServer(() => ({ folder: join(data, "site"), tags: new Map() }), undefined, undefined, visits, openOwner({ auth, visits, address, proxies }));
+  const made = publicServer(() => ({ folder: join(data, "site"), tags: new Map() }), undefined, undefined, visits, openOwner({ ...stubs, auth, visits, address, proxies }));
   await new Promise<void>((ready) => made.listen(0, host, ready));
   return made;
 };
@@ -44,7 +55,7 @@ const enter = async (what: string, body: unknown, headers: Headers = {}) => {
   return { status: answer.status, set: answer.headers.get("set-cookie"), cookie: { cookie: answer.headers.get("set-cookie")?.split(";")[0] ?? "" } };
 };
 const open = (path = "/admin", headers: Headers = {}) => fetch(base + path, { redirect: "manual", headers: { "sec-fetch-dest": "document", ...headers } });
-const isIn = async (cookie: Headers) => /Visitors each day/.test(await (await open("/admin", cookie)).text());
+const isIn = async (cookie: Headers) => /Sign out/.test(await (await open("/admin", cookie)).text());
 let last = 0;
 const somebody = () => from(`203.0.113.${++last}`);
 
@@ -58,7 +69,7 @@ test("nobody gets in before there is a password, and a setup code works once", a
   expect((await enter("setup", { code, password: "short" }, me)).status).toBe(400);
   const now = await enter("setup", { code: code.toLowerCase().replaceAll("-", " "), password: "a good password" }, me);
   expect(now.status).toBe(200);
-  expect(now.set).toMatch(/^__Secure-admin=[\w-]{43}; Path=\/admin; HttpOnly; SameSite=Strict; Max-Age=2592000; Secure$/);
+  expect(now.set).toMatch(/^__Secure-admin=[\w-]{43}; Path=\/admin; Max-Age=2592000; HttpOnly; SameSite=Strict; Secure$/);
   expect(await isIn(now.cookie)).toBe(true);
   expect((await enter("setup", { code, password: "another password" }, somebody())).status).toBe(401);
 
@@ -73,8 +84,9 @@ test("signing in and out", async () => {
   expect((await enter("session", { password: ["a good password"] }, somebody())).status).toBe(401);
   const { cookie } = await enter("session", { password: "a good password" }, somebody());
   expect(await isIn(cookie)).toBe(true);
-  expect(await (await open("/admin/security", cookie)).text()).toContain("Change the password");
-  expect((await open("/admin/security")).headers.get("location")).toBe("/admin");
+  expect(await (await open("/admin/settings", cookie)).text()).toContain("Change your password");
+  expect((await open("/admin/settings")).headers.get("location")).toBe("/admin");
+  expect((await open("/admin/security", cookie)).headers.get("location")).toBe("/admin/settings");
   expect((await post("leave", {}, cookie)).status).toBe(200);
   expect(await isIn(cookie)).toBe(false);
   for (const wrong of ["__Secure-admin=", "__Secure-admin=__proto__", "__Secure-admin=constructor", "admin=x"]) expect(await isIn({ cookie: wrong })).toBe(false);
@@ -82,9 +94,9 @@ test("signing in and out", async () => {
 
 test("scripts on other pages can’t read it, and other sites can’t send anything", async () => {
   const { cookie } = await enter("session", { password: "a good password" }, somebody());
-  for (const dest of ["empty", "iframe", "object", ""]) expect(await (await open("/admin", { ...cookie, "sec-fetch-dest": dest })).text()).not.toContain("Visitors each day");
+  for (const dest of ["empty", "iframe", "object", ""]) expect(await (await open("/admin", { ...cookie, "sec-fetch-dest": dest })).text()).not.toContain("Sign out");
   const bare = await (await fetch(`${base}/admin`, { headers: cookie })).text();
-  expect(bare).not.toContain("Visitors each day");
+  expect(bare).not.toContain("Sign out");
   const { headers } = await open("/admin", cookie);
   expect(headers.get("x-frame-options")).toBe("DENY");
   expect(headers.get("cross-origin-opener-policy")).toBe("same-origin");
@@ -96,6 +108,78 @@ test("scripts on other pages can’t read it, and other sites can’t send anyth
   expect((await post("leave", {}, { ...cookie, origin: "https://evil.example" })).status).toBe(403);
   expect((await post("leave", {}, { ...cookie, "content-type": "text/plain" })).status).toBe(415);
   expect((await post("leave", {}, { ...cookie, origin: address, "sec-fetch-site": "same-origin" })).status).toBe(200);
+});
+
+const sections = ["/admin", "/admin/visits", "/admin/projects", "/admin/projects/fidget", "/admin/changes", "/admin/server", "/admin/settings"];
+
+test("every page shows up for the owner, and for nobody else", async () => {
+  const { cookie } = await enter("session", { password: "a good password" }, somebody());
+  troubles.push({ at: Date.now(), where: "GET /<i>", what: "Error: <script>" });
+  for (const path of sections) {
+    const answer = await open(path, cookie);
+    const text = await answer.text();
+    expect([answer.status, text.match(/<h1>/g)?.length], path).toEqual([200, 1]);
+    expect(text, path).toContain('aria-current="page"');
+    expect(text, path).not.toMatch(/<script>|<i>|Fid<b>|undefined|NaN|\[object/);
+    for (const headers of [{}, { ...cookie, "sec-fetch-dest": "empty" }, { ...cookie, "sec-fetch-dest": "iframe" }]) {
+      const other = await open(path, headers);
+      expect([path === "/admin" ? 200 : 303, false], path).toEqual([other.status, (await other.text()).includes("Sign out")]);
+    }
+  }
+  const text = async (path: string) => (await open(path, cookie)).text();
+  expect(await text("/admin/projects/fidget")).toContain("1,234");
+  expect(await text("/admin/projects")).toContain("No banner".toLowerCase());
+  expect(await text("/admin/server")).toContain("3 hours");
+  expect((await open("/admin/projects/nope", cookie)).status).toBe(404);
+  expect((await open("/admin/visits/", cookie)).headers.get("location")).toBe("/admin/visits");
+  troubles.length = 0;
+});
+
+test("devices that are signed in, and what happened", async () => {
+  const phone = { ...somebody(), "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Version/26.0 Mobile/15E148 Safari/604.1", "cf-ipcountry": "NZ" };
+  const mine = await enter("session", { password: "a good password" }, phone);
+  const other = await enter("session", { password: "a good password" }, somebody());
+  const third = await enter("session", { password: "a good password" }, somebody());
+  const page = async () => (await open("/admin/settings", { ...phone, ...mine.cookie })).text();
+  expect(await page()).toMatch(/Safari on iPhone<\/strong><span class="tag">This one<\/span><span class="soft">Since today from New Zealand/);
+  const handles = [...(await page()).matchAll(/data-with="([0-9a-f]{16})"/g)].map(([, handle]) => handle!);
+  expect(handles.length).toBeGreaterThanOrEqual(2);
+  // Not enough to get in with, and nobody signs somebody out without being in.
+  expect(await isIn({ cookie: `__Secure-admin=${handles[0]}` })).toBe(false);
+  expect((await post("devices/leave", { with: handles[0] }, somebody())).status).toBe(401);
+  expect((await post("devices/leave", { with: "0000000000000000" }, mine.cookie)).status).toBe(404);
+  expect((await post("devices/leave", { with: handles[0] }, mine.cookie)).status).toBe(200);
+  expect([await isIn(other.cookie), await isIn(third.cookie)].filter(Boolean)).toHaveLength(1);
+  expect((await post("devices/others", {}, mine.cookie)).status).toBe(200);
+  expect([await isIn(mine.cookie), await isIn(other.cookie), await isIn(third.cookie)]).toEqual([true, false, false]);
+  const before = auth.wrongTries();
+  await enter("session", { password: "wrong" }, somebody());
+  expect(auth.wrongTries()).toBe(before + 1);
+  const text = await page();
+  for (const words of ["Signed in with the password", "Signed out the other devices", `${before + 1} wrong tries`]) expect(text).toContain(words);
+});
+
+test("the owner’s own visits can be left out", async () => {
+  const { cookie } = await enter("session", { password: "a good password" }, somebody());
+  expect((await post("uncounted", { with: "on" }, somebody())).status).toBe(401);
+  const on = await post("uncounted", { with: "on" }, cookie);
+  expect(on.headers.get("set-cookie")).toBe("uncounted=1; Path=/; Max-Age=34560000; HttpOnly; SameSite=Strict; Secure");
+  expect(await (await open("/admin/settings", { cookie: `${cookie.cookie}; uncounted=1` })).text()).toContain('aria-checked="true"');
+  expect((await post("uncounted", { with: "off" }, cookie)).headers.get("set-cookie")).toMatch(/^uncounted=; Path=\/; Max-Age=0;/);
+});
+
+test("a sign-in from before devices were kept still works", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "rossi-old-"));
+  const token = "x".repeat(43);
+  const id = createHash("sha256").update(token).digest("hex");
+  await writeFile(join(folder, "owner.json"), JSON.stringify({ password: { salt: "00", hash: "00" }, passkeys: [], sessions: { [id]: Date.now() + 1e9 } }));
+  const old = openAuth(folder, address);
+  expect(old.session(token)).toBe(id);
+  old.touch(id, { on: "Safari on iPhone", country: "" });
+  expect(old.sessions()[0]).toMatchObject({ on: "Safari on iPhone" });
+  old.close();
+  expect(openAuth(folder, address).sessions()[0]).toMatchObject({ on: "Safari on iPhone" });
+  await rm(folder, { recursive: true });
 });
 
 test("odd requests", async () => {
@@ -154,7 +238,7 @@ test("passkeys", async () => {
   expect(await add(key.create(challenge))).toBe(200);
   expect(await add(key.create(challenge)), "the same challenge again").toBe(400);
   expect(await add(key.create(await toAdd())), "the same passkey again").toBe(400);
-  expect(await (await open("/admin/security", cookie)).text()).toContain("My &lt;b&gt;key&lt;/b&gt;");
+  expect(await (await open("/admin/settings", cookie)).text()).toContain("My &lt;b&gt;key&lt;/b&gt;");
   expect(await (await open()).text()).toContain("Use a passkey");
 
   const come = async (make: (challenge: string) => object) => enter("passkey", make(await toEnter()), somebody());

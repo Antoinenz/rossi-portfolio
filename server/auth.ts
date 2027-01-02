@@ -10,10 +10,18 @@ export const sessionLength = 30 * day;
 export const shortest = 10;
 const mostPasskeys = 20;
 const mostSessions = 50;
+const mostEvents = 50;
+/** How many days wrong tries are remembered. */
+const wrongDays = 30;
 
 type Hash = { salt: string; hash: string };
 export type Passkey = { id: string; name: string; key: string; algorithm: number; count: number; added: string; used: string | null };
-type Kept = { password: Hash | null; passkeys: Passkey[]; sessions: Record<string, number> };
+/** What a browser said about itself when it came in, for the owner to recognise it by. */
+export type Who = { on: string; country: string };
+type Session = Partial<Who> & { until: number; since: number; seen: number };
+/** Something that happened with the sign-in. */
+export type Event = Who & { at: string; what: string };
+type Kept = { password: (Hash & { at?: string }) | null; passkeys: Passkey[]; sessions: Record<string, Session>; events: Event[]; wrong: Record<string, number> };
 /** What the browser sends from a passkey. Any of it can be nonsense. */
 type Answer = Record<string, unknown>;
 
@@ -64,8 +72,26 @@ export type Auth = ReturnType<typeof openAuth>;
 
 export function openAuth(data: string, origin: string) {
   const host = new URL(origin).hostname;
-  const kept: Kept = { password: null, passkeys: [], sessions: {}, ...read<Kept>(ownerFile(data)) };
-  const save = () => write(ownerFile(data), kept);
+  const kept: Kept = { password: null, passkeys: [], sessions: {}, events: [], wrong: {}, ...read<Kept>(ownerFile(data)) };
+  // The first version only kept when a session ends.
+  for (const [id, session] of Object.entries(kept.sessions as Record<string, Session | number>))
+    if (typeof session === "number") kept.sessions[id] = { until: session, since: session - sessionLength, seen: session - sessionLength };
+  let later: NodeJS.Timeout | undefined;
+  const save = () => {
+    clearTimeout(later);
+    later = undefined;
+    write(ownerFile(data), kept);
+  };
+  /** For what may get lost, and could come often. */
+  const saveLater = () => {
+    later ??= setTimeout(() => {
+      try {
+        save();
+      } catch (error) {
+        console.error(error);
+      }
+    }, 5000).unref();
+  };
 
   // One password at a time: each takes 64 MB, and nobody should be able to fill the memory, or make the line endless.
   let line: Promise<unknown> = Promise.resolve();
@@ -127,6 +153,8 @@ export function openAuth(data: string, origin: string) {
     host,
     ready: () => !!kept.password,
     passkeys: (): readonly Passkey[] => kept.passkeys,
+    /** When the password was chosen. Undefined for one from before this was kept. */
+    passwordSince: () => kept.password?.at,
 
     /** False too when there is no password yet. */
     async isPassword(password: string) {
@@ -144,7 +172,7 @@ export function openAuth(data: string, origin: string) {
       const salt = randomBytes(16);
       const hash = await mix(password, salt);
       return ({ keepPasskeys }: { keepPasskeys: boolean }) => {
-        kept.password = { salt: salt.toString("hex"), hash: hash.toString("hex") };
+        kept.password = { salt: salt.toString("hex"), hash: hash.toString("hex"), at: new Date().toISOString() };
         kept.sessions = {};
         if (!keepPasskeys) kept.passkeys = [];
         save();
@@ -159,22 +187,64 @@ export function openAuth(data: string, origin: string) {
       return true;
     },
 
-    newSession() {
+    newSession(who: Who) {
       const token = randomBytes(32).toString("base64url");
       const now = Date.now();
-      const open = Object.entries(kept.sessions).filter(([, until]) => until > now);
-      kept.sessions = Object.fromEntries([...open.slice(1 - mostSessions), [sha256(token).toString("hex"), now + sessionLength]]);
+      const open = Object.entries(kept.sessions).filter(([, { until }]) => until > now);
+      kept.sessions = Object.fromEntries([...open.slice(1 - mostSessions), [sha256(token).toString("hex"), { ...who, until: now + sessionLength, since: now, seen: now }]]);
       save();
       return token;
     },
     /** The name a session has in the file, if it's a good one. */
     session(token: string | undefined) {
       const id = token && sha256(token).toString("hex");
-      return id && Object.hasOwn(kept.sessions, id) && kept.sessions[id]! > Date.now() ? id : undefined;
+      return id && Object.hasOwn(kept.sessions, id) && kept.sessions[id]!.until > Date.now() ? id : undefined;
     },
+    /** Remembers that it was used, at most once every ten minutes. */
+    touch(id: string, who: Who) {
+      const session = kept.sessions[id]!;
+      if (session.on && Date.now() - session.seen < 10 * minute) return;
+      Object.assign(session, who, { seen: Date.now() });
+      saveLater();
+    },
+    /** The devices that are signed in, the last used one first. */
+    sessions: () =>
+      Object.entries(kept.sessions)
+        .filter(([, { until }]) => until > Date.now())
+        .map(([id, session]) => ({ id, ...session }))
+        .sort((a, b) => b.seen - a.seen),
     endSession(id: string) {
+      if (!Object.hasOwn(kept.sessions, id)) return false;
       delete kept.sessions[id];
       save();
+      return true;
+    },
+    endOthers(id: string) {
+      kept.sessions = Object.fromEntries(Object.entries(kept.sessions).filter(([one]) => one === id));
+      save();
+    },
+
+    /** Writes down what was still waiting. */
+    close() {
+      if (later) save();
+    },
+
+    events: (): readonly Event[] => kept.events,
+    /** The newest first. */
+    note(what: string, who: Who) {
+      kept.events = [{ at: new Date().toISOString(), what, ...who }, ...kept.events].slice(0, mostEvents);
+      save();
+    },
+    /** Only a number for each day, so somebody who keeps trying can't push anything out or fill the disk. */
+    noteWrong() {
+      const today = new Date().toISOString().slice(0, 10);
+      kept.wrong[today] = (kept.wrong[today] ?? 0) + 1;
+      kept.wrong = Object.fromEntries(Object.entries(kept.wrong).sort().slice(-wrongDays));
+      saveLater();
+    },
+    wrongTries() {
+      const first = new Date(Date.now() - wrongDays * day).toISOString().slice(0, 10);
+      return Object.entries(kept.wrong).reduce((all, [on, count]) => (on > first ? all + count : all), 0);
     },
 
     /** `purpose` ties a challenge to signing in, or to the session that adds a passkey. */

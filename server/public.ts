@@ -188,7 +188,7 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
     await hear(visits, request);
     return void response.writeHead(204, { ...always, "cache-control": "no-store", connection: request.complete ? "keep-alive" : "close" }).end();
   }
-  const [, room, about] = request.url!.match(/^(\/admin(?:\/[a-z./]*)?)(?:\?(.*))?$/s) ?? [];
+  const [, room, about] = request.url!.match(/^(\/admin(?:\/[a-z0-9./-]*)?)(?:\?(.*))?$/s) ?? [];
   if (room && (await owner?.(room, about, request, response))) return;
   if (request.method !== "GET" && request.method !== "HEAD") return say(405, "only GET and HEAD work here", { allow: "GET, HEAD" });
 
@@ -256,12 +256,12 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
   }
 }
 
-export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads, visits?: Visits, owner?: Owner) =>
+export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads, visits?: Visits, owner?: Owner, broke: (error: unknown, where: string) => void = console.error) =>
   createServer((request, response) => {
     answer(site(), inside, downloads, visits, owner, request, response).catch(async (error) => {
       // A visitor who leaves halfway isn't a problem.
-      if (error.code === "ERR_STREAM_PREMATURE_CLOSE") return;
-      console.error(error);
+      if (["ERR_STREAM_PREMATURE_CLOSE", "ERR_STREAM_UNABLE_TO_PIPE", "ECONNRESET", "EPIPE"].includes(error.code)) return;
+      broke(error, `${request.method} ${request.url!.split("?")[0]}`);
       if (response.headersSent) return response.destroy();
       const page = await readFile(join(site().folder, folderOf(request.url), "500.html")).catch(() => null);
       response.writeHead(500, { ...always, "content-type": page ? types[".html"] : types[".txt"], "cache-control": "no-store" });

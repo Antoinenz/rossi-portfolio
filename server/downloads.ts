@@ -4,8 +4,9 @@ import { type Downloads, type News, releases, type System, systems } from "../sr
 import type { Project } from "../src/projects.ts";
 import type { Outside } from "./outside.ts";
 
-type File = { name: string; size: number; href: string };
-type Release = { version: string; files: File[]; news?: News };
+/** `count` is how often GitHub sent it, which is also every time an app updates itself. */
+type File = { name: string; size: number; href: string; count?: number };
+export type Release = { version: string; at: string; files: File[]; news?: News };
 
 const releasesOf = ({ links }: Pick<Project, "links">) => links.find(({ href }) => releases.test(href))?.href;
 
@@ -82,10 +83,10 @@ export function openDownloads(projects: () => Project[], outside: Pick<Outside, 
 
   async function ask(repo: string) {
     const answer = JSON.parse((await outside.file(`https://api.github.com/repos/${repo}/releases/latest`, 2 ** 21, 5)).toString());
-    const files = (answer.assets as { name: string; size: number; browser_download_url: string }[])
-      .map(({ name, size, browser_download_url: href }) => ({ name, size, href }))
+    const files = (answer.assets as { name: string; size: number; browser_download_url: string; download_count?: number }[])
+      .map(({ name, size, browser_download_url: href, download_count: count = 0 }) => ({ name, size, href, count }))
       .filter(({ href }) => href.startsWith(`https://github.com/`));
-    return { version: String(answer.tag_name).replace(/^v(?=\d)/, ""), files, news: newsFrom(String(answer.body ?? ""), String(answer.published_at)) };
+    return { version: String(answer.tag_name).replace(/^v(?=\d)/, ""), at: String(answer.published_at ?? ""), files, news: newsFrom(String(answer.body ?? ""), String(answer.published_at)) };
   }
 
   /** GitHub answers 60 questions an hour, so an answer is kept for half an hour. An old one is better than none. */
@@ -127,6 +128,9 @@ export function openDownloads(projects: () => Project[], outside: Pick<Outside, 
       }
       return { version: release?.version ?? "", page, files, ...(release?.news && { news: release.news }) };
     },
+
+    /** The newest release itself, for the admin page. Undefined without one, or when GitHub doesn't say. */
+    release: async (slug: string) => (await find(slug))?.release,
 
     /** Where the button goes: the file, or the page with all of them when none fits. */
     async address(slug: string, agent?: string, wanted?: string): Promise<string | undefined> {

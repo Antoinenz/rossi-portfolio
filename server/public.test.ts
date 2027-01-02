@@ -157,3 +157,27 @@ test("every answer says how careful a browser has to be", async () => {
       "referrer-policy": "strict-origin-when-cross-origin",
     });
 });
+
+test("somebody who leaves before the answer isn't an error", async () => {
+  const errors: unknown[] = [];
+  let left = () => {};
+  const gone = new Promise<void>((done) => (left = done));
+  const server = publicServer(
+    () => ({ folder: join(folder, "site"), tags: new Map() as never }),
+    () => undefined,
+    undefined,
+    undefined,
+    undefined,
+    (error) => void errors.push(error),
+  );
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  server.prependListener("request", (_, response) => {
+    response.on("close", left);
+    response.destroy();
+  });
+  await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/projects`).catch(() => {});
+  await gone;
+  await new Promise((done) => setTimeout(done, 100));
+  expect(errors).toEqual([]);
+  server.close();
+});

@@ -76,56 +76,75 @@ const does = {
   },
 };
 
-/** Runs it with the buttons off. What happened stays on the page after it loads again. */
-async function run(place, work) {
+/** Runs it with the buttons off. What to say about it stays on the page after it loads again. */
+async function run(said, work) {
   const buttons = document.querySelectorAll('button');
-  const said = place.querySelector('.said');
-  const say = (words, wrong) => {
-    if (!said) return wrong && alert(words);
-    said.textContent = words;
-    said.classList.toggle('wrong', !!wrong);
-  };
   buttons.forEach((button) => { button.disabled = true; });
-  say('');
+  said.classList.remove('done');
+  said.textContent = '';
   try {
     const words = await work();
-    if (typeof words === 'string') sessionStorage.setItem('said', JSON.stringify([place.dataset.tell ?? place.dataset.do, words]));
+    if (typeof words === 'string') sessionStorage.setItem('said', words);
     location.reload();
   } catch (error) {
-    say(error.message, true);
+    said.textContent = error.message;
     buttons.forEach((button) => { button.disabled = false; });
   }
 }
+/** Where there is room for words near a button. */
+const near = (button) => button.closest('form')?.querySelector('.said') ?? told ?? menuSaid();
+function menuSaid() {
+  const line = Object.assign(document.createElement('p'), { className: 'said' });
+  line.setAttribute('role', 'alert');
+  document.querySelector('.menu').append(line);
+  return line;
+}
 
+const told = document.getElementById('told');
 document.querySelectorAll('form').forEach((form) =>
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    run(form, () => does[form.dataset.do](Object.fromEntries(new FormData(form))));
+    run(form.querySelector('.said'), () => does[form.dataset.do](Object.fromEntries(new FormData(form))));
   }));
 document.querySelectorAll('button[data-do]').forEach((button) => {
   if (button.dataset.do === 'passkey') button.hidden = !canPasskey;
-  button.addEventListener('click', () => run(button.closest('form') ?? button.parentElement, does[button.dataset.do]));
+  button.addEventListener('click', () => run(near(button), does[button.dataset.do]));
 });
+document.querySelectorAll('button[data-send]').forEach((button) =>
+  button.addEventListener('click', () =>
+    run(told, async () => {
+      await ask(button.dataset.send, { with: button.dataset.with });
+      return button.dataset.told;
+    })));
 document.querySelectorAll('button[data-show]').forEach((button) =>
   button.addEventListener('click', () => {
     document.querySelectorAll('form').forEach((form) => { form.hidden = form.dataset.do !== button.dataset.show; });
     document.querySelector('form:not([hidden]) input:not(.hide)').focus();
   }));
+
 document.querySelectorAll('button[data-open]').forEach((button) =>
   button.addEventListener('click', () => {
-    const form = document.getElementById(button.dataset.open);
-    form.hidden = !form.hidden;
-    button.setAttribute('aria-expanded', String(!form.hidden));
-    button.textContent = form.hidden ? 'Remove' : 'Keep';
-    button.setAttribute('aria-label', button.getAttribute('aria-label').replace(/^\w+/, button.textContent));
-    if (!form.hidden) form.querySelector('input[type=password]').focus();
+    const dialog = document.getElementById(button.dataset.open);
+    dialog.showModal();
+    dialog.querySelector('input:not(.hide):not([type=hidden])').focus();
   }));
+document.querySelectorAll('dialog').forEach((dialog) => {
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  // Next to it, which is the dialog itself and nothing in it.
+  dialog.addEventListener('pointerdown', (event) => {
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom)) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    dialog.querySelector('form').reset();
+    dialog.querySelector('.said').textContent = '';
+  });
+});
 
-const [where, words] = JSON.parse(sessionStorage.getItem('said') ?? '[]');
+const words = sessionStorage.getItem('said');
 sessionStorage.removeItem('said');
-const said = where && document.querySelector(`form[data-do="${where}"] .said`);
-if (said) said.textContent = words;
-if (!canPasskey && document.querySelector('form[data-do=add]')) {
-  const form = document.querySelector('form[data-do=add]');
-  form.replaceChildren(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'This browser can’t add passkeys here.' }));
+if (words && told) {
+  told.textContent = words;
+  told.classList.add('done');
 }
+if (!canPasskey) document.querySelector('[data-passkeys]')?.replaceWith(Object.assign(document.createElement('p'), { className: 'soft', textContent: 'This browser can’t add passkeys here.' }));

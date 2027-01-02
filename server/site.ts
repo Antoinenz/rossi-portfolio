@@ -1,11 +1,12 @@
 // Puts the parts together: the projects, the pages made from them, and a server for each side.
-import { access, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readdir, readFile, rename, rm, stat, statfs, writeFile } from "node:fs/promises";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writePages } from "../scripts/pages.mjs";
 import { adminServer } from "./admin.ts";
+import type { State, Trouble } from "./admin-pages.ts";
 import { openAuth } from "./auth.ts";
 import { openDownloads } from "./downloads.ts";
 import { openEdits } from "./edits.ts";
@@ -39,6 +40,9 @@ export type Options = {
   proxies?: string[];
   ways?: Ways;
 };
+
+/** How many of the last errors are kept for the admin page. */
+const mostTroubles = 20;
 
 const listen = (server: Server, port: number, host: string) =>
   new Promise<number>((done, failed) => {
@@ -109,9 +113,25 @@ export async function start({
   const edits = openEdits(store, outside, uploads);
   const visits = await openVisits({ data, address, isPage: (path) => isPageOf(site, path) });
   const font = (await readdir(join(build, "dist/assets")).catch(() => [])).find((name) => /^plex-sans-(?!ext)[\w-]+\.woff2$/.test(name));
-  const owner = openOwner({ auth: openAuth(data, address), visits, address, proxies, font: font && `/assets/${font}` });
-  const visitors = publicServer(() => site, hosted.find, openDownloads(store.projects, outside), visits, owner);
-  const agents = adminServer({ store, edits, uploads, hosted, visits, address, hosts: adminHosts });
+  const downloads = openDownloads(store.projects, outside);
+
+  const started = Date.now();
+  const troubles: Trouble[] = [];
+  const broke = (error: unknown, where: string) => {
+    console.error(where, error);
+    troubles.push({ at: Date.now(), where: where.slice(0, 200), what: String(error).slice(0, 300) });
+    if (troubles.length > mostTroubles) troubles.shift();
+  };
+  const state = async (): Promise<State> => {
+    const { bavail, blocks, bsize } = await statfs(data);
+    const built = (await stat(join(build, "dist")).catch(() => undefined))?.mtimeMs ?? started;
+    return { started, built, memory: process.memoryUsage.rss(), free: bavail * bsize, disk: blocks * bsize, node: process.version, troubles };
+  };
+
+  const auth = openAuth(data, address);
+  const owner = openOwner({ auth, visits, store, hosted, downloads, state, address, proxies, font: font && `/assets/${font}` });
+  const visitors = publicServer(() => site, hosted.find, downloads, visits, owner, broke);
+  const agents = adminServer({ store, edits, uploads, hosted, visits, address, hosts: adminHosts, broke });
 
   return {
     port: await listen(visitors, port, host),
@@ -127,6 +147,7 @@ export async function start({
       clearInterval(sweep);
       clearTimeout(late);
       await visits.close();
+      auth.close();
     },
   };
 }

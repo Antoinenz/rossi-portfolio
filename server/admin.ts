@@ -10,7 +10,8 @@ import { mostBytes } from "./pictures.ts";
 import type { Store } from "./store.ts";
 import type { Uploads } from "./uploads.ts";
 import type { Visits } from "./visits.ts";
-import { shell, visitsPage } from "./visits-page.ts";
+import { shell } from "./page-parts.ts";
+import { visitsPage } from "./visits-page.ts";
 
 // A picture as base64 is a third bigger than the file.
 const mostBody = Math.ceil((mostBytes * 4) / 3) + 100_000;
@@ -37,9 +38,9 @@ async function read(request: IncomingMessage, most: number) {
   return Buffer.concat(parts);
 }
 
-type Parts = { store: Store; edits: Edits; uploads: Uploads; hosted: HostedSites; visits: Visits; address: string; hosts: string[] };
+type Parts = { store: Store; edits: Edits; uploads: Uploads; hosted: HostedSites; visits: Visits; address: string; hosts: string[]; broke: (error: unknown, where: string) => void };
 
-export function adminServer({ store, edits, uploads, hosted, visits, address, hosts }: Parts) {
+export function adminServer({ store, edits, uploads, hosted, visits, address, hosts, broke }: Parts) {
   const ours = new Set(["localhost", "127.0.0.1", "[::1]", ...hosts]);
 
   async function answer(request: IncomingMessage, response: ServerResponse) {
@@ -52,7 +53,7 @@ export function adminServer({ store, edits, uploads, hosted, visits, address, ho
     if (path === "/") return say(200, "Projects of rossi.nz. The MCP server is at /mcp. Whole sites go to /sites/<name>. Who came by is at /visits.");
     if (path === "/visits") {
       if (request.method !== "GET" && request.method !== "HEAD") return say(405, "only GET and HEAD work here", { allow: "GET, HEAD" });
-      const body = await visitsPage(visits, Number(new URLSearchParams(query).get("days")));
+      const body = await visitsPage(visits, new URLSearchParams(query));
       return say(200, shell({ title: "Visits to rossi.nz", body }), { "content-type": "text/html; charset=utf-8" });
     }
     if (path === "/upload") {
@@ -104,7 +105,7 @@ export function adminServer({ store, edits, uploads, hosted, visits, address, ho
   return createServer((request, response) => {
     answer(request, response).catch((error) => {
       if (error.code === "ECONNRESET") return;
-      console.error(error);
+      broke(error, `${request.method} ${request.url!.split("?")[0]} on the side for agents`);
       if (response.headersSent) response.destroy();
       else response.writeHead(500, { "content-type": "text/plain" }).end("something broke");
     });
