@@ -5,7 +5,7 @@ import Image from "../components/Image";
 import Row from "../components/Row";
 
 const List = ({ title, sites, early }: { title: string; sites: Old[]; early?: boolean }) => (
-  <section className="flex flex-col gap-6 w-full">
+  <section className="flex flex-col gap-9 md:gap-6 w-full">
     <h2 className="text-2xl tracking-tight font-semibold">{title}</h2>
     {sites.map((site) => (
       <Row
