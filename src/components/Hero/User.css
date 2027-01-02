@@ -10,3 +10,26 @@
 .hero-icons {
   margin-top: -30px;
 }
+
+/* Keyframes only say where it comes from, so whatever a browser does with them, it ends up at its own size. */
+.portrait-in {
+  animation: portrait-grow 400ms cubic-bezier(0.3, 0, 0, 1);
+}
+
+.portrait-in .portrait-rises {
+  animation: portrait-rise 800ms
+    linear(0, 0.087, 0.271, 0.475, 0.658, 0.801, 0.903, 0.968, 1.006, 1.023, 1.028, 1.026, 1.021, 1.016, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 1);
+}
+
+@keyframes portrait-grow {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes portrait-rise {
+  from {
+    translate: 0 280px;
+  }
+}
