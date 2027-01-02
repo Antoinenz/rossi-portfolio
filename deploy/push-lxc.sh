@@ -16,8 +16,9 @@ STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/$APP/server" "$STAGE/$APP/scripts"
 cp package.json package-lock.json "$STAGE/$APP/"
 cp -r build archive projects "$STAGE/$APP/"
-cp scripts/pages.mjs scripts/project-picture.mjs "$STAGE/$APP/scripts/"
+cp scripts/pages.mjs scripts/project-picture.mjs scripts/setup-code.ts "$STAGE/$APP/scripts/"
 find server -maxdepth 1 -name '*.ts' ! -name '*.test.ts' -exec cp {} "$STAGE/$APP/server/" \;
+cp server/owner-page.js "$STAGE/$APP/server/"
 # The only parts of the pages that the server runs too. What else it imports from src is types.
 mkdir "$STAGE/$APP/src"; cp src/downloads.ts src/usual.ts "$STAGE/$APP/src/"
 (cd "$STAGE/$APP" && node --input-type=module -e 'await import("./server/downloads.ts"); await import("./server/check.ts"); await import("./server/visits.ts")')
@@ -36,7 +37,7 @@ mkdir -p $HOMEDIR/data
 cd $HOMEDIR
 rm -rf server src scripts build archive projects node_modules
 tar -C /home/$APP -xzf /tmp/$APP.tgz && rm /tmp/$APP.tgz
-[ -f $HOMEDIR/.env ] || printf \"NODE_ENV=production\nHOST=0.0.0.0\nPORT=$PORT\nADMIN_PORT=$ADMIN_PORT\nADMIN_HOSTS=$ADMIN_HOSTS\nDATA_DIR=$HOMEDIR/data\n\" > $HOMEDIR/.env
+[ -f $HOMEDIR/.env ] || printf \"NODE_ENV=production\nHOST=0.0.0.0\nPORT=$PORT\nADMIN_PORT=$ADMIN_PORT\nADMIN_HOSTS=$ADMIN_HOSTS\nPROXY_ADDRESSES=$PROXY_ADDRESSES\nDATA_DIR=$HOMEDIR/data\n\" > $HOMEDIR/.env
 chown -R $APP:$APP /home/$APP
 /opt/node-24/bin/node -e \"require(\\\"sharp\\\")({create:{width:9,height:9,channels:3,background:\\\"red\\\"}}).webp().toBuffer().then(()=>console.log(\\\"sharp works\\\"))\"
 if [ ! -f /etc/systemd/system/$APP.service ]; then cat > /etc/systemd/system/$APP.service <<UNIT

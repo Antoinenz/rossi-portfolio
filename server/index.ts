@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import { start } from "./site.ts";
 
-const { HOST = "127.0.0.1", PORT = "43130", ADMIN_PORT = "43131", ADMIN_HOST = HOST, ADMIN_HOSTS = "" } = process.env;
+const { HOST = "127.0.0.1", PORT = "43130", ADMIN_PORT = "43131", ADMIN_HOST = HOST, ADMIN_HOSTS = "", PROXY_ADDRESSES = "" } = process.env;
+const list = (text: string) => text.split(",").map((one) => one.trim()).filter(Boolean);
 const { DATA_DIR = "data", BUILD_DIR = "build", SITE_URL = "https://rossi.nz" } = process.env;
 
 // Pictures are rare, and the machine has other things to do.
@@ -17,7 +18,8 @@ const site = await start({
   port: Number(PORT),
   adminHost: ADMIN_HOST,
   adminPort: Number(ADMIN_PORT),
-  adminHosts: ADMIN_HOSTS.split(",").map((host) => host.trim()).filter(Boolean),
+  adminHosts: list(ADMIN_HOSTS),
+  proxies: list(PROXY_ADDRESSES),
   address: SITE_URL.replace(/\/$/, ""),
 });
 console.log(`site on http://${HOST}:${site.port}, MCP on http://${ADMIN_HOST}:${site.adminPort}/mcp`);

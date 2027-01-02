@@ -7,6 +7,7 @@ import { extname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { type OpenDownloads, systemOf } from "./downloads.ts";
 import { systems } from "../src/downloads.ts";
+import type { openOwner } from "./owner.ts";
 import type { Visits } from "./visits.ts";
 
 /** A finished site, and what's already known about its files. */
@@ -172,10 +173,13 @@ async function hear(visits: Visits, request: IncomingMessage) {
 export const isPageOf = async (site: Site, path: string) =>
   /^(\/fr)?(\/|(\/[a-z0-9-]+){1,2})?$/.test(path) && path !== "" && !/^(\/fr)?\/(404|500)$/.test(path) && (await exists(site, path === "/" ? "/index.html" : `${path}.html`));
 
+/** The admin pages at /admin, see owner.ts. */
+export type Owner = ReturnType<typeof openOwner>;
+
 /** French pages are in a folder of their own, and so are its error pages. */
 const folderOf = (path = "") => (/^\/fr(\/|$)/.test(path) ? "/fr" : "");
 
-async function answer(main: Site, inside: Inside, downloads: OpenDownloads | undefined, visits: Visits | undefined, request: IncomingMessage, response: ServerResponse) {
+async function answer(main: Site, inside: Inside, downloads: OpenDownloads | undefined, visits: Visits | undefined, owner: Owner | undefined, request: IncomingMessage, response: ServerResponse) {
   const say = (status: number, text: string, headers = {}) => {
     response.writeHead(status, { ...always, "content-type": "text/plain; charset=utf-8", "cache-control": "no-cache", ...headers });
     response.end(request.method === "HEAD" ? undefined : text);
@@ -184,6 +188,8 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
     await hear(visits, request);
     return void response.writeHead(204, { ...always, "cache-control": "no-store", connection: request.complete ? "keep-alive" : "close" }).end();
   }
+  const [, room, about] = request.url!.match(/^(\/admin(?:\/[a-z./]*)?)(?:\?(.*))?$/s) ?? [];
+  if (room && (await owner?.(room, about, request, response))) return;
   if (request.method !== "GET" && request.method !== "HEAD") return say(405, "only GET and HEAD work here", { allow: "GET, HEAD" });
 
   const [asked = "", query] = request.url!.split(/\?(.*)/s) as [string, string?];
@@ -250,9 +256,9 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
   }
 }
 
-export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads, visits?: Visits) =>
+export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads, visits?: Visits, owner?: Owner) =>
   createServer((request, response) => {
-    answer(site(), inside, downloads, visits, request, response).catch(async (error) => {
+    answer(site(), inside, downloads, visits, owner, request, response).catch(async (error) => {
       // A visitor who leaves halfway isn't a problem.
       if (error.code === "ERR_STREAM_PREMATURE_CLOSE") return;
       console.error(error);

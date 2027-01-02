@@ -1,15 +1,17 @@
 // Puts the parts together: the projects, the pages made from them, and a server for each side.
-import { access, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writePages } from "../scripts/pages.mjs";
 import { adminServer } from "./admin.ts";
+import { openAuth } from "./auth.ts";
 import { openDownloads } from "./downloads.ts";
 import { openEdits } from "./edits.ts";
 import { type HostedSites, openHosted } from "./hosted.ts";
 import { openOutside, type Ways } from "./outside.ts";
+import { openOwner } from "./owner.ts";
 import { isPageOf, publicServer, type Site } from "./public.ts";
 import { openStore, type Publish } from "./store.ts";
 import { inTurn } from "./turn.ts";
@@ -33,6 +35,8 @@ export type Options = {
   adminHosts?: string[];
   /** Where visitors find the site, for the addresses in answers. */
   address?: string;
+  /** The machines that pass on requests for /admin. Without any, everybody gets to see its sign-in. */
+  proxies?: string[];
   ways?: Ways;
 };
 
@@ -52,6 +56,7 @@ export async function start({
   adminPort = 43131,
   adminHosts = [],
   address = "https://rossi.nz",
+  proxies = [],
   ways,
 }: Options) {
   const sites = join(data, "site");
@@ -103,7 +108,9 @@ export async function start({
   const outside = openOutside(ways);
   const edits = openEdits(store, outside, uploads);
   const visits = await openVisits({ data, address, isPage: (path) => isPageOf(site, path) });
-  const visitors = publicServer(() => site, hosted.find, openDownloads(store.projects, outside), visits);
+  const font = (await readdir(join(build, "dist/assets")).catch(() => [])).find((name) => /^plex-sans-(?!ext)[\w-]+\.woff2$/.test(name));
+  const owner = openOwner({ auth: openAuth(data, address), visits, address, proxies, font: font && `/assets/${font}` });
+  const visitors = publicServer(() => site, hosted.find, openDownloads(store.projects, outside), visits, owner);
   const agents = adminServer({ store, edits, uploads, hosted, visits, address, hosts: adminHosts });
 
   return {
