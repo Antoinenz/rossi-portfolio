@@ -173,6 +173,26 @@ body {
   text-decoration: underline;
 }
 
+.slides-in {
+  opacity: 0;
+  transform: translateX(var(--from)) rotate(calc(var(--turn) * -1));
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms linear;
+  will-change: transform, opacity;
+}
+
+.slides-in[data-here] {
+  opacity: 1;
+  transform: rotate(var(--turn));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-in {
+    transform: rotate(var(--turn));
+  }
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
