@@ -9,6 +9,8 @@ import { buildMcp } from "./mcp.ts";
 import { mostBytes } from "./pictures.ts";
 import type { Store } from "./store.ts";
 import type { Uploads } from "./uploads.ts";
+import type { Visits } from "./visits.ts";
+import { visitsPage } from "./visits-page.ts";
 
 // A picture as base64 is a third bigger than the file.
 const mostBody = Math.ceil((mostBytes * 4) / 3) + 100_000;
@@ -35,9 +37,9 @@ async function read(request: IncomingMessage, most: number) {
   return Buffer.concat(parts);
 }
 
-type Parts = { store: Store; edits: Edits; uploads: Uploads; hosted: HostedSites; address: string; hosts: string[] };
+type Parts = { store: Store; edits: Edits; uploads: Uploads; hosted: HostedSites; visits: Visits; address: string; hosts: string[] };
 
-export function adminServer({ store, edits, uploads, hosted, address, hosts }: Parts) {
+export function adminServer({ store, edits, uploads, hosted, visits, address, hosts }: Parts) {
   const ours = new Set(["localhost", "127.0.0.1", "[::1]", ...hosts]);
 
   async function answer(request: IncomingMessage, response: ServerResponse) {
@@ -46,8 +48,12 @@ export function adminServer({ store, edits, uploads, hosted, address, hosts }: P
 
     if (!allowed(request.headers, ours))
       return say(403, "This address isn't on the list (ADMIN_HOSTS), or a web page on another site asked. See docs/development/projects-mcp.md");
-    const path = request.url!.split("?")[0];
-    if (path === "/") return say(200, "Projects of rossi.nz. The MCP server is at /mcp. Whole sites go to /sites/<name>.");
+    const [path, query] = request.url!.split("?");
+    if (path === "/") return say(200, "Projects of rossi.nz. The MCP server is at /mcp. Whole sites go to /sites/<name>. Who came by is at /visits.");
+    if (path === "/visits") {
+      if (request.method !== "GET" && request.method !== "HEAD") return say(405, "only GET and HEAD work here", { allow: "GET, HEAD" });
+      return say(200, await visitsPage(visits, Number(new URLSearchParams(query).get("days"))), { "content-type": "text/html; charset=utf-8" });
+    }
     if (path === "/upload") {
       if (request.method !== "POST" && request.method !== "PUT") return say(405, "only POST and PUT work here", { allow: "POST, PUT" });
       const bytes = await read(request, mostBytes);
@@ -84,7 +90,7 @@ export function adminServer({ store, edits, uploads, hosted, address, hosts }: P
 
     // Nothing is kept between requests, so each one gets a server of its own.
     const scheme = request.headers["x-forwarded-proto"] === "https" ? "https" : "http";
-    const server = buildMcp({ store, edits, hosted, address, here: `${scheme}://${request.headers.host}` });
+    const server = buildMcp({ store, edits, hosted, visits, address, here: `${scheme}://${request.headers.host}` });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     response.on("close", () => {
       void transport.close();

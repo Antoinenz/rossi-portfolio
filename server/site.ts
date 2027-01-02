@@ -10,10 +10,11 @@ import { openDownloads } from "./downloads.ts";
 import { openEdits } from "./edits.ts";
 import { type HostedSites, openHosted } from "./hosted.ts";
 import { openOutside, type Ways } from "./outside.ts";
-import { publicServer, type Site } from "./public.ts";
+import { isPageOf, publicServer, type Site } from "./public.ts";
 import { openStore, type Publish } from "./store.ts";
 import { inTurn } from "./turn.ts";
 import { openUploads } from "./uploads.ts";
+import { openVisits } from "./visits.ts";
 
 const repo = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
@@ -101,8 +102,9 @@ export async function start({
   const uploads = openUploads();
   const outside = openOutside(ways);
   const edits = openEdits(store, outside, uploads);
-  const visitors = publicServer(() => site, hosted.find, openDownloads(store.projects, outside));
-  const agents = adminServer({ store, edits, uploads, hosted, address, hosts: adminHosts });
+  const visits = await openVisits({ data, address, isPage: (path) => isPageOf(site, path) });
+  const visitors = publicServer(() => site, hosted.find, openDownloads(store.projects, outside), visits);
+  const agents = adminServer({ store, edits, uploads, hosted, visits, address, hosts: adminHosts });
 
   return {
     port: await listen(visitors, port, host),
@@ -117,6 +119,7 @@ export async function start({
       await Promise.all([...closed, store.settled()]);
       clearInterval(sweep);
       clearTimeout(late);
+      await visits.close();
     },
   };
 }

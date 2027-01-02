@@ -5,7 +5,8 @@ import { type FileHandle, open, readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { extname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
-import type { OpenDownloads } from "./downloads.ts";
+import { type OpenDownloads, systemOf } from "./downloads.ts";
+import type { Visits } from "./visits.ts";
 
 /** A finished site, and what's already known about its files. */
 export type Site = { folder: string; tags: Map<string, string> };
@@ -104,7 +105,7 @@ async function moved(site: Site, path: string): Promise<string | null> {
   if (path.startsWith("/archive/") && path !== "/archive/") {
     return !path.endsWith("/") && (await exists(site, `${path}/index.html`)) ? `${path}/` : null;
   }
-  if (path.endsWith(".html")) return !/^\/(404|500)\.html$/.test(path) && (await exists(site, path)) ? path.slice(0, -".html".length) : null;
+  if (path.endsWith(".html")) return !/^(\/fr)?\/(404|500)\.html$/.test(path) && (await exists(site, path)) ? path.slice(0, -".html".length) : null;
   const bare = path.slice(0, -1);
   return path.length > 1 && path.endsWith("/") && (await exists(site, `${bare}.html`)) ? bare : null;
 }
@@ -114,7 +115,7 @@ async function pageOrFile(site: Site, path: string) {
   // it would go back and forth forever.
   if (path === "/mine" || path === "/mine/") return find(site, "/index.html");
   if (path.endsWith("/")) return path === "/" || path.startsWith("/archive/") ? find(site, `${path}index.html`) : null;
-  if (/^\/(404|500)(\.html)?$/.test(path)) return null;
+  if (/^(\/fr)?\/(404|500)(\.html)?$/.test(path)) return null;
   return (await find(site, path)) ?? (await find(site, `${path}.html`));
 }
 
@@ -146,11 +147,41 @@ const matches = (header: string | undefined, tag: string) =>
 /** The site of a project at /<name>/, if there is one. */
 export type Inside = (name: string) => Site | undefined;
 
-async function answer(main: Site, inside: Inside, downloads: OpenDownloads | undefined, request: IncomingMessage, response: ServerResponse) {
+/** What a page says when it's opened, see src/visits.ts. The answer is the same whether it counts or not. */
+async function hear(visits: Visits, request: IncomingMessage) {
+  const parts: Buffer[] = [];
+  let size = 0;
+  for await (const part of request) {
+    size += part.length;
+    if (size > 1024) return;
+    parts.push(part);
+  }
+  const from = request.headers["sec-fetch-site"];
+  if (from && from !== "same-origin") return;
+  try {
+    const { path, from } = JSON.parse(Buffer.concat(parts).toString("utf8"));
+    if (typeof path === "string") await visits.visit({ path, ...(typeof from === "string" && { from }) }, request.headers, request.socket.remoteAddress ?? "");
+  } catch (error) {
+    if (!(error instanceof SyntaxError) && !(error instanceof TypeError)) throw error;
+  }
+}
+
+/** Whether it's the address of a page of the site itself, as people see it. */
+export const isPageOf = async (site: Site, path: string) =>
+  /^(\/fr)?(\/|(\/[a-z0-9-]+){1,2})?$/.test(path) && path !== "" && !/^(\/fr)?\/(404|500)$/.test(path) && (await exists(site, path === "/" ? "/index.html" : `${path}.html`));
+
+/** French pages are in a folder of their own, and so are its error pages. */
+const folderOf = (path = "") => (/^\/fr(\/|$)/.test(path) ? "/fr" : "");
+
+async function answer(main: Site, inside: Inside, downloads: OpenDownloads | undefined, visits: Visits | undefined, request: IncomingMessage, response: ServerResponse) {
   const say = (status: number, text: string, headers = {}) => {
     response.writeHead(status, { ...always, "content-type": "text/plain; charset=utf-8", "cache-control": "no-cache", ...headers });
     response.end(request.method === "HEAD" ? undefined : text);
   };
+  if (visits && request.method === "POST" && request.url === "/visit") {
+    await hear(visits, request);
+    return void response.writeHead(204, { ...always, "cache-control": "no-store", connection: request.complete ? "keep-alive" : "close" }).end();
+  }
   if (request.method !== "GET" && request.method !== "HEAD") return say(405, "only GET and HEAD work here", { allow: "GET, HEAD" });
 
   const [asked = "", query] = request.url!.split(/\?(.*)/s) as [string, string?];
@@ -170,7 +201,10 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
       const all = await downloads.list(slug, agent);
       if (all) return say(200, JSON.stringify(all), { "content-type": types[".json"], "cache-control": "private, max-age=300" });
     } else {
-      const to = await downloads.address(slug, agent, new URLSearchParams(query).get("for") ?? undefined);
+      const wanted = new URLSearchParams(query).get("for") ?? undefined;
+      const to = await downloads.address(slug, agent, wanted);
+      if (to && request.method === "GET")
+        await visits?.download(slug, /\/releases\/?$/.test(to) ? undefined : (wanted ?? systemOf(agent)), request.headers, request.socket.remoteAddress ?? "");
       if (to) return say(302, "this way", { location: to, "cache-control": "no-store", "x-robots-tag": "noindex" });
     }
   }
@@ -183,7 +217,7 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
   const page = theirs ? await pageInside(theirs, rest!) : await pageOrFile(main, path);
   const lost = page ?? (theirs && (await find(theirs, "/404.html")));
   const site = theirs && lost ? theirs : main;
-  const found = lost ?? (await find(main, "/404.html"));
+  const found = lost ?? (await find(main, `${folderOf(path)}/404.html`));
   if (!found) return say(404, "not found");
   const { file, size } = found;
   try {
@@ -214,14 +248,14 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
   }
 }
 
-export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads) =>
+export const publicServer = (site: () => Site, inside: Inside = () => undefined, downloads?: OpenDownloads, visits?: Visits) =>
   createServer((request, response) => {
-    answer(site(), inside, downloads, request, response).catch(async (error) => {
+    answer(site(), inside, downloads, visits, request, response).catch(async (error) => {
       // A visitor who leaves halfway isn't a problem.
       if (error.code === "ERR_STREAM_PREMATURE_CLOSE") return;
       console.error(error);
       if (response.headersSent) return response.destroy();
-      const page = await readFile(join(site().folder, "500.html")).catch(() => null);
+      const page = await readFile(join(site().folder, folderOf(request.url), "500.html")).catch(() => null);
       response.writeHead(500, { ...always, "content-type": page ? types[".html"] : types[".txt"], "cache-control": "no-store" });
       response.end(request.method === "HEAD" ? undefined : (page ?? "something broke"));
     });
