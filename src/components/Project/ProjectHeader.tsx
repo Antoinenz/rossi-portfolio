@@ -1,21 +1,24 @@
 import { motion } from "motion/react";
 import { useState } from "react";
+import { growing } from "../../grow";
 import { pictureUrl, type Project } from "../../projects";
 import Image from "../Image";
 import Cover from "./Cover";
 
 const ProjectHeader = ({ project }: { project: Project }) => {
-  const { banner, icon, name } = project;
+  const { banner, icon, name, slug } = project;
+  // It grew out of the list, so it's there already.
+  const [grown] = useState(growing);
   const [bannerLoaded, setBannerLoaded] = useState(false);
   const [logoLoaded, setLogoLoaded] = useState(!icon);
 
   return (
     <>
-      <div className="relative w-full h-72 md:h-96 overflow-hidden bg-(--accent)">
+      <div data-cover={slug} className="relative w-full h-72 md:h-96 overflow-hidden rounded-t-2xl lg:rounded-t-3xl bg-(--accent)">
         {banner && (
           <motion.div
-            initial={{ scale: 1.1, opacity: 0 }}
-            whileInView={bannerLoaded ? { scale: 1, opacity: 1 } : undefined}
+            initial={grown ? false : { scale: 1.1, opacity: 0 }}
+            whileInView={bannerLoaded || grown ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 1.5, ease: [0, 0, 0, 1] }}
             className="relative w-full h-72 md:h-96"
           >

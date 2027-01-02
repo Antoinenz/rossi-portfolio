@@ -1,6 +1,7 @@
 import Image from "../Image";
 
 const ProjectCard = ({
+  slug,
   icon,
   banner,
   name,
@@ -9,6 +10,7 @@ const ProjectCard = ({
   info,
   href,
 }: {
+  slug: string;
   icon: string;
   banner: string;
   name: string;
@@ -22,7 +24,10 @@ const ProjectCard = ({
       href={href}
       className="card flex flex-row lg:flex-col bg-card rounded-xl shadow-md w-full border border-line hover:border-line-strong hover:shadow-lg hover:transform-[translateY(-5px)] transition-all active:scale-95"
     >
-      <div className="rounded-l-[11px] lg:rounded-bl-none lg:rounded-t-[11px] overflow-hidden min-w-24 md:min-w-0 md:w-full max-w-[30%] lg:max-w-full lg:w-full lg:h-38 relative">
+      <div
+        data-cover={slug}
+        className="rounded-l-[11px] lg:rounded-bl-none lg:rounded-t-[11px] overflow-hidden min-w-24 md:min-w-0 md:w-full max-w-[30%] lg:max-w-full lg:w-full lg:h-38 relative"
+      >
         <Image src={banner} alt="" fill />
       </div>
       <div className="p-4 flex flex-col gap-2 flex-1 min-w-0">

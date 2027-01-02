@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 /** One line in the lists of projects and old sites. */
 export default function Row({
   href,
+  cover,
   picture,
   icon,
   name,
@@ -12,6 +13,8 @@ export default function Row({
   style,
 }: {
   href: string;
+  /** The project it’s the cover of, which then grows into its page. */
+  cover?: string;
   picture: ReactNode;
   icon?: ReactNode;
   name: string;
@@ -23,7 +26,10 @@ export default function Row({
   return (
     <div className="group relative" style={style}>
       <a href={href} className="flex flex-col md:flex-row gap-3 md:gap-6">
-        <div className="rounded-xl overflow-hidden relative aspect-video w-full md:w-auto md:h-31 group-hover:scale-108 transition-transform duration-200 after:absolute after:inset-0 after:rounded-xl after:ring-1 after:ring-inset after:ring-foreground/8">
+        <div
+          data-cover={cover}
+          className="rounded-xl overflow-hidden relative aspect-video w-full md:w-auto md:h-31 group-hover:scale-108 transition-transform duration-200 after:absolute after:inset-0 after:rounded-xl after:ring-1 after:ring-inset after:ring-foreground/8"
+        >
           {picture}
         </div>
         <div className="flex flex-col gap-2 flex-1 min-w-0 py-1">
