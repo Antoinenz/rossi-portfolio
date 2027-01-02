@@ -7,6 +7,8 @@ let lenis: Lenis | null = null;
 export const jump = (to: number | HTMLElement) => {
   if (typeof to === "number") scrollTo({ top: to, behavior: "instant" });
   else to.scrollIntoView({ behavior: "instant" });
+  // It still has the height of the page before, and would stop there.
+  lenis?.resize();
   lenis?.scrollTo(scrollY, { immediate: true, force: true });
 };
 

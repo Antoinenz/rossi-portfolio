@@ -10,6 +10,27 @@ const clean = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : pa
 
 type Spot = { path: string; projects: Project[]; scroll?: { y: number } | { hash: string } };
 
+/** How far down each page in this tab's history was. It survives a reload, because a phone throws pages away all the time. */
+const heights = {
+  all(): Record<string, number> {
+    try {
+      return JSON.parse(sessionStorage.getItem("heights") ?? "{}");
+    } catch {
+      return {};
+    }
+  },
+  get: (entry: string) => heights.all()[entry],
+  keep(entry: string) {
+    const { [entry]: _, ...others } = heights.all();
+    try {
+      sessionStorage.setItem("heights", JSON.stringify(Object.fromEntries([...Object.entries(others).slice(-49), [entry, Math.round(scrollY)]])));
+    } catch {
+      // Storage is off or full: back then goes to the top.
+    }
+  },
+};
+const thisEntry = (): string => history.state?.entry ?? location.href;
+
 const load = async (): Promise<Project[]> => {
   const answer = await fetch("/projects.json");
   if (!answer.ok) throw new Error(`projects.json: ${answer.status}`);
@@ -36,10 +57,11 @@ export function Router({
 
   useEffect(() => {
     let turn = 0;
-    /** Where the page was when it was left, for the back button. */
-    const heights = new Map<number, number>();
-    let entry: number = history.state?.entry ?? 0;
-    let last = entry;
+    let entry = thisEntry();
+
+    // The browser puts back a reload by itself, except when it was quicker than the page.
+    const [arrived] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (arrived && arrived.type !== "navigate" && !scrollY && !location.hash) jump(heights.get(entry) ?? 0);
 
     const show = async (url: URL, scroll: Spot["scroll"], arrive?: () => void) => {
       const mine = ++turn;
@@ -67,10 +89,11 @@ export function Router({
         return;
       }
       event.preventDefault();
-      heights.set(entry, scrollY);
+      entry = thisEntry();
+      heights.keep(entry);
       show(url, url.hash ? { hash: url.hash } : { y: 0 }, () => {
         history.scrollRestoration = "manual";
-        entry = ++last;
+        entry = `${Date.now()}`;
         history.pushState({ entry }, "", url);
       }).catch(() => location.assign(url));
     };
@@ -78,23 +101,28 @@ export function Router({
     const back = (event: PopStateEvent) => {
       const url = new URL(location.href);
       if (clean(url.pathname) === latest.current.path) return;
-      heights.set(entry, scrollY);
-      entry = event.state?.entry ?? 0;
+      heights.keep(entry);
+      entry = event.state?.entry ?? url.href;
       show(url, { y: heights.get(entry) ?? 0 }).catch(() => location.reload());
     };
 
     // A reload, or coming back from another site, is the browser's to put back.
     const leave = () => {
+      heights.keep(entry);
       history.scrollRestoration = "auto";
     };
 
     document.addEventListener("click", click);
     addEventListener("popstate", back);
     addEventListener("pagehide", leave);
+    // The last thing a phone tells a page before it throws it away.
+    const hidden = () => document.hidden && heights.keep(entry);
+    document.addEventListener("visibilitychange", hidden);
     return () => {
       document.removeEventListener("click", click);
       removeEventListener("popstate", back);
       removeEventListener("pagehide", leave);
+      document.removeEventListener("visibilitychange", hidden);
     };
   }, []);
 
