@@ -79,9 +79,17 @@ The picture on top of a project's page is also the one in the list, and for thre
 PLAYWRIGHT=<folder with playwright installed> node covers/shoot.mjs <slug>
 ```
 
-It writes the WebP files and prints the `banner` for `projects.json`. The top bar hangs over the top of the cover and the icon over the bottom, and the comment in `covers.html` says how much room to leave. Phones go in Apple's own frame.
+It writes the WebP files and prints the `banner` and the `phone` for `projects.json`. `phone` is the same cover drawn again for a narrow screen, 432 by 288, with fewer and bigger things on it. It's shown up to 519 pixels wide, and a project without one shows its `banner` there. Its section is called `<slug>-phone`. The top bar hangs over the top of the cover and the icon over the bottom, and the comment in `covers.html` says how much room to leave. Phones go in Apple's own frame.
 
 OpenAir's terminal comes from `cargo run -p openair-tui --example screens` in its repo, with the colours kept. Still Here's popup is the extension in Chromium. SwiftDenon and remoteapps only run on a Mac, so theirs are made from the layers of their icons.
+
+### Downloads
+
+A project that links to its releases on GitHub gets a download button by itself. It starts the file for the visitor's computer, and the server [finds out which one](server.md#downloads). The line under it has the version, the size and a link to all the files.
+
+None of these apps run on a phone, so there the button is "Send to your computer", which opens the phone's own share sheet with the address of the page.
+
+`src/components/Project/Actions.tsx` has the buttons. In a review build they ask the real site.
 
 ## What is copied and what isn't
 
@@ -107,6 +115,8 @@ Each project page takes its colours from the project's `accent`, in both themes.
 ## Motion
 
 All of it comes from the original: things spring in once when they come into view, polaroids turn a little with the scroll, the route draws itself, the top bar narrows once the page moves, and [Lenis](https://lenis.dev) smooths the scrolling.
+
+On a touch screen the polaroids don't follow the scroll. They slide in once, as a CSS transition that starts when the photo is ready to draw. Following the finger took a calculation for every frame, and that looked choppy on a phone.
 
 The icons behind the portrait and the pins on the map keep moving, as on his site. With reduced motion on they stand still, nothing slides and scrolling is the browser's own. Without JavaScript the whole page is still there.
 
@@ -153,6 +163,7 @@ The old site was at `rossi.nz/mine/`. Its small pages move to the archive, see `
 
 ## Worth knowing
 
+- **Going back** returns to where you were on the page. `src/router.tsx` keeps the height for each step in the browser's history, and it survives a reload.
 - **Colours** are variables with `light-dark()` in `src/globals.css`, and `color-scheme` picks the side. `index.html` sets `data-theme` before the first paint, so the wrong theme never flashes.
 - **`src/components/Image.tsx`** does what `next/image` does for him: sizes, a placeholder, and no jump when the picture arrives.
 - **Tap areas** are made bigger with `after:` on small links, so nothing looks different.

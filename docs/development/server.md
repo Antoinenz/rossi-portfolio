@@ -36,6 +36,18 @@ Agents have `list_sites`, which also explains all this, `undo_site` and `remove_
 
 It shares its origin with the rest of rossi.nz, so only put up your own code.
 
+## Downloads
+
+| Address | What |
+|---|---|
+| `/download/<slug>` | Sends the browser to the file for the computer it's on |
+| `/download/<slug>?for=mac` | For one in particular: `mac`, `windows` or `linux` |
+| `/download/<slug>.json` | The version, and the file and size for each system |
+
+It works for every project with a link to its GitHub releases, and follows the newest release. A phone, or a system without a file, goes to the page with all the files.
+
+The server asks GitHub at most once every 30 minutes for each project, without a login, so it stays far under the limit of 60 an hour. When GitHub doesn't answer, it uses what it knew before. `server/downloads.ts` picks the files by their names.
+
 ## When something goes wrong
 
 | What | Page | Where |
@@ -108,6 +120,7 @@ data/
 | `mcp.ts`, `edits.ts` | The tools, and what they do |
 | `store.ts` | Versions. A change is written out of sight and put in place at once, or not at all |
 | `hosted.ts` | Whole sites |
+| `downloads.ts` | The right file from a project's newest release |
 | `check.ts` | The rules for a project |
 | `uploads.ts` | Pictures sent from an agent's disk, kept in memory for an hour |
 | `outside.ts`, `pictures.ts` | Getting pictures and checking links, on public addresses only |
@@ -116,7 +129,7 @@ data/
 
 ## The real one
 
-`deploy/push-lxc.sh` builds here and sends it to a container, as user and service `rossi-nz`. A later deploy keeps `data/` and `.env`. So the design and the other pages come from the repo, but the projects, with their covers and pictures, only change over MCP.
+`deploy/push-lxc.sh` builds here and sends it to a container, as user and service `rossi-nz`. `archive/lib/fonts/private` isn't in git, so [put those fonts back](../../archive/README.md) first on a new machine. A later deploy keeps `data/` and `.env`. So the design and the other pages come from the repo, but the projects, with their covers and pictures, only change over MCP.
 
 - Visitors come in through the tunnel and then Caddy, which picks the first server and falls back to the second. It also sends `www` to the bare name.
 - The second server copies the app, `data/versions` and `data/sites` every 5 minutes, and restarts when one of them changed. It makes its own pages.

@@ -74,6 +74,13 @@ At 1440 wide in light and 390 wide in dark:
 - Notes tool: shows only the notes of the page it's on
 - Console errors: none
 
+On 2 January 2027, for the phone covers, the download button and the new lists:
+
+- Back and forward in WebKit, as an iPhone, from the home page, the projects and the archive: 1500 pixels down before, 1500 after, also with a reload in between
+- The polaroids on a touch screen in WebKit: hidden and to the side before, in place after
+- Download: the right file for Mac, Windows and Linux, and the page with all files for a phone. "Send to your computer" gives the page's address to the share sheet, tried with a stand-in for the sheet
+- Sizes, tap areas and overflow of 9 pages from 320 to 2560 wide, 4 in light and 5 in dark: one date was cut off at 320, which is fixed
+
 ## On the server
 
 Both servers give the same pages. With the program on the first one stopped, the second answered within 0.2 seconds. With neither, a copy of the proxy sent the page that says so, with a 503, and left the other sites alone.
@@ -82,5 +89,5 @@ A whole site was put up, asked for, taken off and brought back, on both servers.
 
 ## Not tested
 
-- A real iPhone, iPad or Mac, and swiping through photos
+- A real iPhone, iPad or Mac, and swiping through photos. How smoothly the polaroids slide can only be judged on a real phone
 - A screen reader

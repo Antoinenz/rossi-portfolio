@@ -16,7 +16,7 @@ Ask the agent in its own words: "put this on rossi.nz". The tools explain the re
 
 1. `list_projects` to see if it's there already, and `get_project` on one that looks like it.
 2. `add_project` with the text, links and a colour.
-3. `add_picture` for the icon, a banner and a screenshot or two, from a file on disk, a link or a file in a public GitHub repo.
+3. `add_picture` for the icon, a banner, the banner for phones (place `phone`) and a screenshot or two, from a file on disk, a link or a file in a public GitHub repo.
 4. Look at the page. Every change is live as soon as the answer comes back.
 
 | Tool | What it does |
@@ -33,4 +33,4 @@ Most repos are private, so a picture from one is sent as a file. The answer has 
 curl --data-binary @docs/screenshots/main.png <admin>/upload
 ```
 
-A change that breaks a rule is refused with what to do about it, and nothing changes. The rules and the longest texts that fit are in `server/check.ts`. `src/projects.test.ts` checks the colours, links and pictures in the same way, so change both. Links that don't open for a stranger, like a private repo, only give a warning.
+A change that breaks a rule is refused with what to do about it, and nothing changes. The rules and the longest texts that fit are in `server/check.ts`. `src/projects.test.ts` checks the colours, links and pictures in the same way, so change both. A link to `https://github.com/<owner>/<repo>/releases` also gives the page a [download button](server.md#downloads). Links that don't open for a stranger, like a private repo, only give a warning.
