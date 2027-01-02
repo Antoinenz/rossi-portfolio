@@ -403,6 +403,7 @@ test("puts up the whole site of a project, and takes it off", async () => {
   await done("update_project", { slug: "fidget", line: "Keeps your computer up" });
   expect((await visit("/sitemap.xml")).text.split(at)).toHaveLength(2);
   expect((await json("list_sites")).sites).toMatchObject([{ site: "https://rossi.nz/openair/", upload: 1, files: 1 }]);
+  expect((await json("list_sites")).programs_of_their_own).toEqual([{ site: "https://rossi.nz/usb002/", project: "usb002" }]);
   // Behind tailscale serve the admin side is https, and the command it gives has to say so.
   const asked = await fetch(`http://127.0.0.1:${site.adminPort}/mcp`, {
     method: "POST",
@@ -502,6 +503,16 @@ test("every page and every old site shows its own title and picture when it's sh
   }
   // A project has one picture for both languages, and the page about privacy uses the one of the home page.
   expect(seen.size).toBeGreaterThan(pages.length / 2 + old.length);
+});
+
+test("the address of an icon changes with the icon", async () => {
+  const pages = await Promise.all(["/", "/projects/fidget", "/nope"].map(async (path) => (await visit(path)).text.match(/<link rel="(?:(?:apple-touch-)?icon|manifest)"[^>]*>/g)!.map((link) => link.match(/href="([^"]+)"/)![1]!)));
+  expect(pages[0]!.map((link) => link.replace(/[0-9a-f]{8}$/, ""))).toEqual(["/favicon.ico?v=", "/favicon.svg?v=", "/apple-touch-icon.png?v=", "/site.webmanifest?v="]);
+  expect(pages[1]).toEqual(pages[0]);
+  expect(pages[2]).toEqual(pages[0]);
+  const { icons } = JSON.parse((await visit("/site.webmanifest")).text) as { icons: { src: string }[] };
+  for (const link of [...pages[0]!, ...icons.map(({ src }) => src)]) expect((await visit(link)).status, link).toBe(200);
+  for (const { src } of icons) expect(src).toMatch(/\?v=[0-9a-f]{8}$/);
 });
 
 test("keeps the two sides apart", async () => {

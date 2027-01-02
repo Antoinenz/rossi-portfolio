@@ -105,6 +105,7 @@ Later on 3 January 2027, for more admin pages and the end of the growing covers:
 - Cloudflare had started to add its counting script to the pages, which the privacy page says isn't there. Pages go out with `no-transform` now, compressed by the server itself
 - Settings: the windows for a passkey, the password and removing a passkey close with Escape and Cancel, and say what's wrong inside them. Signing out one other device, and the switch that leaves a browser out: a visit after it wasn't counted
 - The chart has one colour, a tip on each day, and a table with the same numbers under it. The sums, the chart and the table come from the same totals
+- Opening a project while the page was still gliding from the wheel ended up at the bottom of it. Seen in Chromium, fixed, and looked at again: opening, going back and clicking the page you're on, all in the middle of a glide
 
 ## Security of the admin page
 

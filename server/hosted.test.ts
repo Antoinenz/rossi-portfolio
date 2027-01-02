@@ -8,7 +8,8 @@ import { Readable } from "node:stream";
 import { buffer } from "node:stream/consumers";
 import { promisify } from "node:util";
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { type HostedSites, most, openHosted } from "./hosted.ts";
+import type { Project } from "../src/projects.ts";
+import { elsewhere, type HostedSites, most, openHosted } from "./hosted.ts";
 import { publicServer } from "./public.ts";
 
 let folder: string;
@@ -168,4 +169,15 @@ test("they are all there after a restart", async () => {
   sites = await open();
   expect(sites.list()).toEqual(before);
   expect(await readFile(join(sites.find("kettle")!.folder, "index.html"), "utf8")).toContain("Kettle 6");
+});
+
+test("finds the sites that are programs of their own in the links of projects", () => {
+  const project = (slug: string, ...links: string[]) => ({ slug, links: links.map((href) => ({ label: "Open", href })) }) as Project;
+  const projects = [
+    project("radio", "https://rossi.example/radio/", "https://github.com/a/radio"),
+    project("again", "https://rossi.example/radio"),
+    project("kettle", "https://rossi.example/kettle/"),
+    project("others", "https://rossi.example/archive", "https://rossi.example/projects/radio", "https://rossi.example.com/fake/", "https://rossi.example/", "https://rossi.example/surf"),
+  ];
+  expect(elsewhere(projects, [{ name: "kettle" }], "https://rossi.example")).toEqual([{ name: "radio", project: "again" }]);
 });

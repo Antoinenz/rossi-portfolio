@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Project } from "../src/projects.ts";
 import { limits, picturesOf, Refused, statuses } from "./check.ts";
 import type { Done, Edits } from "./edits.ts";
-import { type HostedSites, most } from "./hosted.ts";
+import { elsewhere, type HostedSites, most } from "./hosted.ts";
 import { mostBytes } from "./pictures.ts";
 import type { Store } from "./store.ts";
 import { total, type Visits } from "./visits.ts";
@@ -309,6 +309,8 @@ export function buildMcp({ store, edits, hosted, visits, address, here }: Parts)
     () =>
       guarded(() => ({
         sites: hosted.list().map(siteOf),
+        // Changing these goes through their own repo, and an upload with the same name would never be seen.
+        programs_of_their_own: elsewhere(store.projects(), hosted.list(), address).map(({ name, project }) => ({ site: `${address}/${name}/`, project })),
         how_to_put_one_up: [
           `Build it for the address it will have. With Vite that's base: "/<name>/" in its config. Links without a slash in front work too.`,
           `Send the folder that has index.html in it: tar -C dist -czf - . | curl -T - ${here}/sites/<name>`,

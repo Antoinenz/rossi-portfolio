@@ -4,7 +4,7 @@ import type { Project } from "../src/projects.ts";
 import { type Auth, shortest } from "./auth.ts";
 import { withoutFrench } from "./check.ts";
 import type { OpenDownloads, Release } from "./downloads.ts";
-import type { HostedSites } from "./hosted.ts";
+import { elsewhere, type HostedSites } from "./hosted.ts";
 import { capital, chart, dayOf, dayText, escape, facts, momentOf, number, pick, plural, sizeOf, sums, table, timeOf } from "./page-parts.ts";
 import type { Change, Store } from "./store.ts";
 import { compared, dayColumns, daysOf, downloadText, lines, rangeOf, ranges, rangeText } from "./visits-page.ts";
@@ -21,6 +21,8 @@ export type Parts = {
   hosted: Pick<HostedSites, "list">;
   downloads: Pick<OpenDownloads, "release">;
   state: () => Promise<State>;
+  /** Of the site, like https://rossi.nz. */
+  address: string;
 };
 
 const sections = [
@@ -106,7 +108,7 @@ ${table("Opened most in 7 days", lines(week.pages, (name) => (name === "other" ?
 const rangePick = (most: number, at: string) => pick("How far back", ranges.map((days) => ({ text: rangeText(days), href: `${at}?days=${days}`, on: days === most })));
 const states = { live: "Live", "in progress": "In progress", finished: "Finished" };
 
-export async function projectsPage({ visits, store, hosted, downloads }: Parts, query: URLSearchParams) {
+export async function projectsPage({ visits, store, hosted, downloads, address }: Parts, query: URLSearchParams) {
   const most = rangeOf(query.get("days"));
   const all = total((await daysOf(visits, most)).now);
   const projects = newestFirst(store.projects());
@@ -122,13 +124,14 @@ export async function projectsPage({ visits, store, hosted, downloads }: Parts, 
     })
     .join("");
   const sites = hosted.list();
+  const others = elsewhere(projects, sites, address);
   return `<div class="head"><div><h1>Projects</h1><p class="soft">${plural(projects.length, "project")} on the site. Agents change them over MCP.</p></div>${rangePick(most, "/admin/projects")}</div>
 <table class="grid"><thead><tr><th scope="col">Project</th><th scope="col">Views</th><th scope="col">Downloads</th><th scope="col" class="wide">Newest release</th></tr></thead><tbody>${rows}</tbody></table>
-<section><h2>Whole sites</h2><p class="soft">Sites of projects that have a folder of their own here.</p>${
-    sites.length
+<section><h2>Whole sites</h2><p class="soft">Sites of projects at an address of their own here.</p>${
+    sites.length || others.length
       ? `<ul class="list">${sites
           .map(({ name, at, files, size, listed }) => `<li><div><a href="/${name}/"><strong>/${name}/</strong></a><span class="soft">${plural(files, "file")}, ${sizeOf(size)}, ${listed ? "in search engines" : "hidden from search engines"}</span></div><time class="soft" datetime="${at}">${capital(momentOf(at))}</time></li>`)
-          .join("")}</ul>`
+          .join("")}${others.map(({ name }) => `<li><div><a href="/${name}/"><strong>/${name}/</strong></a><span class="soft">A program of its own, not uploaded here</span></div></li>`).join("")}</ul>`
       : `<p class="soft">There are none.</p>`
   }</section>`;
 }
@@ -205,7 +208,7 @@ const spanOf = (since: number) => {
   return plural(Math.floor(minutes / 1440), "day");
 };
 
-export async function serverPage({ store, hosted, visits, state }: Parts) {
+export async function serverPage({ store, hosted, visits, state, address }: Parts) {
   const { started, built, memory, free, disk, node, troubles } = await state();
   const days = await visits.days(3650);
   return `<h1>Server</h1>
@@ -223,7 +226,7 @@ ${sums([
 <section><h2>What’s on it</h2>${facts([
     ["Site built", capital(momentOf(built))],
     ["Projects", `${store.projects().length}, after ${plural(store.changes().length, "change")}`],
-    ["Whole sites", String(hosted.list().length)],
+    ["Whole sites", String(hosted.list().length + elsewhere(store.projects(), hosted.list(), address).length)],
     ["Days counted", `${number(days.length)}, since ${dayText(days[0]!.day, { day: "numeric", month: "long", year: "numeric" })}`],
     ["Node.js", escape(node)],
   ])}</section>`;

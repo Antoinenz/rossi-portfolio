@@ -32,6 +32,8 @@ It's live when the answer comes back. The same command again replaces it. The an
 - It's in `sitemap.xml` by itself, unless its page asks not to be indexed.
 - Then put the address in the project's links with `update_project`.
 
+A program with a server of its own can be at `rossi.nz/<name>/` too, when the proxy sends that path to it. It isn't uploaded here. It shows up in `list_sites` and on the admin page by itself once a project links to it.
+
 Agents have `list_sites`, which also explains all this, `undo_site` and `remove_site`. The last five uploads are kept.
 
 It shares its origin with the rest of rossi.nz, so only put up your own code.

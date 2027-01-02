@@ -4,12 +4,27 @@
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { extname, join, posix } from "node:path";
 import { extract } from "tar";
+import type { Project } from "../src/projects.ts";
 import { Refused, slugPattern } from "./check.ts";
 import { before, type Site, types } from "./public.ts";
 import { inTurn } from "./turn.ts";
 
 const MB = 2 ** 20;
 export const most = { packed: 100 * MB, unpacked: 250 * MB, files: 5000, name: 40, kept: 5 };
+
+/**
+ * The sites at /<name>/ that aren't uploads but programs of their own, which the proxy in front sends there. This program
+ * never sees their visitors, so it only knows them from a project that links to one.
+ */
+export function elsewhere(projects: Project[], uploads: { name: string }[], address: string) {
+  const found = new Map<string, { name: string; project: string }>();
+  for (const { slug, links } of projects)
+    for (const { href } of links) {
+      const name = href.startsWith(`${address}/`) && href.slice(address.length).match(/^\/([a-z0-9-]+)\/?$/)?.[1];
+      if (name && !ours.has(name) && !before[`/${name}`] && !uploads.some((one) => one.name === name)) found.set(name, { name, project: slug });
+    }
+  return [...found.values()];
+}
 
 /** Addresses the site has for itself, or could want one day. */
 const ours = new Set("404 500 about admin api archive assets blog brand contact cv download en fr invite links mcp media mine now photos privacy projects sites upload uses visit visits www".split(" "));

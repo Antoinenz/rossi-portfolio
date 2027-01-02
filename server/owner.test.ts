@@ -18,9 +18,9 @@ vi.setConfig({ testTimeout: 30_000 });
 const address = "https://rossi.example";
 let data: string, base: string, server: Server, auth: Auth, visits: Visits;
 
-const project = { slug: "fidget", name: "Fid<b>get", line: "Keeps awake", date: "2026-12", status: "live", kind: "Desktop app", made: ["Rust"], links: [{ label: "Download", href: "https://github.com/a/b/releases" }], story: [] } as Project;
+const project = { slug: "fidget", name: "Fid<b>get", line: "Keeps awake", date: "2026-12", status: "live", kind: "Desktop app", made: ["Rust"], links: [{ label: "Download", href: "https://github.com/a/b/releases" }, { label: "Open", href: "https://rossi.example/radio/" }], story: [] } as Project;
 const troubles: Trouble[] = [];
-const stubs: Omit<Parts, "auth" | "visits"> = {
+const stubs: Omit<Parts, "auth" | "visits" | "address"> = {
   store: { projects: () => [project], changes: () => [{ number: 1, at: "2027-01-02T11:48:34.758Z", project: "fidget", what: "Added Fid<b>get" }] },
   hosted: { list: () => [{ name: "small-site", number: 1, at: "2027-01-02T11:48:34.758Z", files: 1, size: 1200, listed: false }] },
   downloads: { release: async () => ({ version: "0.1.6", at: "2026-12-15T10:04:57Z", files: [{ name: "fidget.dmg", size: 9, href: "", count: 1234 }] }) },
@@ -129,6 +129,8 @@ test("every page shows up for the owner, and for nobody else", async () => {
   const text = async (path: string) => (await open(path, cookie)).text();
   expect(await text("/admin/projects/fidget")).toContain("1,234");
   expect(await text("/admin/projects")).toContain("No banner".toLowerCase());
+  // One upload, and one program of its own that a project links to.
+  for (const site of ["/small-site/", "/radio/"]) expect(await text("/admin/projects")).toContain(`<strong>${site}</strong>`);
   expect(await text("/admin/server")).toContain("3 hours");
   expect((await open("/admin/projects/nope", cookie)).status).toBe(404);
   expect((await open("/admin/visits/", cookie)).headers.get("location")).toBe("/admin/visits");
