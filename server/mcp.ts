@@ -69,6 +69,10 @@ const fields = {
   links: z
     .array(z.strictObject({ label: z.string(), href: z.string() }))
     .describe(`At most ${limits.links} buttons. An empty list is right for something only Antoine can open. The first is the big one and goes to the thing itself ("Open usb002.rossi.nz", "Download"), then "Code on GitHub" if the repo is public. For an app with its files in GitHub releases, link the first one to https://github.com/owner/repo/releases: the page then downloads the right file for the visitor’s computer by itself. https only, and they have to open for a stranger.`),
+  not_yet: z
+    .boolean()
+    .optional()
+    .describe('true for an app that nobody else can get yet: its page then shows a grey button that says "Not available yet". false takes it off again, when there is something to download.'),
   story: z.array(block).describe(`The page's text, in order, at most ${limits.story} blocks. Pictures that follow each other share a row.`),
   accent: z
     .string()

@@ -5,6 +5,8 @@ import type { AnchorHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 interface ButtonProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "onClick"> {
   onClick?: MouseEventHandler;
   variant?: "primary" | "outlined";
+  /** Grey, for something that isn't there yet. The words have to say so. */
+  disabled?: boolean;
   leading?: ReactNode;
   children: ReactNode;
 }
@@ -15,10 +17,12 @@ export const Button = ({
   leading,
   children,
   className,
+  disabled,
   ...props
 }: ButtonProps) => {
   const baseStyles =
-    "relative after:absolute after:-inset-y-1 after:inset-x-0 inline-flex items-center justify-center gap-2 px-4 h-10 rounded-full text-md font-semibold transition-transform active:scale-95 cursor-pointer w-fit";
+    "relative after:absolute after:-inset-y-1 after:inset-x-0 inline-flex items-center justify-center gap-2 px-4 h-10 rounded-full text-md font-semibold w-fit";
+  const works = "transition-transform active:scale-95 cursor-pointer";
 
   const variantStyles = {
     primary: "text-white bg-blue-500 hover:opacity-90",
@@ -27,8 +31,10 @@ export const Button = ({
   };
 
   const look = {
-    className: clsx(baseStyles, variantStyles[variant], className),
-    style: { background: variant === "primary" ? color : undefined },
+    className: disabled
+      ? clsx(baseStyles, "bg-foreground/8 text-foreground/75", className)
+      : clsx(baseStyles, works, variantStyles[variant], className),
+    style: { background: variant === "primary" && !disabled ? color : undefined },
   };
   const inside = (
     <>
@@ -41,7 +47,7 @@ export const Button = ({
 
   if (!props.href)
     return (
-      <button type="button" {...look} onClick={props.onClick}>
+      <button type="button" {...look} disabled={disabled} onClick={props.onClick}>
         {inside}
       </button>
     );

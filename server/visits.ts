@@ -5,6 +5,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import type { IncomingHttpHeaders } from "node:http";
 import { join } from "node:path";
+import type { System } from "../src/downloads.ts";
 
 type Counts = Record<string, number>;
 /** `pages` are views of each page, without its language. Everything else that says "visitors" is people. */
@@ -13,6 +14,10 @@ export type Visit = { path: string; from?: string };
 
 /** More than anybody reads in a day, so this is a script. */
 const mostEach = 200;
+/** One address is a family or a school at most, and not more people than this. */
+const mostBehindOne = 60;
+/** What the server is willing to remember in a day. */
+const mostSeen = 50_000;
 /** Somebody could send made-up addresses, and those may not fill the disk. */
 const mostNames = 300;
 
@@ -59,6 +64,7 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
   // Both are forgotten when the day is over, and when the server stops. Nobody can work an address back out without the key.
   let key = randomBytes(32);
   let seen = new Map<string, number>();
+  let behind = new Map<string, number>();
   let changed = false;
 
   const save = async () => {
@@ -82,13 +88,16 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
     count = empty(today());
     key = randomBytes(32);
     seen = new Map();
+    behind = new Map();
   }
+
+  const scrambled = (text: string) => createHmac("sha256", key).update(text).digest("base64url").slice(0, 16);
 
   /** Undefined for somebody who isn't counted: a robot, or a person who asked for that. */
   function visitorOf(headers: IncomingHttpHeaders, ip: string) {
     const agent = headers["user-agent"] ?? "";
     if (!agent || robots.test(agent) || one(headers["sec-gpc"]) === "1" || one(headers.dnt) === "1") return;
-    return createHmac("sha256", key).update(`${one(headers["cf-connecting-ip"]) ?? ip} ${agent}`).digest("base64url").slice(0, 16);
+    return scrambled(`${one(headers["cf-connecting-ip"]) ?? ip} ${agent}`);
   }
 
   const timer = setInterval(() => void turnPage().then(saveSoon), 60_000);
@@ -101,6 +110,12 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
       await turnPage();
       const views = seen.get(visitor) ?? 0;
       if (views >= mostEach) return;
+      if (!views) {
+        const address = scrambled(one(headers["cf-connecting-ip"]) ?? ip);
+        const people = behind.get(address) ?? 0;
+        if (people >= mostBehindOne || seen.size >= mostSeen) return;
+        behind.set(address, people + 1);
+      }
       seen.set(visitor, views + 1);
       const french = path === "/fr" || path.startsWith("/fr/");
       count.views += 1;
@@ -114,11 +129,11 @@ export async function openVisits({ data, isPage, address, now = Date.now }: Part
       }
       // Only which site it was. The whole address could say more about somebody than they meant to.
       const site = from && URL.canParse(from) ? new URL(from) : undefined;
-      if (site && /^https?:$/.test(site.protocol) && site.host !== ourHost) add(count.from, site.hostname.replace(/^www\./, ""));
+      if (site && /^https?:$/.test(site.protocol) && site.host !== ourHost && /^[a-z0-9.-]{3,80}$/.test(site.hostname)) add(count.from, site.hostname.replace(/^www\./, ""));
       changed = true;
     },
 
-    async download(slug: string, system: string | undefined, headers: IncomingHttpHeaders, ip: string) {
+    async download(slug: string, system: System | undefined, headers: IncomingHttpHeaders, ip: string) {
       if (!visitorOf(headers, ip)) return;
       await turnPage();
       add(count.downloads, `${slug} ${system ?? "page"}`);
@@ -150,7 +165,7 @@ export type Visits = Awaited<ReturnType<typeof openVisits>>;
 /** Adds days up. People who came on two days count twice, because nobody is remembered overnight. */
 export function total(days: Day[]) {
   const sum = (pick: (day: Day) => Counts) => {
-    const all: Counts = {};
+    const all: Counts = Object.create(null);
     for (const day of days) for (const [name, count] of Object.entries(pick(day))) all[name] = (all[name] ?? 0) + count;
     return Object.fromEntries(Object.entries(all).sort(([a, x], [b, y]) => y - x || a.localeCompare(b)));
   };

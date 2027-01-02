@@ -166,6 +166,17 @@ test("warns about a link that strangers can't open, and adds the project anyway"
   expect((await visit("/projects/secret")).status).toBe(404);
 });
 
+test("says on a grey button when there's nothing to get yet", async () => {
+  const button = /<button type="button" class="[^"]*" disabled=""[^>]*>.*?Not available yet/;
+  const links = (await json("get_project", { slug: "kettle-timer" })).links;
+  await done("update_project", { slug: "kettle-timer", not_yet: true, links: [] });
+  expect((await visit("/projects/kettle-timer")).text).toMatch(button);
+  const both = await call("update_project", { slug: "kettle-timer", links: [{ label: "Download", href: "https://github.com/a/b/releases" }] });
+  expect(both).toMatchObject({ isError: true, text: expect.stringContaining("take one of the two out") });
+  await done("update_project", { slug: "kettle-timer", not_yet: false, links });
+  expect((await visit("/projects/kettle-timer")).text).not.toMatch(button);
+});
+
 test("changes nothing when something is wrong", async () => {
   const before = [await json("history"), (await visit("/projects.json")).text];
   for (const [tool, input, message] of [
@@ -290,6 +301,9 @@ test("a download button goes straight to the file for the computer that asks", a
   const all = await from("", "/download/fidget.json");
   expect(all.headers.get("content-type")).toContain("application/json");
   expect(await all.json()).toMatchObject({ version: "9", files: { mac: { name: "Fidget-macos-universal.dmg", size: 5 } } });
+  // What somebody makes up doesn't get written down, because agents read that.
+  await from("Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "/download/fidget?for=made%20up%0Aby%20a%20stranger");
+  expect(JSON.stringify(await json("visits"))).not.toContain("stranger");
   for (const path of ["/download/nope", "/download/usb002", "/download/usb002.json", "/download", "/download/"]) expect((await from("", path)).status).toBe(404);
   expect((await visit("/projects/fidget")).text).toContain('href="/download/fidget"');
 });

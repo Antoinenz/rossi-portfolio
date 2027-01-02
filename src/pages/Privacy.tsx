@@ -44,8 +44,8 @@ export function Privacy() {
           </p>
           <p>
             {t(
-              "To not count you twice, the server turns your IP address and the name of your browser into a code that can’t be turned back. It only remembers that code until the day is over, and never writes it down.",
-              "Pour ne pas te compter deux fois, le serveur transforme ton adresse IP et le nom de ton navigateur en un code qu’on ne peut pas retransformer. Il ne s’en souvient que jusqu’à la fin de la journée, et ne l’écrit nulle part.",
+              "To not count you twice, the server turns your IP address into a code that can’t be turned back, once by itself and once together with the name of your browser. It only remembers those until the day is over, and never writes them down.",
+              "Pour ne pas te compter deux fois, le serveur transforme ton adresse IP en un code qu’on ne peut pas retransformer, une fois toute seule et une fois avec le nom de ton navigateur. Il ne s’en souvient que jusqu’à la fin de la journée, et ne les écrit nulle part.",
             )}
           </p>
           <p>

@@ -93,6 +93,10 @@ body {
   button:not(:disabled) {
     cursor: pointer;
   }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 @layer utilities {

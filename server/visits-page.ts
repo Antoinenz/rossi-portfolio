@@ -10,7 +10,7 @@ const countries = new Intl.DisplayNames("en-NZ", { type: "region" });
 const plural = (value: number, word: string) => `${number(value)} ${word}${value === 1 ? "" : "s"}`;
 
 const names: Record<string, string> = { unknown: "Unknown", phone: "Phone or tablet", computer: "Computer", en: "English", fr: "French", other: "Others" };
-const named = (name: string) => names[name] ?? (/^[A-Z]{2}$/.test(name) ? (countries.of(name) ?? name) : name);
+const named = (name: string) => Object.hasOwn(names, name) ? names[name]! : (/^[A-Z]{2}$/.test(name) ? (countries.of(name) ?? name) : name);
 
 /** The top of the scale: a round number that the tallest column fits under. */
 function roof(most: number) {

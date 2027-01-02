@@ -1,6 +1,7 @@
 // What a project has to look like before it goes on the site. src/projects.test.ts checks the
 // same things on the projects in the repo. Every message says how to fix it, because an agent reads it.
 import { isIP } from "node:net";
+import { releases } from "../src/downloads.ts";
 import type { Picture, Project } from "../src/projects.ts";
 import { usual } from "../src/usual.ts";
 
@@ -168,6 +169,7 @@ export function problems(project: Project): string[] {
     wrong.push(...words(`links, item ${i + 1}, label`, label, limits.label), ...address(`links, item ${i + 1}`, href));
   });
   if (new Set(links.map(({ href }) => href)).size < links.length) wrong.push("links: has the same address twice");
+  if (project.notYet && links.some(({ href }) => releases.test(href))) wrong.push("not_yet: there is a download in links, so take one of the two out");
 
   if (story.length > limits.story) wrong.push(`story: ${story.length} blocks, and ${limits.story} is the most`);
   if (!story.some((block) => "text" in block)) wrong.push("story: needs at least one paragraph, two short ones are good");

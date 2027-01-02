@@ -1,5 +1,68 @@
 [
   {
+    "slug": "stems",
+    "name": "Stems",
+    "line": "Turns any song into karaoke",
+    "date": "2026-09",
+    "status": "in progress",
+    "kind": "Mac app",
+    "made": [
+      "Rust",
+      "SwiftUI"
+    ],
+    "icon": {
+      "file": "icon",
+      "widths": [
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "alt": "Stems’ icon"
+    },
+    "banner": {
+      "file": "cover",
+      "widths": [
+        480,
+        900,
+        1400
+      ],
+      "width": 1400,
+      "height": 788,
+      "alt": "A line to sing along to, lit up as far as the singer got, above the sound of a song in the colours of Stems’ icon",
+      "show": "50% 50%"
+    },
+    "phone": {
+      "file": "cover-phone",
+      "widths": [
+        480,
+        900,
+        1296
+      ],
+      "width": 1296,
+      "height": 864,
+      "alt": "A line to sing along to, lit up as far as the singer got, above the sound of a song in the colours of Stems’ icon",
+      "show": "50% 50%"
+    },
+    "links": [],
+    "notYet": true,
+    "story": [
+      {
+        "text": "Stems takes the voice out of a song and puts the words on a screen, lit up one by one as they come. Everybody in the room can pick the next song on their own phone."
+      },
+      {
+        "text": "I made it for karaoke at parties at home, and that’s where it runs for now. It isn’t ready for anybody else yet."
+      }
+    ],
+    "accent": "#352a86",
+    "fr": {
+      "Turns any song into karaoke": "Transforme n’importe quelle chanson en karaoké",
+      "Stems takes the voice out of a song and puts the words on a screen, lit up one by one as they come. Everybody in the room can pick the next song on their own phone.": "Stems enlève la voix d’une chanson et affiche les paroles sur un écran, où chaque mot s’allume quand il arrive. Tout le monde dans la pièce peut choisir la prochaine chanson sur son téléphone.",
+      "I made it for karaoke at parties at home, and that’s where it runs for now. It isn’t ready for anybody else yet.": "Je l’ai fait pour les karaokés des soirées à la maison, et pour l’instant il ne tourne que là. Il n’est pas encore prêt pour les autres.",
+      "A line to sing along to, lit up as far as the singer got, above the sound of a song in the colours of Stems’ icon": "Une phrase à chanter, allumée jusqu’où en est le chanteur, au-dessus du son d’une chanson aux couleurs de l’icône de Stems"
+    }
+  },
+  {
     "slug": "shortlink",
     "name": "ShortLink",
     "line": "Makes long links short",

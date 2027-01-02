@@ -2,6 +2,7 @@ import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
+import { visitsPage } from "./visits-page.ts";
 import { openVisits, total } from "./visits.ts";
 
 const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.1 Safari/605.1.15";
@@ -82,5 +83,22 @@ test("one script can't make up a crowd or fill the disk", async () => {
   const [day] = await visits.days(1);
   expect(day!.views).toBe(200 + 399);
   expect(Object.keys(day!.from).length).toBeLessThanOrEqual(301);
+  await visits.close();
+});
+
+test("one address with a new browser each time is a house full at most", async () => {
+  const visits = await open();
+  for (let i = 0; i < 100; i++) await visits.visit({ path: "/" }, { "user-agent": `${mac} ${i}` }, "203.0.113.7");
+  expect(total(await visits.days(1))).toMatchObject({ visitors: 60, views: 60 });
+  await visits.close();
+});
+
+test("site names that are made up to break something", async () => {
+  const visits = await open();
+  const from = ["http://constructor/", "http://__proto__/", `https://${"a.".repeat(60)}example/`, "http://xn--p1ai/"];
+  for (const [i, site] of from.entries()) await visits.visit({ path: "/", from: site }, { "user-agent": mac }, `203.0.113.${i}`);
+  const all = total(await visits.days(1));
+  expect(all.from).toEqual({ constructor: 1, "xn--p1ai": 1 });
+  expect(await visitsPage(visits, 1)).toContain("constructor");
   await visits.close();
 });

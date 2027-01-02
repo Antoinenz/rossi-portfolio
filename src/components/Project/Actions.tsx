@@ -5,7 +5,7 @@ import { inWords, listed, type Project } from "../../projects";
 import { useLanguage } from "../../router";
 import { Button } from "../Button/Button";
 import GitHubIcon from "../Icons/GitHub";
-import { Download, ExternalLink, ScreenSharing } from "../Icons/papicons";
+import { Download, ExternalLink, ScreenSharing, Unavailable } from "../Icons/papicons";
 
 const names: Record<System, string> = { mac: "Mac", windows: "Windows", linux: "Linux" };
 
@@ -109,18 +109,24 @@ function WithDownload({ project, label, page, found }: { project: Project; label
 
 /** The links of a project, as buttons. */
 export default function Actions({ project, found }: { project: Project; found?: Downloads }) {
-  const { links } = project;
-  const words = inWords(project, useLanguage().language);
+  const { links, notYet } = project;
+  const { language, t } = useLanguage();
+  const words = inWords(project, language);
   const download = links.find(({ href }) => releases.test(href));
-  if (!links.length) return null;
+  if (!links.length && !notYet) return null;
   return (
     <div className="flex flex-col w-full items-center gap-3 mt-6 px-6 text-center">
       {download ? (
         <WithDownload project={project} label={words(download.label)} page={download.href} found={found} />
       ) : (
         <Buttons>
+          {notYet && (
+            <Button disabled className={full} leading={<Unavailable />}>
+              {t("Not available yet", "Pas encore disponible")}
+            </Button>
+          )}
           {links.map((link, index) => (
-            <LinkButton key={link.href} link={{ ...link, label: words(link.label) }} first={!index} />
+            <LinkButton key={link.href} link={{ ...link, label: words(link.label) }} first={!index && !notYet} />
           ))}
         </Buttons>
       )}

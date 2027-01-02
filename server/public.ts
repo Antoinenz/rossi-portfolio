@@ -6,6 +6,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { extname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { type OpenDownloads, systemOf } from "./downloads.ts";
+import { systems } from "../src/downloads.ts";
 import type { Visits } from "./visits.ts";
 
 /** A finished site, and what's already known about its files. */
@@ -48,6 +49,7 @@ const always = {
   "content-security-policy": "base-uri 'self'; frame-ancestors 'self'",
   "permissions-policy": "camera=(), geolocation=(), microphone=()",
   "referrer-policy": "strict-origin-when-cross-origin",
+  "strict-transport-security": "max-age=31536000",
   "x-content-type-options": "nosniff",
 };
 
@@ -201,7 +203,7 @@ async function answer(main: Site, inside: Inside, downloads: OpenDownloads | und
       const all = await downloads.list(slug, agent);
       if (all) return say(200, JSON.stringify(all), { "content-type": types[".json"], "cache-control": "private, max-age=300" });
     } else {
-      const wanted = new URLSearchParams(query).get("for") ?? undefined;
+      const wanted = systems.find((system) => system === new URLSearchParams(query).get("for"));
       const to = await downloads.address(slug, agent, wanted);
       if (to && request.method === "GET")
         await visits?.download(slug, /\/releases\/?$/.test(to) ? undefined : (wanted ?? systemOf(agent)), request.headers, request.socket.remoteAddress ?? "");

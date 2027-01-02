@@ -38,6 +38,8 @@ export type Project = {
   /** The banner on phones, where only a small piece of the wide one would fit: 3 to 2, with what matters in the middle. */
   phone?: Picture;
   links: { label: string; href: string }[];
+  /** There's nothing to download or open yet. Its page then says so on a grey button. */
+  notYet?: true;
   story: Block[];
   /** Its own colour, for its page's background, links and buttons. White text has to be readable on it. */
   accent?: string;
