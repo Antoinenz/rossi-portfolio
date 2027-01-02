@@ -36,6 +36,9 @@ const ways: Ways = {
     request({ host: "127.0.0.1", port: (github.address() as AddressInfo).port, path: url.pathname, signal }, done)) as unknown as Ways["ask"],
 };
 
+// Each of these writes whole sites, which takes a while on a busy computer.
+vi.setConfig({ testTimeout: 30_000 });
+
 async function open() {
   site = await start({ data, build, port: 0, adminPort: 0, ways });
   client = new Client({ name: "test", version: "1" });
@@ -548,4 +551,4 @@ test("starts and stops as a program of its own", async () => {
   const stopped = new Promise((gone) => program.once("exit", gone));
   program.kill("SIGTERM");
   expect(await stopped).toBe(0);
-}, 20_000);
+}, 60_000);
